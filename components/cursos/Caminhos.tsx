@@ -91,7 +91,7 @@ function Seta({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
         >
-            <path d="M13.7438 0.75L19.9417 6.91875C21.8958 8.87292 22.8583 9.83542 22.8583 11.0458C22.8583 12.2563 21.8958 13.2333 19.9417 15.1729L13.7583 21.3708M0.75 11.0604H22.1875" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black" />
+            <path d="M13.7438 0.75L19.9417 6.91875C21.8958 8.87292 22.8583 9.83542 22.8583 11.0458C22.8583 12.2563 21.8958 13.2333 19.9417 15.1729L13.7583 21.3708M0.75 11.0604H22.1875" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="black" />
         </svg>
     );
 }
