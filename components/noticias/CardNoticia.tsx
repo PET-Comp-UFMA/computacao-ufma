@@ -21,6 +21,7 @@ export default function CardNoticia({ noticia }: CardNoticiaProps) {
                 <Image 
                 src={noticia.imagemUrl}
                 alt={noticia.titulo}
+                sizes="(max-width: 768px) 100vw, 256px"
                 fill
                 className="object-cover" />
             </div>
