@@ -30,32 +30,32 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
           <img className="w-full h-auto object-fill rounded-tl-[19px]" src ={imagem} alt= {"Foto de perfil de " + nome}></img>
         </div>
         <div className=" flex flex-1 items-center ">
-          <span className={"font-roboto text-xl font-medium " + corTexto}>{nome}</span>
+          <span className={"font-sans text-xl font-medium " + corTexto}>{nome}</span>
         </div>
       </div>
       <div className="flex flex-row gap-0.5 px-4 font-medium">
-        <p className = "font-roboto text-verde-claro justify-center">{coordenacao}</p>
+        <p className = "font-sans text-verde-claro justify-center">{coordenacao}</p>
         <span className="text-verde-claro">•</span>
         <p className = "font-sans text-verde-claro justify-center">{atividade}</p>
       </div>
 
       <div className="flex flex-row gap-3 px-3.5 py-2">
         <div className = "flex flex-row gap-2.5 w-28 p-1 ">
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <img  src="/icons/linkedin.png" alt="LinkedIn" />
+          <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110 ">
+            <img  src="/icons/linkedin.svg" alt="LinkedIn" />
           </a>
           <a href={lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <img  src="/icons/lattes.png" alt="Lattes" />
+            <img  src="/icons/lattes.svg" alt="Lattes" />
           </a>
           <a href={`mailto:${email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <img src="/icons/gmail.png" alt="E-mail" />
+            <img src="/icons/gmail.svg" alt="E-mail" />
           </a>
         </div>
       
         <div className="flex flex-1 px-3">
-          <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:scale-110 focus-visible:scale-110 ">
-            <p className="text-texto-claro font-roboto text-xs font-medium">Ver Mais</p>
-            <img className="flex flex-0 w-6" src="/icons/seta.png" alt="Seta"></img>
+          <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:scale-105 focus-visible:scale-105 ">
+            <p className="text-texto-claro font-sans text-xs font-medium">Ver Mais</p>
+            <img className="flex flex-0 w-6" src="/icons/setaCirculo.svg" alt="Seta"></img>
           </button>
         </div>
         {aberto && (
