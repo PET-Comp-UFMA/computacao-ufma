@@ -18,7 +18,7 @@ function LinhaTempoItem({ ano, titulo, conteudo }:LinhaTempoItem) {
             <span id="ano"className="rounded-lg bg-verde-claro px-4 py-1 text-sm font-semibold text-texto-claro">{ano}</span>
             <div className="mt-6  w-full px-6 text-justify">
                 <h3 className="text-lg font-semibold text-texto-escuro">{titulo}</h3>
-                <p className="mt-2 text-sm text-slate-600">{conteudo}</p>
+                <p className="mt-2 text-sm text-texto-escuro">{conteudo}</p>
             </div>
           </div>
     </li>
