@@ -6,8 +6,8 @@ export type Curso ={
 }
 export default function DropdownCursos({Nome,Cursos}:{Nome:string; Cursos:Curso[]}){
     return(
-        <details className="group relative inline-block px-2 text-white">
-            <summary className="flex cursor-pointer items-center gap-2 rounded-full  bg-verde-claro px-2 py-1.5 font-semibold list-none ">
+        <details className="group relative inline-block px-2 text-texto-claro">
+            <summary className="flex cursor-pointer items-center gap-2 rounded-full bg-verde-claro px-2 py-1.5 font-semibold list-none ">
                 {Nome}
                 <Image
                     src="/icons/seta.svg"

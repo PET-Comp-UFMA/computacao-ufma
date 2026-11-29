@@ -1,12 +1,12 @@
-import Text_Image from "../../../components/sobre/historia/TextImage";
-import Texto_Simples from "../../../components/sobre/historia/SimpleText";  
+import TextImage from "../../../components/sobre/historia/TextImage";
+import TextoSimples from "../../../components/sobre/historia/SimpleText";  
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import { NossasFormacoes } from '@/components/sobre/historia/NossasFormacoes';
 import LinhaTempo from "@/components/sobre/historia/LinhaTempo";
 
 
-const itensLinhaTempo=[
+const ItensLinhaTempo=[
   {ano:1976, titulo:"Os primeiros passos", conteudo:"O professor João Fernando Atta de Oliveira Pantoja promove a criação "+
                                                     "de uma estrutura de comunicação, documentação e informática na UFMA, "+
                                                     "precursora da atual NTI"},
@@ -39,7 +39,7 @@ export default function Historia() {
       </PageBanner>
   
     <div className="mx-auto max-w-7xl px-6"> 
-      <Text_Image texto={{titulo:'Computacão na UFMA', conteudo:'A história da Computação na UFMA é marcada pelo esforço de professores, '+
+      <TextImage texto={{titulo:'Computacão na UFMA', conteudo:'A história da Computação na UFMA é marcada pelo esforço de professores, '+
                                  'estudantes e técnicos que acreditaram no potencial transformador da '+
                                  'tecnologia. Desde os primeiros passos, a área vem se consolidando como '+
                                  'referência no ensino, na pesquisa e na extensão, formando profissionais que '+
@@ -48,12 +48,13 @@ export default function Historia() {
                   imagem={{fonte:'/images/ccet_agora.jpg',alt:'Foto do CCET',tamanho: 259, largura: 585}}
                   inverter={false}
       />
-      <Texto_Simples titulo="Linha do tempo" conteudo="Principais marcos da trajetória da Computação na  UFMA:" />
-      <LinhaTempo itens={itensLinhaTempo}/>
-      {//<Texto_Simples titulo="Nossas formações" conteudo="A COCOM reúne diferentes formações para atender às demandas  da sociedade e do mercado." 
-      }
+      <TextoSimples titulo="Linha do tempo" conteudo="Principais marcos da trajetória da Computação na  UFMA:" />
+
+      <LinhaTempo itens={ItensLinhaTempo}/>
+
       <NossasFormacoes />
-      <Text_Image texto={{titulo:'Uma nova fase da Computação', conteudo:'A criação do curso de Intenligência Artificial e a implementação da ABI '+
+
+      <TextImage texto={{titulo:'Uma nova fase da Computação', conteudo:'A criação do curso de Intenligência Artificial e a implementação da ABI '+
                           'representam uma nova etapa na história da Computação na UFMA. Essas iniciativas ampliam as oportunidades de formação, '+
                           'fortalecem a integração entre os cursos e colocam a universidade ainda mais próxima das demandas tecnológicas e sociais da '+
                           'atualidade.'}}
