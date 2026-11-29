@@ -5,6 +5,32 @@ import PageBanner from '@/components/layout/PageBanner';
 import OportunidadeCard from '@/components/extensao/OportunidadeCard';
 import LigaCard from '@/components/extensao/LigaCard';
 import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
+import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes';
+import ContatoCard from '@/components/cursos/ContatoCard';
+
+
+const duvidasExtensao = [
+  {
+      id: 1,
+      question: 'Como faço para participar de um projeto de extensão?',
+      answer: '(VALIDAR INFOS) Entre em contato com o responsável pelo projeto e acompanhe as oportunidades divulgadas pela coordenação.',
+  },
+  {
+      id: 2,
+      question: 'Qual a diferença entre horas de extensão e atividades complementares?',
+      answer: '(VALIDAR INFOSsss) As atividades de extensão envolvem ações junto à comunidade, enquanto as atividades complementares contribuem para a formação acadêmica do estudante.',
+  },
+  {
+      id: 3,
+      question: 'Como registro e acompanho minhas horas de extensão?',
+      answer: ' (VALIDAR INFOS)As horas de extensão podem ser acompanhadas pelo SIGAA, após o registro e a validação das atividades realizadas.',
+  },
+  {
+      id: 4,
+      question: 'Posso aproveitar atividades realizadas fora da UFMA?',
+      answer: ' (VALIDAR INFOS) Sim, desde que atendam aos requisitos institucionais e sejam aprovadas pela coordenação responsável',
+  },
+]
 
 export default function Extensao() {
   return (
@@ -219,6 +245,15 @@ export default function Extensao() {
 
 
 
+      </section>
+
+      <section className="grid grid-cols-[2fr_1fr] items-start gap-12 py-12">
+          <DuvidasFrequentes
+              cor="cc"
+              perguntas={duvidasExtensao}
+          />
+
+          <ContatoCard cor="cc" />
       </section>
 
       </div>
