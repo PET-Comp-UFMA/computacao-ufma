@@ -1,10 +1,4 @@
-export type Document = {
-    id : string;
-    title : string;
-    url : string;
-    fileName : string;
-    curso : string[]
-}
+import { type Document} from "@/components/documentos/Document";
 
 export default function DocumentItem({ document } : {document : Document}) {
     return (
