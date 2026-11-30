@@ -1,4 +1,5 @@
 import { CorCurso } from './EstruturaCurricular';
+import Link from 'next/link';
 
 const coresSVG: Record<CorCurso, string> = {
     abi: 'text-abi',
@@ -7,7 +8,7 @@ const coresSVG: Record<CorCurso, string> = {
     licenciatura: 'text-licenciatura',
 }
 
-const backgorundColor: Record<CorCurso, string> = {
+const backgroundColor: Record<CorCurso, string> = {
     abi: 'bg-abi',
     cc: 'bg-cc',
     ia: 'bg-ia',
@@ -29,7 +30,7 @@ export default function ContatoCard({
 
                 <div className='text-center flex flex-col items-center gap-1'>
                     <p className='font-sans text-2xl font-bold'>
-                        Ainda com dúvdia?
+                        Ainda com dúvida?
                     </p>
                     <p className='text-lg'>
                         Se você não encontrou a resposta
@@ -38,33 +39,34 @@ export default function ContatoCard({
                         ajudar!
                     </p>
                 </div>
-
-                <div className={`text-lg ${backgorundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
+                <Link
+                    href="/sobre/contato"
+                    className={`text-lg ${backgroundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
                     <p>Fale com a coordenação</p>
                     <MailWhite />
-                </div>
+                </Link>
             </div>
 
             <div className='text-sm flex flex-col gap-2.5'>
-                <div className='flex items-center'>
+                <div className='flex items-center gap-2'>
                     <Calendario cor={cor} />
                     <p>
                         Atendimento presencial: Segunda a sexta, das 8h às 12h e 14h às 18h
                     </p>
                 </div>
-                <div className='flex items-center'>
+                <div className='flex items-center gap-2'>
                     <Local cor={cor} />
                     <p></p>
                     <p>
                         Coordenação de Computação - CCET (UFMA)
                     </p>
                 </div>
-                <div className='flex items-center'>
+                <div className='flex items-center gap-2'>
                     <Mail cor={cor} />
                     <p></p>
-                    <p>
-                        comp.sted@ufma.br
-                    </p>
+                    <a href="mailto:cocom.ccet@ufma.br" className="hover:underline">
+                        cocom.ccet@ufma.br
+                    </a>
                 </div>
             </div>
 

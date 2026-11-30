@@ -1,10 +1,16 @@
 import { CorCurso } from "./EstruturaCurricular";
+type Duvida = {
+    id: number;
+    question: string;
+    answer: string;
+}
 
 type DuvidaProps = {
     id?: number;
     question?: string;
     answer?: string;
     cor: CorCurso;
+    perguntas?:Duvida[];
 }
 
 const coresSeta: Record<CorCurso, string> = {
@@ -39,13 +45,14 @@ const duvidas = [
 
 export default function DuvidasFrequentes({
     cor,
+    perguntas = duvidas,
 }: DuvidaProps) {
     return (
         <div className="Duvidas flex flex-col gap-8 max-w-170">
             <h2 className='text-2xl font-semibold'>Dúvidas frequentes</h2>
 
             <div className='flex flex-col gap-8 w-full'>
-                {duvidas.map((item) => {
+                {perguntas.map((item) => {
                     return (
                         <DuvidaCard key={item.id} question={item.question} answer={item.answer} cor={cor} />
                     );
