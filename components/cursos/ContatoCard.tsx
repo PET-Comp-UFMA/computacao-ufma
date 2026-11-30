@@ -8,7 +8,7 @@ const coresSVG: Record<CorCurso, string> = {
     licenciatura: 'text-licenciatura',
 }
 
-const backgorundColor: Record<CorCurso, string> = {
+const backgroundColor: Record<CorCurso, string> = {
     abi: 'bg-abi',
     cc: 'bg-cc',
     ia: 'bg-ia',
@@ -41,7 +41,7 @@ export default function ContatoCard({
                 </div>
                 <Link
                     href="/sobre/contato"
-                    className={`text-lg ${backgorundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
+                    className={`text-lg ${backgroundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
                     <p>Fale com a coordenação</p>
                     <MailWhite />
                 </Link>
