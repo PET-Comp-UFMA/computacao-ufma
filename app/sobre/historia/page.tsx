@@ -63,9 +63,9 @@ export default function Historia() {
                   dropdown={{tituloDropdown:"Conheça nossos cursos",
                              cursosDropdown:[
                               {nome:"Área Básica de Ingresso",link:"/cursos/abi"},
-                              {nome:"Ciência da Computação",link:"/extensao"},
-                              {nome:"Inteligência Artificial",link:"/sobre/contato"},
-                              {nome:"Licenciatura em Computação e Informática",link:"/documentos"}
+                              {nome:"Ciência da Computação",link:"/cursos/cc"},
+                              {nome:"Inteligência Artificial",link:"/cursos/ia"},
+                              {nome:"Licenciatura em Computação e Informática",link:"/cursos/licenciatura"}
                              ]
                   }}
       />
