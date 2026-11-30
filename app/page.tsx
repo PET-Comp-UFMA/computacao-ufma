@@ -42,10 +42,12 @@ export default function Inicio() {
       />
 
       <EscolhaCurso />
+      <div className="bg-azul-escuro h-200">
 
-      <div className="px-[40px]">
+      </div>
+      <div className="px-[40px] mt-8 mb-8">
         <div className="h-1 w-30 bg-verde-claro"></div>
-        <h2 className='text-azul-escuro text-[48px] font-semibold '>Publicações Recentes</h2>
+        <h2 className='text-azul-escuro text-[48px] mt-2 font-semibold '>Publicações Recentes</h2>
         <div className="flex justify-between items-center">
           <p className='text-azul-escuro text-[16px] font-normal'>
             Pesquisas de professores e alunos dos cursos de computação na UFMA

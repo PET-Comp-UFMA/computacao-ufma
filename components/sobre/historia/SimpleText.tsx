@@ -3,7 +3,7 @@ type Texto = {
     conteudo:string;
 }
 
-export default function Texto_Simples({titulo,conteudo}:Texto){
+export default function TextoSimples({titulo,conteudo}:Texto){
      return(
         <div>
             <h2 className="text-3xl font-semibold text-texto-escuro">{titulo}</h2>
