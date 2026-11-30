@@ -139,8 +139,8 @@ export default async function Curso({
           <InfoCurso rotulo="Turno" valor={dados.turno} />
         </div>
       </PageBanner>
-      
-      <MenuCurso /> {}
+
+      <MenuCurso /> { }
 
       <div className="mx-auto max-w-6xl space-y-15 px-4 py-8">
         <SobreCurso paragrafos={dados.sobre} />

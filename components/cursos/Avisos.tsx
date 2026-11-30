@@ -24,7 +24,7 @@ export function AvisoCard({
     url = "#",
 }: AvisoCardProps) {
     return (
-        <div className="w-96 h-58 rounded-2xl bg-white shadow-cards pt-10 pb-6 px-10 flex flex-col justify-between">
+        <div className="w-96 h-58 rounded-2xl bg-white shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] pt-10 pb-6 px-10 flex flex-col justify-between">
 
             <div>
                 <h2 className="font-semibold text-2xl text-texto-escuro">
