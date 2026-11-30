@@ -57,13 +57,12 @@ export default function DuvidasFrequentes({
 }
 
 function DuvidaCard({
-    id,
     question,
     answer,
     cor,
 }: DuvidaProps) {
     return (
-        <details key={id} className='bg-[#E8EEF4] rounded-xl px-5 py-1 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] overflow-hidden'>
+        <details className='group bg-[#E8EEF4] rounded-xl px-5 py-1 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] overflow-hidden'>
             <summary className='flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-medium text-azul-escuro'>
                 <p>&quot;{question}&quot;</p>
                 <SetaSvg cor={cor} />
