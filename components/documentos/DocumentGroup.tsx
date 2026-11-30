@@ -1,0 +1,44 @@
+"use client";
+
+import { type Document} from "@/components/documentos/Document";
+import DocumentItem from "@/components/documentos/DocumentItem";
+import { Maximize2, Minimize2 } from "lucide-react";
+import { useId, useState } from "react";
+
+const INITIAL_VISIBLE = 10;
+
+export default function DocumentGroup({ title, documents } : { title: string, documents : Document[] }) {
+    const [expanded, setExpanded] = useState(false);
+    const listId = useId();
+
+    const hasMore = documents.length > INITIAL_VISIBLE;
+    const visible = expanded ? documents : documents.slice(0, INITIAL_VISIBLE);
+
+    return (
+        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
+            <header className="flex items-center justify-between bg-verde-claro px-4 py-3">
+                <h2 className="text-sm font-semibold">{title}</h2>
+                {hasMore && (
+                    <button 
+                        type="button"
+                        onClick={() => setExpanded((prev) => !prev)}
+                        aria-expanded={expanded}
+                        aria-controls={listId}
+                        aria-label={expanded ? "Recolher" : "Expandir"}
+                        className="cursor-pointer"
+                    >
+                        {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                    </button>
+                )}
+            </header>
+
+            <ul id={listId} className="px-4 py-2">
+                {visible.map((doc) => (
+                    <li key={doc.id}> 
+                        <DocumentItem document={doc} /> 
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
