@@ -20,11 +20,11 @@ export default function Header(){
             <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex">
               <Link href="/cursos/abi/">Área Básica de Ingresso(ABI)</Link>
               <hr/>
-              <Link href="#">Ciência da Computação</Link>
+              <Link href="cursos/cc">Ciência da Computação</Link>
               <hr/>
-              <Link href="#">Inteligência Artificial</Link>
+              <Link href="cursos/ia">Inteligência Artificial</Link>
               <hr />
-              <Link href="#">Licenciatura</Link>
+              <Link href="cursos/licenciatura">Licenciatura</Link>
             </div>
           </div>
 
