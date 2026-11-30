@@ -6,7 +6,7 @@ import EstruturaCurricular, {
   type CorCurso,
 } from '@/components/cursos/EstruturaCurricular'
 import SobreCurso from '@/components/cursos/SobreCurso'
-import { ReconhecimentoCurso } from '@/components/cursos/ReconhecimentoCruso'
+import { ReconhecimentoCurso } from '@/components/cursos/ReconhecimentoCurso'
 import { Avisos } from '@/components/cursos/Avisos'
 import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes'
 import ContatoCard from '@/components/cursos/ContatoCard'
@@ -139,6 +139,8 @@ export default async function Curso({
           <InfoCurso rotulo="Turno" valor={dados.turno} />
         </div>
       </PageBanner>
+      
+      <MenuCurso /> {}
 
       <MenuCurso /> { }
 
