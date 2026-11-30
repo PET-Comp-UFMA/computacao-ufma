@@ -57,7 +57,6 @@ export default function DuvidasFrequentes({
 }
 
 function DuvidaCard({
-    id,
     question,
     answer,
     cor,
