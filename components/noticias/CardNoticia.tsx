@@ -9,6 +9,8 @@ export interface NoticiaProps {
     data: string;
     curso: string;
     imagemUrl: string;
+    tempoLeitura: string;
+    conteudo:string[];
 }
 
 interface CardNoticiaProps {
@@ -27,7 +29,9 @@ export default function CardNoticia({ noticia }: CardNoticiaProps) {
             </div>
             <div className="flex-1">
                 <p className="mb-1 flex items-center gap-2 text-base text-gray-500">
-                    {noticia.data} | {noticia.curso}
+                    <span>{noticia.data}</span>
+                    <span>|</span>
+                    <span>{noticia.curso}</span>
                 </p>
                 <h3 className="mt-2 mb-2 text-xl font-bold">
                     {noticia.titulo}

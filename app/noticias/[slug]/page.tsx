@@ -1,9 +1,102 @@
+// Biblioteca de ícones
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+
+// Ícones usados na página
+import { faWhatsapp} from '@fortawesome/free-brands-svg-icons'
+import { faLink, faShareNodes} from '@fortawesome/free-solid-svg-icons'
+
+// Importações do Next.js
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import Image from 'next/image';
+
+// Importação de outros arquivos
+import { NOTICIAS_MOCK } from '@/app/noticias/page';
+import Breadcrumb from '@/components/layout/Breadcrumb';
+import PageBanner from '@/components/layout/PageBanner';
+
 export default async function Noticia({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params
+  const { slug } = await params;
 
-  return <h1>Notícia: {slug}</h1>
+  const noticia = NOTICIAS_MOCK.find((item) => item.slug === slug);
+  if (!noticia) {
+    notFound();
+  }
+
+  return (
+    <main className="bg-fundo-claro text-texto-escuro">
+      <PageBanner
+              imagem="/images/foto_entrada_ccet.png"
+              titulo="Notícias"
+              subtitulo="Confira as últimas notícias sobre os cursos e próximas datas importantes."
+            >
+              <Breadcrumb
+                itens={[
+                  { nome: 'Início', href: '/' },
+                  { nome: 'Notícias' },
+                ]}
+              />
+        </PageBanner>
+    <section className="mx-auto max-w-7xl px-4 py-10">
+      <div className="mb-6">
+        <Link
+          href="/noticias"
+          className="inline-flex items-center gap-2 rounded-full border border-verde-claro px-4 py-2 text-sm font-medium text-verde-claro transition-colors hover:bg-verde-claro/10"
+        >
+          <span>←</span>
+          <span>Voltar para Notícias</span>
+        </Link>
+      </div>
+
+      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600 sm:text-sm">
+        <span>{noticia.data}</span>
+        <span>|</span>
+        <span>{noticia.curso}</span>
+        <span>|</span>
+        <span>{noticia.tempoLeitura}</span>
+      </div>
+
+      <h1 className="mb-4 text-3xl font-bold leading-tight text-azul-escuro md:text-4xl">
+        {noticia.titulo}
+      </h1>
+
+      <p className="mb-8 text-base leading-relaxed text-gray-700 md:text-lg">
+        {noticia.resumo}
+      </p>
+
+      <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-3xl">
+        <Image
+          src={noticia.imagemUrl}
+          alt={noticia.titulo}
+          fill
+          sizes="(max-width: 768px) 100vw, 896px"
+          className="object-cover"
+        />
+      </div>
+
+      <article className="space-y-4 text-xl leading-relaxed text-gray-800 ">
+        {noticia.conteudo.map((paragrafo, index) => (
+          <p key={index}>{paragrafo}</p>
+        ))}
+      </article>
+
+      <div className="mt-8 border-t border-color-divisoria"></div>
+
+      <div className="mt-10 flex items-center gap-3">
+        <span className="text-base font-semibold">Compartilhe:</span>
+
+        <div className='flex gap-5 items-center text-verde-claro '>
+          <Link href="#"><FontAwesomeIcon icon={faWhatsapp} className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+          <Link href="#"><FontAwesomeIcon icon={faLink} className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+          <Link href="#"><FontAwesomeIcon icon={faShareNodes}className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+        </div>
+      </div>
+
+    </section>
+  </main>  
+  );
 }
