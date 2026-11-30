@@ -4,6 +4,8 @@ interface UltimasNoticiasProps {
     noticias: NoticiaProps[];
 }
 
+// Função para renderizar a seção de últimas notícias com 
+// cada notícia sendo representada pelo componente CardNoticia
 export default function UltimasNoticias({ noticias }: UltimasNoticiasProps) {
     return (
         <section className="mx-auto max-w-7xl px-4 py-12 text-texto-escuro">

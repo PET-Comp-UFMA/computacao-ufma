@@ -22,6 +22,7 @@ export default async function Noticia({
 }) {
   const { slug } = await params;
 
+  // busca a noticia correspondente ao slug fornecido
   const noticia = NOTICIAS_MOCK.find((item) => item.slug === slug);
   if (!noticia) {
     notFound();
@@ -41,7 +42,10 @@ export default async function Noticia({
                 ]}
               />
         </PageBanner>
+
     <section className="mx-auto max-w-7xl px-4 py-10">
+
+      {/* Botão de voltar para a página de notícias */}
       <div className="mb-6">
         <Link
           href="/noticias"
@@ -51,7 +55,8 @@ export default async function Noticia({
           <span>Voltar para Notícias</span>
         </Link>
       </div>
-
+      
+      {/* Informações da notícia */}
       <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600 sm:text-sm">
         <span>{noticia.data}</span>
         <span>|</span>
@@ -59,7 +64,8 @@ export default async function Noticia({
         <span>|</span>
         <span>{noticia.tempoLeitura}</span>
       </div>
-
+      
+      {/* Título e resumo da notícia */}
       <h1 className="mb-4 text-3xl font-bold leading-tight text-azul-escuro md:text-4xl">
         {noticia.titulo}
       </h1>
@@ -78,21 +84,25 @@ export default async function Noticia({
         />
       </div>
 
+      {/* Conteúdo da notícia */}
       <article className="space-y-4 text-xl leading-relaxed text-gray-800 ">
         {noticia.conteudo.map((paragrafo, index) => (
           <p key={index}>{paragrafo}</p>
         ))}
       </article>
-
+      
+      {/* Divisor entre o conteúdo da notícia e a seção de compartilhamento */}
       <div className="mt-8 border-t border-color-divisoria"></div>
 
       <div className="mt-10 flex items-center gap-3">
         <span className="text-base font-semibold">Compartilhe:</span>
-
         <div className='flex gap-5 items-center text-verde-claro '>
-          <Link href="#"><FontAwesomeIcon icon={faWhatsapp} className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
-          <Link href="#"><FontAwesomeIcon icon={faLink} className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
-          <Link href="#"><FontAwesomeIcon icon={faShareNodes}className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+          <Link href="#"><FontAwesomeIcon icon={faWhatsapp} 
+          className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+          <Link href="#"><FontAwesomeIcon icon={faLink}
+          className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
+          <Link href="#"><FontAwesomeIcon icon={faShareNodes}
+          className='w-11 h-11 rounded-lg border border-verde-claro p-2'/></Link>
         </div>
       </div>
 

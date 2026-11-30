@@ -1,5 +1,7 @@
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
+
+//Importando componentes de notícias
 import AgendaSemestre, { EventoAgenda } from '@/components/noticias/AgendaSemestre';
 import UltimasNoticias from '@/components/noticias/UltimasNoticias';
 
