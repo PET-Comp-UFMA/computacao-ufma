@@ -3,6 +3,34 @@ import EntendaExtensaoCard from '@/components/extensao/EntendaExtensaoCard';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import OportunidadeCard from '@/components/extensao/OportunidadeCard';
+import LigaCard from '@/components/extensao/LigaCard';
+import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
+import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes';
+import ContatoCard from '@/components/cursos/ContatoCard';
+
+
+const duvidasExtensao = [
+  {
+      id: 1,
+      question: 'Como faço para participar de um projeto de extensão?',
+      answer: '(VALIDAR INFOS) Entre em contato com o responsável pelo projeto e acompanhe as oportunidades divulgadas pela coordenação.',
+  },
+  {
+      id: 2,
+      question: 'Qual a diferença entre horas de extensão e atividades complementares?',
+      answer: '(VALIDAR INFOSsss) As atividades de extensão envolvem ações junto à comunidade, enquanto as atividades complementares contribuem para a formação acadêmica do estudante.',
+  },
+  {
+      id: 3,
+      question: 'Como registro e acompanho minhas horas de extensão?',
+      answer: ' (VALIDAR INFOS)As horas de extensão podem ser acompanhadas pelo SIGAA, após o registro e a validação das atividades realizadas.',
+  },
+  {
+      id: 4,
+      question: 'Posso aproveitar atividades realizadas fora da UFMA?',
+      answer: ' (VALIDAR INFOS) Sim, desde que atendam aos requisitos institucionais e sejam aprovadas pela coordenação responsável',
+  },
+]
 
 export default function Extensao() {
   return (
@@ -127,6 +155,107 @@ export default function Extensao() {
             </OportunidadeCard>
           </div>
         </section>
+
+        <section className="py-12">
+          <div className="mb-3 h-1 w-16 rounded-full bg-verde-claro" />
+
+          <h2 className="text-2xl font-bold text-texto-escuro md:text-3xl">
+              Ligas de Computação
+          </h2>
+
+          <p className="mt-2 text-sm text-texto-escuro md:text-base">
+              Conheça as ligas acadêmicas ativas do curso de Ciência da Computação da UFMA.
+          </p>
+
+          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+              <LigaCard
+                  logoSrc="/logos/ladsisC.png"
+                  logoAlt="Logo da LADSIS"
+                  titulo="LADSIS"
+                  descricao="Liga Acadêmica de Desenvolvimento de Sistemas"
+                  categoria="Desenvolvimento Web"
+                  href="#"
+              />
+
+              <LigaCard
+                  logoSrc="/logos/lasegC.png"
+                  logoAlt="Logo da LADSIS"
+                  titulo="LASEG"
+                  descricao="Liga Acadêmica de Cibersegurança"
+                  categoria="Cibersegurança"
+                  href="#"
+              />
+
+              <LigaCard
+                  logoSrc="/logos/lajdC.png"
+                  logoAlt="Logo da LADSIS"
+                  titulo="LAJD"
+                  descricao="Liga Acadêmica de Jogos Digitais"
+                  categoria="Desenvolvimento de Jogos"
+                  href="#"
+              />
+
+              <LigaCard
+                  logoSrc="/logos/lacro.png"
+                  logoAlt="Logo da LADSIS"
+                  titulo="LACRO"
+                  descricao="Liga Acadêmica de Robótica"
+                  categoria="Robótica"
+                  href="#"
+              />
+
+          </div>
+      </section>
+
+      <section className='py-12'>
+        <div className='mb-3 h-1 w-16 rounded-full bg-verde-claro' />
+
+        <h2 className='text-2xl font-bold text-texto-escuro md:text-3xl'>
+          Projetos de Extensão
+        </h2>
+
+        <p className='mt-2 text-sm text-texto-escuro md:text-base'>
+          Conheça as iniciativas que aproximam a Computação da comunidade.
+        </p>
+
+        <div className='mt-8 flex flex-col gap-4'>
+
+          <ProjetoExtensaoCard
+          titulo="Informática para a Terceira Idade"
+          descricao="Inclusão digital e aprendizado de informática para pessoas idosas."
+          coordenacao="Portela e Inez"
+          href="#"
+          />
+
+          <ProjetoExtensaoCard
+            titulo="Projeto de Apoio às Ações Extensionistas do Grupo PET"
+            descricao="Apoio às atividades de extensão desenvolvidas pelo PET junto à comunidade."
+            coordenacao="Geraldo Braz Junior"
+            href="#"
+          />
+
+          <ProjetoExtensaoCard
+            titulo="TecnoInova Extensão"
+            descricao="Descrição a confirmar."
+            coordenacao="Geraldo Braz Junior"
+            href="#"
+          />  
+        </div>
+
+
+
+      </section>
+
+      <section className="grid grid-cols-[2fr_1fr] items-start gap-12 py-12">
+          <DuvidasFrequentes
+              cor="cc"
+              perguntas={duvidasExtensao}
+          />
+
+          <ContatoCard cor="cc" />
+      </section>
+
       </div>
     </main>
   );
