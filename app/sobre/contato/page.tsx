@@ -5,6 +5,7 @@ import ContatoLocalizacao from '@/components/sobre/ContatoLocalizacao'
 
 export const metadata = {
   title: 'Contatos | Computação UFMA',
+  description: 'Encontre os canais de atendimento, contatos da coordenação e localização dos cursos de Computação da UFMA.',
 }
 
 export default function Contato() {
