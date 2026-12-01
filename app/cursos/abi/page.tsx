@@ -6,6 +6,12 @@ import { CorCurso } from '@/components/cursos/EstruturaCurricular'
 import InfoCurso from '@/components/cursos/InfoCurso'
 import SobreCurso from '@/components/cursos/SobreCurso'
 import PageBanner from '@/components/layout/PageBanner'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Área Básica de Ingresso | Computação UFMA',
+  description:'Conheça a Área Básica de Ingresso e as possibilidades de formação nos cursos de Computação da UFMA.',
+}
 
 type dadosABI = {
   sobre: string[],
