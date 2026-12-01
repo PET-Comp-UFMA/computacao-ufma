@@ -8,7 +8,9 @@ export default function Header(){
 
   return (
     <header className="bg-azul-escuro text-texto-claro flex justify-between items-center px-4">
-      <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      <Link href="/"> 
+        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      </Link>
 
       {/* Nav com links */}
       <nav className="text-[12px] flex gap-6.5 tracking-widest">
