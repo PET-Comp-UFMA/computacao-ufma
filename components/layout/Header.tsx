@@ -8,7 +8,9 @@ export default function Header(){
 
   return (
     <header className="bg-azul-escuro text-texto-claro flex justify-between items-center px-4">
-      <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      <Link href="/"> 
+        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      </Link>
 
       {/* Nav com links */}
       <nav className="text-[12px] flex gap-6.5 tracking-widest">
@@ -28,7 +30,16 @@ export default function Header(){
             </div>
           </div>
 
-          <Link href="/pesquisa/publicacoes/"  className={paginaAtual=="pesquisa" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>PESQUISAS</Link>
+          {/* Pesquisa cursos */}
+          <div id="menuCursos" className={paginaAtual=="pesquisa" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
+            <p>PESQUISAS</p>
+            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex">
+              <Link href="/pesquisa/laboratorios">Laboratórios</Link>
+              <hr/>
+              <Link href="/pesquisa/publicacoes">Publicações</Link>
+            </div>
+          </div>
+
           <Link href="/extensao/"  className={paginaAtual=="extensao" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>EXTENSÃO</Link>
           <Link href="/noticias/"  className={paginaAtual=="noticias" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>NOTÍCIAS</Link>
           <Link href="/documentos/"  className={paginaAtual=="documentos" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>DOCUMENTOS</Link>
