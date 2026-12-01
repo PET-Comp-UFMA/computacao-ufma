@@ -8,6 +8,9 @@ import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
 import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes';
 import ContatoCard from '@/components/cursos/ContatoCard';
 
+export const metadata = {
+  title: 'Extensão | Computação UFMA',
+}
 
 const duvidasExtensao = [
   {
