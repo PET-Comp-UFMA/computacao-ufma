@@ -3,6 +3,10 @@ import PageBanner from '@/components/layout/PageBanner'
 import ContatoSetores from '@/components/sobre/ContatoSetores'
 import ContatoLocalizacao from '@/components/sobre/ContatoLocalizacao'
 
+export const metadata = {
+  title: 'Contatos | Computação UFMA',
+}
+
 export default function Contato() {
   return (
     <main>
