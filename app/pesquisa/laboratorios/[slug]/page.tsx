@@ -18,6 +18,8 @@ function buscarLaboratorio(slug: string) {
   return laboratorio
 }
 
+export const ensureStatic = 'navigation'
+
 export function generateStaticParams() {
   return laboratorios.map(laboratorio => ({ slug: laboratorio.id }))
 }
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: LaboratorioPageProps): Promis
   }
 }
 
-export default async function LaboratorioPage({ params }: LaboratorioPageProps) {
+async function ConteudoLaboratorio({ params }: LaboratorioPageProps) {
   const { slug } = await params
   const laboratorio = buscarLaboratorio(slug)
 
@@ -66,5 +68,13 @@ export default async function LaboratorioPage({ params }: LaboratorioPageProps) 
         </div>
       </div>
     </main>
+  )
+}
+
+export default function LaboratorioPage({ params }: LaboratorioPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <ConteudoLaboratorio params={params} />
+    </Suspense>
   )
 }
