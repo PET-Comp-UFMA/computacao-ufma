@@ -7,6 +7,7 @@ import LigaCard from '@/components/extensao/LigaCard';
 import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
 import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes';
 import ContatoCard from '@/components/cursos/ContatoCard';
+import { ligas, oportunidades } from '@/components/extensao/dados';
 
 export const metadata = {
   title: 'Extensão | Computação UFMA',
@@ -124,38 +125,19 @@ export default function Extensao() {
           </div>
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <OportunidadeCard
-              logoSrc="/logos/petcomp.svg"
-              logoAlt="Logo do Programa de Educação Tutorial (PETComp)"
-              categoria="Programa"
-              titulo="PETComp"
-              subtitulo="Programa de Educação Tutorial"
-              href="#"
-            >
-              Desenvolve ações de ensino, pesquisa e extensão, contribuindo para a formação acadêmica no curso.
-            </OportunidadeCard>
-
-            <OportunidadeCard
-              logoSrc="/logos/lorde.svg"
-              logoAlt="Logo da Associação Atlética Acadêmica LORDE"
-              categoria="Associação"
-              titulo="LORDE"
-              subtitulo="Associação Atlética Acadêmica"
-              href="#"
-            >
-              Integra os estudantes por meio do esporte, de eventos e ações que fortalecem a vida acadêmica.
-            </OportunidadeCard>
-
-            <OportunidadeCard
-              logoSrc="/logos/dacomp.svg"
-              logoAlt="Logo do Diretório Acadêmico de Computação (DAComp)"
-              categoria="Associação"
-              titulo="DAComp"
-              subtitulo="Diretório Acadêmico de Computação"
-              href="#"
-            >
-              Representa o corpo discente, defende os interesses dos estudantes e promove iniciativas no curso.
-            </OportunidadeCard>
+            {oportunidades.map(grupo => (
+              <OportunidadeCard
+                key={grupo.id}
+                logoSrc={grupo.logo}
+                logoAlt={`Logo de ${grupo.nome}`}
+                categoria={grupo.categoria}
+                titulo={grupo.nome}
+                subtitulo={grupo.descricao}
+                href={`/extensao/${grupo.id}`}
+              >
+                {grupo.sobre}
+              </OportunidadeCard>
+            ))}
           </div>
         </section>
 
@@ -172,41 +154,17 @@ export default function Extensao() {
 
           <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
-              <LigaCard
-                  logoSrc="/logos/ladsisC.png"
-                  logoAlt="Logo da LADSIS"
-                  titulo="LADSIS"
-                  descricao="Liga Acadêmica de Desenvolvimento de Sistemas"
-                  categoria="Desenvolvimento Web"
-                  href="#"
-              />
-
-              <LigaCard
-                  logoSrc="/logos/lasegC.png"
-                  logoAlt="Logo da LADSIS"
-                  titulo="LASEG"
-                  descricao="Liga Acadêmica de Cibersegurança"
-                  categoria="Cibersegurança"
-                  href="#"
-              />
-
-              <LigaCard
-                  logoSrc="/logos/lajdC.png"
-                  logoAlt="Logo da LADSIS"
-                  titulo="LAJD"
-                  descricao="Liga Acadêmica de Jogos Digitais"
-                  categoria="Desenvolvimento de Jogos"
-                  href="#"
-              />
-
-              <LigaCard
-                  logoSrc="/logos/lacro.png"
-                  logoAlt="Logo da LADSIS"
-                  titulo="LACRO"
-                  descricao="Liga Acadêmica de Robótica"
-                  categoria="Robótica"
-                  href="#"
-              />
+              {ligas.map(grupo => (
+                <LigaCard
+                  key={grupo.id}
+                  logoSrc={grupo.logo}
+                  logoAlt={`Logo de ${grupo.nome}`}
+                  titulo={grupo.nome}
+                  descricao={grupo.descricao}
+                  categoria={grupo.categoria}
+                  href={`/extensao/${grupo.id}`}
+                />
+              ))}
 
           </div>
       </section>
