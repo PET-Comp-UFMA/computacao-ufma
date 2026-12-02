@@ -1,12 +1,12 @@
-import TextImage from "../../../components/sobre/historia/TextImage";
-import TextoSimples from "../../../components/sobre/historia/SimpleText";  
+import TextImage from "@/components/sobre/historia/TextImage";
+import TextoSimples from "@/components/sobre/historia/SimpleText";  
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import { NossasFormacoes } from '@/components/sobre/historia/NossasFormacoes';
 import LinhaTempo from "@/components/sobre/historia/LinhaTempo";
 
 
-const ItensLinhaTempo=[
+const itensLinhaTempo=[
   {ano:1976, titulo:"Os primeiros passos", conteudo:"O professor João Fernando Atta de Oliveira Pantoja promove a criação "+
                                                     "de uma estrutura de comunicação, documentação e informática na UFMA, "+
                                                     "precursora da atual NTI"},
@@ -50,7 +50,7 @@ export default function Historia() {
       />
       <TextoSimples titulo="Linha do tempo" conteudo="Principais marcos da trajetória da Computação na  UFMA:" />
 
-      <LinhaTempo itens={ItensLinhaTempo}/>
+      <LinhaTempo itens={itensLinhaTempo}/>
 
       <NossasFormacoes />
 

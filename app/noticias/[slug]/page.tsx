@@ -57,7 +57,7 @@ export default async function Noticia({
       </div>
       
       {/* Informações da notícia */}
-      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600 sm:text-sm">
+      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-texto-escuro sm:text-sm">
         <span>{noticia.data}</span>
         <span>|</span>
         <span>{noticia.curso}</span>
@@ -70,7 +70,7 @@ export default async function Noticia({
         {noticia.titulo}
       </h1>
 
-      <p className="mb-8 text-base leading-relaxed text-gray-700 md:text-lg">
+      <p className="mb-8 text-base leading-relaxed text-texto-escuro md:text-lg">
         {noticia.resumo}
       </p>
 
@@ -85,7 +85,7 @@ export default async function Noticia({
       </div>
 
       {/* Conteúdo da notícia */}
-      <article className="space-y-4 text-xl leading-relaxed text-gray-800 ">
+      <article className="space-y-4 text-xl leading-relaxed text-texto-escuro ">
         {noticia.conteudo.map((paragrafo, index) => (
           <p key={index}>{paragrafo}</p>
         ))}

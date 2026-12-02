@@ -25,7 +25,7 @@ export default function DropdownCursos({Nome,Cursos}:{Nome:string; Cursos:Curso[
                             href={curso.link}
                             className="block whitespace-nowrap rounded-xl text-sm py-2"
                         >{curso.nome}</Link>
-                        <span className="mx-auto block h-px w-auto bg-white"></span>
+                        <span className="mx-auto block h-px w-auto bg-texto-claro"></span>
                     </li>
                 ))}
                 

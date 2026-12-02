@@ -1,7 +1,7 @@
 'use client';
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
-import { Card } from "@/components/sobre/equipe/card";
+import { Card } from "@/components/sobre/equipe/Card";
 import {useState} from "react";
 
 

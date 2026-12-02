@@ -27,7 +27,7 @@ export default function Caminhos() {
                 <Seta />
 
                 <CaminhoCard borda={true} etapa="Etapa 3" title="Escolha do Curso" subtitle="[Critério de escolha]" />
-                {/* <div className='bg-white rounded-2xl border-2 border-abi w-60 h-40 py-1.5 px-3'>
+                {/* <div className='bg-texto-claro rounded-2xl border-2 border-abi w-60 h-40 py-1.5 px-3'>
                     <p className='text-abi'>Etapa 3</p>
                     <p className='font-semibold text-xl'>Escolha do Curso</p>
                     <p>[Critério de escolha]</p>
@@ -48,7 +48,7 @@ export function CaminhoCard({
     subtitle,
 }: CaminhoCardProps) {
     return (
-        <div className={`bg-white rounded-2xl ${borda && "border-abi border-2"} w-60 h-40 py-1.5 px-3 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]`}>
+        <div className={`bg-texto-claro rounded-2xl ${borda && "border-abi border-2"} w-60 h-40 py-1.5 px-3 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]`}>
             <p className='text-abi'>{etapa}</p>
             <p className='font-semibold text-xl'>{title}</p>
             <p>{subtitle}</p>
@@ -59,7 +59,7 @@ export function CaminhoCard({
 export function OpcoesCurso() {
     return (
         <div className='w-72 flex flex-col gap-2.5'>
-            <div className=' bg-white rounded-2xl h-14 border-2 border-cc flex flex-col'>
+            <div className=' bg-texto-claro rounded-2xl h-14 border-2 border-cc flex flex-col'>
                 <div className='w-full h-3 bg-cc rounded-t-2xl'></div>
                 <div className='flex justify-between items-center px-3 h-full'>
                     <p>Ciência da Computação</p>
@@ -67,7 +67,7 @@ export function OpcoesCurso() {
                 </div>
             </div>
 
-            <div className='bg-white rounded-2xl h-14 border-2 border-ia flex flex-col'>
+            <div className='bg-texto-claro rounded-2xl h-14 border-2 border-ia flex flex-col'>
                 <div className='w-full h-3 bg-ia rounded-t-2xl'></div>
                 <div className='flex justify-between items-center px-3 h-full'>
                     <p>Inteligência Artificial</p>

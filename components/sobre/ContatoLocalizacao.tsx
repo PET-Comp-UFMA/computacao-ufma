@@ -6,7 +6,7 @@ export default function ContatoLocalizacao() {
 
             <div className="flex flex-1 flex-col gap-4">
 
-                <section className="flex flex-1 flex-col rounded-lg bg-white p-6 text-texto-escuro">
+                <section className="flex flex-1 flex-col rounded-lg bg-texto-claro p-6 text-texto-escuro">
                     <h2 className="mb-4 text-2xl font-bold">
                         Nosso endereço
                     </h2>
@@ -19,7 +19,7 @@ export default function ContatoLocalizacao() {
                     </address>
                 </section>
 
-                <section className="rounded-lg bg-white p-6 text-texto-escuro">
+                <section className="rounded-lg bg-texto-claro p-6 text-texto-escuro">
                     <h2 className="mb-4 text-2xl font-bold">
                         Mapa
                     </h2>
