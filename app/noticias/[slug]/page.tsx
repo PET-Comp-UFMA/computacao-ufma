@@ -1,5 +1,3 @@
-import { Suspense} from 'react'
-
 // Biblioteca de ícones
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -17,7 +15,11 @@ import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 
-async function NoticiaConteudo({
+export function generateStaticParams() {
+  return NOTICIAS_MOCK.map((noticia) => ({ slug: noticia.slug }));
+}
+
+export default async function Noticia({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -110,16 +112,4 @@ async function NoticiaConteudo({
     </section>
   </main>  
   );
-}
-
-export default function Noticias({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <Suspense fallback={null}>
-      <NoticiaConteudo params={params} />
-    </Suspense>
-  )
 }
