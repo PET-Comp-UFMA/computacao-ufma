@@ -24,6 +24,7 @@ export type Membro = {
 }
 
 export type Laboratorio = {
+  // Identificador estável usado como slug em /pesquisa/laboratorios/[slug].
   id: string
   nome: string
   descricao: string
@@ -31,9 +32,9 @@ export type Laboratorio = {
   larguraLogo: number
   alturaLogo: number
   fundo: string
-  // Cor do laboratório (a mesma da faixa do card), usada no fundo do modal.
+  // Cor do laboratório (a mesma da faixa do card), usada no topo da página.
   cor: string
-  // Campos do modal "Saiba mais". São opcionais: o modal só mostra
+  // Campos da página de detalhes. São opcionais: a página só mostra
   // as seções que tiverem conteúdo.
   subtitulo?: string
   local?: string
