@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { ModalPerfil } from "./ModalPerfil";
+import Image from 'next/image';
 interface CardProps{
   nome: string;
   imagem: string;
@@ -27,7 +28,13 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
     <div className={corFundo + " " + corBorda + " rounded-[25px] w-95 h-50 overflow-hidden"}>
       <div className = "flex flex-row gap-0.5">
         <div className = "h-28 w-26 px-4 py-4 flex overflow-hidden">
-          <img className="w-full h-auto object-fill rounded-tl-[19px]" src ={imagem} alt= {"Foto de perfil de " + nome}></img>
+          <Image
+           className="w-full h-auto object-fill rounded-tl-[19px]" 
+           src ={imagem} 
+           alt= {"Foto de perfil de " + nome}
+           width={300}
+           height={300}
+           />
         </div>
         <div className=" flex flex-1 items-center ">
           <span className={"font-sans text-xl font-medium " + corTexto}>{nome}</span>
@@ -42,20 +49,38 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
       <div className="flex flex-row gap-3 px-3.5 py-2">
         <div className = "flex flex-row gap-2.5 w-28 p-1 ">
           <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110 ">
-            <img  src="/icons/linkedin.svg" alt="LinkedIn" />
+            <Image
+              src="/icons/linkedin.svg" 
+              alt="LinkedIn"
+              width={30}
+              height={300}
+               />
           </a>
           <a href={lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <img  src="/icons/lattes.svg" alt="Lattes" />
+            <Image  src="/icons/lattes.svg" 
+            alt="Lattes"
+            width={30}
+            height={300}
+             />
           </a>
           <a href={`mailto:${email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <img src="/icons/gmail.svg" alt="E-mail" />
+            <Image src="/icons/gmail.svg"
+            alt="E-mail"
+            width={30}
+            height={300}
+             />
           </a>
         </div>
       
         <div className="flex flex-1 px-3">
           <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:scale-105 focus-visible:scale-105 ">
             <p className="text-texto-claro font-sans text-xs font-medium">Ver Mais</p>
-            <img className="flex flex-0 w-6" src="/icons/setaCirculo.svg" alt="Seta"></img>
+            <Image className="flex flex-0 w-6"
+            src="/icons/setaCirculo.svg"
+            alt="Seta"
+            width={30}
+            height={300}
+            />
           </button>
         </div>
         {aberto && (

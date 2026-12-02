@@ -15,7 +15,7 @@ export default function CardCoordenador({
   foto,
 }: CardCoordenadorProps) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl bg-white/15 p-3 pr-8 backdrop-blur-sm md:absolute md:top-6 md:right-16">
+    <div className="flex items-center gap-4 rounded-2xl bg-texto-claro/15 p-3 pr-8 backdrop-blur-sm md:absolute md:top-6 md:right-16">
       {foto ? (
         <Image
           src={foto}
@@ -25,7 +25,7 @@ export default function CardCoordenador({
           className="size-16 rounded-full object-cover"
         />
       ) : (
-        <div className="size-16 rounded-full bg-white/40" />
+        <div className="size-16 rounded-full bg-texto-claro/40" />
       )}
 
       <div className="text-sm">

@@ -23,7 +23,7 @@ export default function ContatoCard({
     cor,
 }: ContatoCardProps) {
     return (
-        <div className="Contato bg-(--color-azul-escuro) text-white py-3 px-8 h-fit max-w-sm rounded-2xl flex flex-col gap-5">
+        <div className="Contato bg-(--color-azul-escuro) text-texto-claro py-3 px-8 h-fit max-w-sm rounded-2xl flex flex-col gap-5">
 
             <div className='flex flex-col items-center gap-5'>
                 <Baloes cor={cor} />

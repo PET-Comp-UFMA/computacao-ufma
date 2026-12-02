@@ -43,7 +43,13 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
                 </button>
                 <section className = "w-62.5 shrink-0 p-10 pt-28">
                     <div className = "relative aspect-3/4 w-full overflow-hidden rounded-2xl">
-                        <img src={docente.imagem} alt={`Foto de ${docente.nome}`} className="absolute inset-0 h-full w-full object-cover"/>
+                        <Image src={docente.imagem}
+                         alt={`Foto de ${docente.nome}`}
+                        width={500}
+                        height={667}
+                        unoptimized
+                        className="h-full w-full object-cover"
+                        />
                     </div>
                     <div className = "mt-4 flex flex-row gap-2.5 w-28 p-1">
                         <a href={docente.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
@@ -59,19 +65,19 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
                 </section>
                 <section className = "flex-1 p-10 pt-28">
                     <section className = "border-b border-verde-claro py-4">
-                        <h2 className="font-roboto text-3xl font-medium text-white">{docente.nome}</h2>
+                        <h2 className="font-roboto text-3xl font-medium text-texto-claro">{docente.nome}</h2>
                         <p className ="font-roboto text-lg text-verde-claro">{docente.coordenacao} • {docente.atividade}</p>
                     </section>
                     <section className = "border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-white">Descrição Pessoal</h3>
-                        <p className ="mt-3 font-roboto text-lg text-white">{docente.descricao}</p>
+                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Descrição Pessoal</h3>
+                        <p className ="mt-3 font-roboto text-lg text-texto-claro">{docente.descricao}</p>
                     </section>
                     <section className = "border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-white">Formação</h3>
-                        <p className ="mt-3 font-roboto text-lg text-white">{docente.formacao}</p>
+                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Formação</h3>
+                        <p className ="mt-3 font-roboto text-lg text-texto-claro">{docente.formacao}</p>
                     </section>
                     <section className="border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-white">Áreas de Interesse</h3>
+                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Áreas de Interesse</h3>
                         <ul className="mt-3 flex flex-wrap gap-3">
                             {docente.areasInteresse?.map((area) => (
                                 <li key={area} className="rounded-full border border-verde-claro px-4 py-1 font-roboto text-sm text-verde-claro bg-verde-forte ">
