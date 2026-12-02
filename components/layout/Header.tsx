@@ -8,7 +8,9 @@ export default function Header(){
 
   return (
     <header className="bg-azul-escuro text-texto-claro flex justify-between items-center px-4">
-      <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      <Link href="/"> 
+        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      </Link>
 
       {/* Nav com links */}
       <nav className="text-[12px] flex gap-6.5 tracking-widest">
@@ -16,8 +18,8 @@ export default function Header(){
 
           {/* Menu cursos */}
           <div id="menuCursos" className={paginaAtual=="cursos" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <p>CURSOS</p>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex">
+            <button type="button">CURSOS</button>
+            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex group-focus-within:flex">
               <Link href="/cursos/abi/">Área Básica de Ingresso(ABI)</Link>
               <hr/>
               <Link href="/cursos/cc">Ciência da Computação</Link>
@@ -30,8 +32,8 @@ export default function Header(){
 
           {/* Pesquisa cursos */}
           <div id="menuCursos" className={paginaAtual=="pesquisa" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <p>PESQUISAS</p>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex">
+            <button type="button">PESQUISAS</button>
+            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex group-focus-within:flex">
               <Link href="/pesquisa/laboratorios">Laboratórios</Link>
               <hr/>
               <Link href="/pesquisa/publicacoes">Publicações</Link>
@@ -44,13 +46,13 @@ export default function Header(){
 
           {/* Menu sobre */}
           <div id="menuSobre" className={paginaAtual=="sobre" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <p>SOBRE</p>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl right-0 hidden group-hover:flex">
+            <button type="button">SOBRE</button>
+            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl right-0 hidden group-hover:flex group-focus-within:flex">
               <Link href="/sobre/contato/">Contato</Link>
               <hr/>
               <Link href="/sobre/equipe/">Equipe</Link>
               <hr />
-              <Link href="/sobre/historia/">Historia</Link>
+              <Link href="/sobre/historia/">História</Link>
             </div>
           </div>
       </nav>
