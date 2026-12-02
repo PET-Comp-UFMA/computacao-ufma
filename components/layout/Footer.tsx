@@ -1,7 +1,3 @@
-// Biblioteca de ícones
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-// Ícones usados na página
-import { faYoutube, faInstagram, faGoogle } from '@fortawesome/free-brands-svg-icons'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -21,7 +17,6 @@ export default function Footer() {
                   <Link href="/">Início</Link>
                   <Link href="/documentos">Documentos</Link>
                   <Link href="/cursos/abi/">Cursos</Link>
-                  <Link href="#">Sobre</Link>
                   <Link href="/cursos/abi/">ABI</Link>
                   <Link href="/sobre/contato/">Contato</Link>
                   <Link href="/noticias/">Notícias</Link>
@@ -30,9 +25,10 @@ export default function Footer() {
             <section className='w-[20%]'>
               <h3 className='pb-2 border-b-2 border-verde-claro font-bold tracking-wider'>Acompanhe-nos</h3>
               <ul id='contato-links' className='pt-2 flex gap-x-5 items-center text-verde-claro'>
-                  <li><a href="#"><FontAwesomeIcon icon={faInstagram} className='w-8'/></a></li>
-                  <li><a href="#"><FontAwesomeIcon icon={faYoutube} className='w-8'/></a></li>
-                  <li><a href="#"><FontAwesomeIcon icon={faGoogle}className='w-8'/></a></li>
+                  <li><a href="#"><Image src='/icons/instagram.svg' alt='Instagram' width={40} height={40} /></a></li>
+                  <li><a href="#"><Image src='/icons/youtube.svg' alt='Youtube' width={40} height={40} /></a></li>
+                  <li><a href="#"><Image src='/icons/gmail.svg' alt='Gmail' width={35} height={35} /></a></li>
+                  <li><a href="#"><Image src='/icons/globo.svg' alt='Site' width={35} height={35} /></a></li>
               </ul>
             </section>
           </div>
