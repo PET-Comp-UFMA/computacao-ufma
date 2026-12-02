@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import LabDetalhes from '@/components/pesquisa/laboratorios/LabDetalhes'
 import { laboratorios } from '@/components/pesquisa/laboratorios/dados'
+import { Suspense } from 'react'
 
 type LaboratorioPageProps = {
   params: Promise<{ slug: string }>
