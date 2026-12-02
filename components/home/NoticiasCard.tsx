@@ -1,5 +1,6 @@
 import UltimasNoticias from "../noticias/UltimasNoticias";
 import Image from "next/image"
+import Link from "next/link"
 
 interface EventoAgenda {
   dia: string;
@@ -89,13 +90,15 @@ export const NOTICIAS_MOCK = [
 
 export default function NoticiasCard(){
   return (
-    <section className="flex items-center mx-auto">
-      <UltimasNoticias noticias={NOTICIAS_MOCK}/>
+    <section className="flex items-center mx-auto bg-azul-escuro text-texto-claro">
 
-      <div className="border w-[21%] mx-auto p-4">
-        <div className="flex text-xl font-semibold items-center mb-3">
-          <Image className='bg-verde-claro w-11 p-1 rounded-md mr-3' src="/icons/calendario.svg" alt="Caledário" width={35} height={35}></Image>
-          <h2>Agenda do Semestre</h2>
+      <UltimasNoticias noticias={NOTICIAS_MOCK}/>
+      <section className="border w-[21%] mx-auto p-10">
+        <div className="flex text-center items-center mb-3">
+          <Image className='bg-verde-claro w-11 p-1 rounded-md mr-3'
+          src="/icons/calendario.svg"
+          alt="Caledário" width={35} height={35}></Image>
+          <h2 className="text-2xl font-bold tracking-tight">Agenda do Semestre</h2>
         </div>
 
         {AGENDA.map((item, index) => (
@@ -113,9 +116,15 @@ export default function NoticiasCard(){
             </div>
           </article>
         ))}
-        <button>Ver calendário completo</button>
+        <button className="mt-10 text-center">
+        <Link 
+        href = "#"
+        className="text-xl font-semibold hover:text-verde-claro transition-colors">
+        Ver calendário completo 
+        </Link>
+        </button>
         
-      </div>
+      </section>
     </section>
   );
 }
