@@ -3,7 +3,8 @@
 import { type Document} from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
 import { useId, useState } from "react";
-import { Maximize2, Minimize2 } from "lucide-react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCompress, faExpand } from '@fortawesome/free-solid-svg-icons'
 
 const INITIAL_VISIBLE = 10;
 
@@ -27,7 +28,10 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                         aria-label={expanded ? "Recolher" : "Expandir"}
                         className="cursor-pointer"
                     >
-                        {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                        <FontAwesomeIcon
+                            icon={expanded ? faCompress : faExpand}
+                            className="text-[18px]"
+                        />
                     </button>
                 )}
             </header>

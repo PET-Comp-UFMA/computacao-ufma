@@ -5,8 +5,8 @@ import PageBanner from '@/components/layout/PageBanner';
 import OportunidadeCard from '@/components/extensao/OportunidadeCard';
 import LigaCard from '@/components/extensao/LigaCard';
 import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
-import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes';
-import ContatoCard from '@/components/cursos/ContatoCard';
+import DuvidasFrequentes from '@/components/ui/DuvidasFrequentes';
+import ContatoCard from '@/components/ui/ContatoCard';
 
 
 const duvidasExtensao = [

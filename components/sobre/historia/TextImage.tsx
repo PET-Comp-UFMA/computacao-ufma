@@ -1,6 +1,6 @@
 import Image from "next/image"
 import TextoSimples from "./SimpleText";
-import DropdownCursos, {Curso} from "./Dropdown";
+import DropdownCursos, {Curso} from "../../ui/Dropdown";
 type Texto = {
     titulo: string;
     conteudo:string;

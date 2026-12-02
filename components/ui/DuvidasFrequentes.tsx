@@ -1,4 +1,4 @@
-import { CorCurso } from "./EstruturaCurricular";
+import { CorCurso } from "../cursos/EstruturaCurricular";
 type Duvida = {
     id: number;
     question: string;

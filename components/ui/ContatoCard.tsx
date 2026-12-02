@@ -1,4 +1,4 @@
-import { CorCurso } from './EstruturaCurricular';
+import { CorCurso } from '../cursos/EstruturaCurricular';
 import Link from 'next/link';
 
 const coresSVG: Record<CorCurso, string> = {

@@ -8,8 +8,8 @@ import EstruturaCurricular, {
 import SobreCurso from '@/components/cursos/SobreCurso'
 import { ReconhecimentoCurso } from '@/components/cursos/ReconhecimentoCurso'
 import { Avisos } from '@/components/cursos/Avisos'
-import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes'
-import ContatoCard from '@/components/cursos/ContatoCard'
+import DuvidasFrequentes from '@/components/ui/DuvidasFrequentes'
+import ContatoCard from '@/components/ui/ContatoCard'
 import MenuCurso from '@/components/cursos/MenuCurso'
 
 type DadosCurso = {
