@@ -1,4 +1,6 @@
-export default async function Curriculo({
+import { Suspense } from 'react'
+
+async function CurriculoConteudo({
   params,
 }: {
   params: Promise<{ curso: string }>
@@ -6,4 +8,16 @@ export default async function Curriculo({
   const { curso } = await params
 
   return <h1>Currículo: {curso}</h1>
+}
+
+export default function Curriculo({
+  params,
+}: {
+  params: Promise<{ curso: string }>
+}) {
+  return (
+    <Suspense fallback={null}>
+      <CurriculoConteudo params={params} />
+    </Suspense>
+  )
 }
