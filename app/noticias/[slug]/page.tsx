@@ -1,3 +1,5 @@
+import { Suspense} from 'react'
+
 // Biblioteca de ícones
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -15,14 +17,13 @@ import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 
-export default async function Noticia({
+async function NoticiaConteudo({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
 
-  // busca a noticia correspondente ao slug fornecido
   const noticia = NOTICIAS_MOCK.find((item) => item.slug === slug);
   if (!noticia) {
     notFound();
@@ -109,4 +110,16 @@ export default async function Noticia({
     </section>
   </main>  
   );
+}
+
+export default function Noticias({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <NoticiaConteudo params={params} />
+    </Suspense>
+  )
 }
