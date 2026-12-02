@@ -7,14 +7,14 @@ type ReconhecimentoCursoCardProps = {
 }
 
 const bordaPorCurso: Record<CorCurso, string> = {
-    abi: '',
+    abi: 'border-abi',
     cc: 'border-cc',
     ia: 'border-ia',
     licenciatura: 'border-licenciatura',
 }
 
 const backgorundColor: Record<CorCurso, string> = {
-    abi: '',
+    abi: 'bg-abi',
     cc: 'bg-cc',
     ia: 'bg-ia',
     licenciatura: 'bg-licenciatura',
