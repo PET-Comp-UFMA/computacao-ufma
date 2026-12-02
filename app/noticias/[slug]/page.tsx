@@ -30,7 +30,7 @@ async function NoticiaConteudo({
   }
 
   return (
-    <main className="bg-fundo-claro text-texto-escuro">
+    <main className="bg-fundo text-texto-escuro">
       <PageBanner
               imagem="/images/foto_entrada_ccet.png"
               titulo="Notícias"
@@ -93,7 +93,7 @@ async function NoticiaConteudo({
       </article>
       
       {/* Divisor entre o conteúdo da notícia e a seção de compartilhamento */}
-      <div className="mt-8 border-t border-color-divisoria"></div>
+      <div className="mt-8 border-t border-divisoria"></div>
 
       <div className="mt-10 flex items-center gap-3">
         <span className="text-base font-semibold">Compartilhe:</span>
