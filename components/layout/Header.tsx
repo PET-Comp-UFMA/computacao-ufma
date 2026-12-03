@@ -1,61 +1,318 @@
-"use client"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation";
+"use client";
 
-export default function Header(){
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+} from "react";
+
+type SubmenuId = "cursos" | "pesquisas" | "sobre";
+
+interface SubmenuItem {
+  href: string;
+  label: string;
+}
+
+interface SubmenuConfig {
+  id: SubmenuId;
+  containerId: string;
+  submenuElementId: string;
+  rotaAtiva: string;
+  rotulo: string;
+  alinharDireita?: boolean;
+  itens: readonly SubmenuItem[];
+}
+
+const SUBMENUS: Record<SubmenuId, SubmenuConfig> = {
+  cursos: {
+    id: "cursos",
+    containerId: "menuCursos",
+    submenuElementId: "submenuCursos",
+    rotaAtiva: "cursos",
+    rotulo: "CURSOS",
+    itens: [
+      { href: "/cursos/abi/", label: "Área Básica de Ingresso(ABI)" },
+      { href: "/cursos/cc", label: "Ciência da Computação" },
+      { href: "/cursos/ia", label: "Inteligência Artificial" },
+      { href: "/cursos/licenciatura", label: "Licenciatura" },
+    ],
+  },
+  pesquisas: {
+    id: "pesquisas",
+    containerId: "menuPesquisas",
+    submenuElementId: "submenuPesquisas",
+    rotaAtiva: "pesquisa",
+    rotulo: "PESQUISAS",
+    itens: [
+      { href: "/pesquisa/laboratorios", label: "Laboratórios" },
+      { href: "/pesquisa/publicacoes", label: "Publicações" },
+    ],
+  },
+  sobre: {
+    id: "sobre",
+    containerId: "menuSobre",
+    submenuElementId: "submenuSobre",
+    rotaAtiva: "sobre",
+    rotulo: "SOBRE",
+    alinharDireita: true,
+    itens: [
+      { href: "/sobre/contato/", label: "Contato" },
+      { href: "/sobre/equipe/", label: "Equipe" },
+      { href: "/sobre/historia/", label: "História" },
+    ],
+  },
+};
+
+interface SubmenuProps {
+  config: SubmenuConfig;
+  ativo: boolean;
+  aberto: boolean;
+  onAbrir: (id: SubmenuId) => void;
+  onFechar: (id: SubmenuId) => void;
+  onFocusContainer: (id: SubmenuId) => void;
+  onBlurContainer: (id: SubmenuId, event: FocusEvent<HTMLDivElement>) => void;
+  onSelecionarLink: () => void;
+  registrarBotao: (id: SubmenuId, elemento: HTMLButtonElement | null) => void;
+}
+
+function Submenu({
+  config,
+  ativo,
+  aberto,
+  onAbrir,
+  onFechar,
+  onFocusContainer,
+  onBlurContainer,
+  onSelecionarLink,
+  registrarBotao,
+}: SubmenuProps) {
+  return (
+    <div
+      id={config.containerId}
+      className={
+        ativo
+          ? "text-verde-claro py-5.5 border-b-3 cursor-pointer"
+          : "py-5.5 cursor-pointer"
+      }
+      onMouseEnter={() => onAbrir(config.id)}
+      onMouseLeave={() => onFechar(config.id)}
+      onFocus={() => onFocusContainer(config.id)}
+      onBlur={(event) => onBlurContainer(config.id, event)}
+    >
+      <button
+        ref={(elemento) => registrarBotao(config.id, elemento)}
+        type="button"
+        className="cursor-pointer"
+        aria-expanded={aberto}
+        aria-controls={config.submenuElementId}
+        onClick={() => onAbrir(config.id)}
+      >
+        {config.rotulo}
+      </button>
+
+      <div
+        id={config.submenuElementId}
+        className={`absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl ${
+          config.alinharDireita ? "right-0 " : ""
+        }${aberto ? "flex" : "hidden"}`}
+      >
+        {config.itens.map((item, indice) => (
+          <Fragment key={item.href}>
+            {indice > 0 && <hr />}
+            <Link href={item.href} onClick={onSelecionarLink}>
+              {item.label}
+            </Link>
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function Header() {
   const paginaAtual = usePathname().split("/")[1];
+  const [submenuAberto, setSubmenuAberto] = useState<SubmenuId | null>(null);
+
+  const navRef = useRef<HTMLElement | null>(null);
+  const ignorandoProximoFocoRef = useRef(false);
+  const buttonRefs = useRef<Record<SubmenuId, HTMLButtonElement | null>>({
+    cursos: null,
+    pesquisas: null,
+    sobre: null,
+  });
+
+  useEffect(() => {
+    if (!submenuAberto) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") {
+        return;
+      }
+
+      event.preventDefault();
+      const botao = buttonRefs.current[submenuAberto];
+      setSubmenuAberto(null);
+
+      ignorandoProximoFocoRef.current = true;
+      try {
+        botao?.focus();
+      } finally {
+        ignorandoProximoFocoRef.current = false;
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !navRef.current?.contains(event.target)
+      ) {
+        setSubmenuAberto(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [submenuAberto]);
+
+  const abrirSubmenu = (id: SubmenuId) => {
+    setSubmenuAberto(id);
+  };
+
+  const fecharSubmenu = (id: SubmenuId) => {
+    setSubmenuAberto((atual) => (atual === id ? null : atual));
+  };
+
+  const handleFocusContainer = (id: SubmenuId) => {
+    if (ignorandoProximoFocoRef.current) {
+      return;
+    }
+    setSubmenuAberto(id);
+  };
+
+  const handleBlurContainer = (
+    id: SubmenuId,
+    event: FocusEvent<HTMLDivElement>,
+  ) => {
+    const proximoFoco = event.relatedTarget;
+    if (
+      proximoFoco instanceof Node &&
+      event.currentTarget.contains(proximoFoco)
+    ) {
+      return;
+    }
+    fecharSubmenu(id);
+  };
+
+  const registrarBotao = (
+    id: SubmenuId,
+    elemento: HTMLButtonElement | null,
+  ) => {
+    buttonRefs.current[id] = elemento;
+  };
+
+  const fecharTodos = () => {
+    setSubmenuAberto(null);
+  };
 
   return (
     <header className="bg-azul-escuro text-texto-claro flex justify-between items-center px-4">
-      <Link href="/"> 
-        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55}/>
+      <Link href="/">
+        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55} />
       </Link>
 
       {/* Nav com links */}
-      <nav className="text-[12px] flex gap-6.5 tracking-widest">
-          <Link href="/" className={paginaAtual=="" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>INÍCIO</Link>
+      <nav ref={navRef} className="text-[12px] flex gap-6.5 tracking-widest">
+        <Link
+          href="/"
+          className={
+            paginaAtual === "" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"
+          }
+        >
+          INÍCIO
+        </Link>
 
-          {/* Menu cursos */}
-          <div id="menuCursos" className={paginaAtual=="cursos" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <button type="button">CURSOS</button>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex group-focus-within:flex">
-              <Link href="/cursos/abi/">Área Básica de Ingresso(ABI)</Link>
-              <hr/>
-              <Link href="/cursos/cc">Ciência da Computação</Link>
-              <hr/>
-              <Link href="/cursos/ia">Inteligência Artificial</Link>
-              <hr />
-              <Link href="/cursos/licenciatura">Licenciatura</Link>
-            </div>
-          </div>
+        {/* Menu cursos */}
+        <Submenu
+          config={SUBMENUS.cursos}
+          ativo={paginaAtual === SUBMENUS.cursos.rotaAtiva}
+          aberto={submenuAberto === "cursos"}
+          onAbrir={abrirSubmenu}
+          onFechar={fecharSubmenu}
+          onFocusContainer={handleFocusContainer}
+          onBlurContainer={handleBlurContainer}
+          onSelecionarLink={fecharTodos}
+          registrarBotao={registrarBotao}
+        />
 
-          {/* Pesquisa cursos */}
-          <div id="menuCursos" className={paginaAtual=="pesquisa" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <button type="button">PESQUISAS</button>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl hidden group-hover:flex group-focus-within:flex">
-              <Link href="/pesquisa/laboratorios">Laboratórios</Link>
-              <hr/>
-              <Link href="/pesquisa/publicacoes">Publicações</Link>
-            </div>
-          </div>
+        {/* Menu pesquisas */}
+        <Submenu
+          config={SUBMENUS.pesquisas}
+          ativo={paginaAtual === SUBMENUS.pesquisas.rotaAtiva}
+          aberto={submenuAberto === "pesquisas"}
+          onAbrir={abrirSubmenu}
+          onFechar={fecharSubmenu}
+          onFocusContainer={handleFocusContainer}
+          onBlurContainer={handleBlurContainer}
+          onSelecionarLink={fecharTodos}
+          registrarBotao={registrarBotao}
+        />
 
-          <Link href="/extensao/"  className={paginaAtual=="extensao" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>EXTENSÃO</Link>
-          <Link href="/noticias/"  className={paginaAtual=="noticias" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>NOTÍCIAS</Link>
-          <Link href="/documentos/"  className={paginaAtual=="documentos" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"}>DOCUMENTOS</Link>
+        <Link
+          href="/extensao/"
+          className={
+            paginaAtual === "extensao"
+              ? "text-verde-claro py-5.5 border-b-3"
+              : "py-5.5"
+          }
+        >
+          EXTENSÃO
+        </Link>
+        <Link
+          href="/noticias/"
+          className={
+            paginaAtual === "noticias"
+              ? "text-verde-claro py-5.5 border-b-3"
+              : "py-5.5"
+          }
+        >
+          NOTÍCIAS
+        </Link>
+        <Link
+          href="/documentos/"
+          className={
+            paginaAtual === "documentos"
+              ? "text-verde-claro py-5.5 border-b-3"
+              : "py-5.5"
+          }
+        >
+          DOCUMENTOS
+        </Link>
 
-          {/* Menu sobre */}
-          <div id="menuSobre" className={paginaAtual=="sobre" ? "text-verde-claro py-5.5 border-b-3 cursor-pointer group" : "py-5.5 cursor-pointer group"}>
-            <button type="button">SOBRE</button>
-            <div className="absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl right-0 hidden group-hover:flex group-focus-within:flex">
-              <Link href="/sobre/contato/">Contato</Link>
-              <hr/>
-              <Link href="/sobre/equipe/">Equipe</Link>
-              <hr />
-              <Link href="/sobre/historia/">História</Link>
-            </div>
-          </div>
+        {/* Menu sobre */}
+        <Submenu
+          config={SUBMENUS.sobre}
+          ativo={paginaAtual === SUBMENUS.sobre.rotaAtiva}
+          aberto={submenuAberto === "sobre"}
+          onAbrir={abrirSubmenu}
+          onFechar={fecharSubmenu}
+          onFocusContainer={handleFocusContainer}
+          onBlurContainer={handleBlurContainer}
+          onSelecionarLink={fecharTodos}
+          registrarBotao={registrarBotao}
+        />
       </nav>
     </header>
-  )
+  );
 }
