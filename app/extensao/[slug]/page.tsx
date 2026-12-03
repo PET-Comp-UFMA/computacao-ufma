@@ -5,6 +5,7 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import PaginaGrupo from '@/components/ui/PaginaGrupo'
 import { gruposExtensao } from '@/components/extensao/dados'
+import { Suspense } from 'react'
 
 type GrupoPageProps = { params: Promise<{ slug: string }> }
 
@@ -13,6 +14,9 @@ function buscarGrupo(slug: string) {
   if (!grupo) notFound()
   return grupo
 }
+
+// Faz a primeira visita a um slug desconhecido responder 404 de verdade
+export const ensureStatic = 'navigation'
 
 export function generateStaticParams() {
   return gruposExtensao.map(grupo => ({ slug: grupo.id }))
@@ -27,12 +31,13 @@ export async function generateMetadata({ params }: GrupoPageProps): Promise<Meta
   }
 }
 
-export default async function GrupoPage({ params }: GrupoPageProps) {
+// Só esta parte espera o slug; o resto da página pode ser enviado na hora.
+async function ConteudoGrupo({ params }: GrupoPageProps) {
   const { slug } = await params
   const grupo = buscarGrupo(slug)
 
   return (
-    <main className="bg-fundo text-texto-escuro">
+    <>
       <PageBanner
         imagem="/images/foto_entrada_ccet.png"
         titulo="Extensão"
@@ -57,6 +62,16 @@ export default async function GrupoPage({ params }: GrupoPageProps) {
           <PaginaGrupo grupo={grupo} rotulos={grupo.rotulos} />
         </div>
       </div>
+    </>
+  )
+}
+
+export default function GrupoPage({ params }: GrupoPageProps) {
+  return (
+    <main className="bg-fundo text-texto-escuro">
+      <Suspense>
+        <ConteudoGrupo params={params} />
+      </Suspense>
     </main>
   )
 }
