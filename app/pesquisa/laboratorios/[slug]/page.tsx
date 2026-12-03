@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
-import LabDetalhes from '@/components/pesquisa/laboratorios/LabDetalhes'
+import PaginaGrupo from '@/components/ui/PaginaGrupo'
 import { laboratorios } from '@/components/pesquisa/laboratorios/dados'
 import { Suspense } from 'react'
 
@@ -65,7 +65,7 @@ async function ConteudoLaboratorio({ params }: LaboratorioPageProps) {
             <span aria-hidden="true">←</span>
             Voltar para Laboratórios
           </Link>
-          <LabDetalhes laboratorio={laboratorio} />
+          <PaginaGrupo grupo={laboratorio} />
         </div>
       </div>
     </main>
