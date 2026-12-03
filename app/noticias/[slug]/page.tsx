@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+
 // Biblioteca de ícones
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -15,11 +17,15 @@ import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 
+// Faz a primeira visita a um slug desconhecido responder 404 de verdade
+export const ensureStatic = 'navigation'
+
 export function generateStaticParams() {
   return NOTICIAS_MOCK.map((noticia) => ({ slug: noticia.slug }));
 }
 
-export default async function Noticia({
+// Só esta parte espera o slug; fica dentro do <Suspense> lá embaixo
+async function NoticiaConteudo({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -112,4 +118,16 @@ export default async function Noticia({
     </section>
   </main>  
   );
+}
+
+export default function Noticia({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense>
+      <NoticiaConteudo params={params} />
+    </Suspense>
+  )
 }
