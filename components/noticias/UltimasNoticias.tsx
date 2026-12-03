@@ -19,7 +19,7 @@ export default function UltimasNoticias({ noticias }: UltimasNoticiasProps) {
                 </p>
             </div>
 
-            <div className="flex flex-col divide-y divide-color-divisoria">
+            <div className="flex flex-col divide-y divide-divisoria">
                  {noticias.map((noticia) => (
                     <CardNoticia key={noticia.slug} noticia={noticia} />
                 ))}

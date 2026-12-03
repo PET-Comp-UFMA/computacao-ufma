@@ -1,50 +1,7 @@
-export type Foto = {
-  src: string
-  legenda: string
-}
+import type { Grupo } from '@/components/ui/grupo'
 
-export type Projeto = {
-  nome: string
-  desde: number
-  descricao: string
-  responsavel: string
-}
-
-export type Coordenador = {
-  nome: string
-  foto?: string
-  email?: string
-  lattes?: string
-}
-
-export type Membro = {
-  nome: string
-  foto?: string
-  vinculo: string
-}
-
-export type Laboratorio = {
-  id: string
-  nome: string
-  descricao: string
-  logo: string
-  larguraLogo: number
-  alturaLogo: number
+export type Laboratorio = Grupo & {
   fundo: string
-  // Cor do laboratório (a mesma da faixa do card), usada no fundo do modal.
-  cor: string
-  // Campos do modal "Saiba mais". São opcionais: o modal só mostra
-  // as seções que tiverem conteúdo.
-  subtitulo?: string
-  local?: string
-  linkMapa?: string
-  sobre?: string
-  fotos?: Foto[]
-  projetos?: Projeto[]
-  coordenacao?: Coordenador[]
-  posGraduacao?: Membro[]
-  graduacao?: Membro[]
-  contato?: string
 }
 
 // A ordem acompanha a apresentação dos laboratórios no Figma.

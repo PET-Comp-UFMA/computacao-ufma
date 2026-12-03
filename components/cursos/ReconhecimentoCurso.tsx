@@ -7,14 +7,14 @@ type ReconhecimentoCursoCardProps = {
 }
 
 const bordaPorCurso: Record<CorCurso, string> = {
-    abi: '',
+    abi: 'border-abi',
     cc: 'border-cc',
     ia: 'border-ia',
     licenciatura: 'border-licenciatura',
 }
 
 const backgorundColor: Record<CorCurso, string> = {
-    abi: '',
+    abi: 'bg-abi',
     cc: 'bg-cc',
     ia: 'bg-ia',
     licenciatura: 'bg-licenciatura',
@@ -26,7 +26,7 @@ export function ReconhecimentoCard({
     cor,
 }: ReconhecimentoCursoCardProps) {
     return (
-        <div className={`w-80 h-54 rounded-xl border-2 ${bordaPorCurso[cor]} bg-white overflow-hidden flex flex-col`}>
+        <div className={`w-96 h-58 rounded-xl border-2 ${bordaPorCurso[cor]} bg-white overflow-hidden flex flex-col`}>
 
             <div className={`w-full h-3.5 ${backgorundColor[cor]} shrink-0`} />
 
@@ -48,7 +48,7 @@ export function ReconhecimentoCurso({
     return (
         <section>
             <h2 className='font-semibold text-2xl text-texto-escuro'>Reconhecimento do Curso</h2>
-            <div className='mt-2 flex justify-between'>
+            <div className='mt-2 flex gap-10'>
                 <ReconhecimentoCard
                     title="Conceito Preliminar de Curso 2024"
                     subtitle="4 - Conceito elevado"

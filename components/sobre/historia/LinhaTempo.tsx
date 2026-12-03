@@ -10,7 +10,7 @@ function LinhaTempoItem({ ano, titulo, conteudo }:LinhaTempoItem) {
     <li className="group flex flex-col items-center"> 
           <span id="bolinha"
                 className="relative z-10 h-4 w-4 rounded-full border-2 bg-white border-verde-claro"></span>
-          <div className="flex w-full flex-l flex-col items-center border-divisoria border-r group-first:-r-0">
+          <div className="flex w-full flex-col items-center border-divisoria border-r group-first:-r-0">
             <span id="pontilhado"
                   aria-hidden="true"
                   className="h-10 border-l border-dashed border-verde-claro"></span>
@@ -26,7 +26,7 @@ function LinhaTempoItem({ ano, titulo, conteudo }:LinhaTempoItem) {
 
 export default function LinhaTempo({itens}:{itens: LinhaTempoItem[]}){
   return(
-    <div className="relative mx-auto max-w-7x1">
+    <div className="relative mx-auto max-w-7xl">
       <div className="absolute inset-x-6 top-2 h-1 -translate-y-1/2 rounded-full bg-verde-claro"></div>
       <ol className="grid auto-cols-fr grid-flow-col px-5">
         {itens.map((item)=>(
