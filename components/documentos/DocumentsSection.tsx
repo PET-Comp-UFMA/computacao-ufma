@@ -13,6 +13,7 @@ const cursos: OpcaoCurso[] = [
   { valor: 'abi', nome: 'ABI' },
   { valor: 'cc', nome: 'Ciência da Computação' },
   { valor: 'ia', nome: 'Inteligência Artificial' },
+  { valor: 'licenciatura', nome: 'Licenciatura' },
 ]
 
 export default function DocumentsSection({ sectionTitle, sectionSubtitle, cardTitle, documents } : { sectionTitle : string, sectionSubtitle : string, cardTitle : string, documents : Document[]}) {
@@ -37,7 +38,7 @@ export default function DocumentsSection({ sectionTitle, sectionSubtitle, cardTi
         />
         <section className="flex flex-col items-center mx-20 my-12 gap-10">
             <SectionTitle sectionTitle={sectionTitle} sectionSubtitle={sectionSubtitle} />
-            <DocumentGroup title={cardTitle} documents={documents} />
+            <DocumentGroup title={cardTitle} documents={filtrados} />
         </section>
        </> 
     );

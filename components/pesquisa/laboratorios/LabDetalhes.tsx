@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import CarrosselFotos from '@/components/pesquisa/laboratorios/CarrosselFotos'
 import type { Laboratorio, Membro } from '@/components/pesquisa/laboratorios/dados'
 
@@ -7,16 +6,17 @@ type LabDetalhesProps = {
   laboratorio: Laboratorio
 }
 
-// Conteúdo do modal "Saiba mais". Cada seção só aparece se o
+// Conteúdo da página do laboratório. Cada seção só aparece se o
 // laboratório tiver dados para ela no dados.ts.
 export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
   const {
-    id, nome, descricao, subtitulo, logo, larguraLogo, alturaLogo, cor, local, linkMapa,
+    nome, descricao, subtitulo, logo, larguraLogo, alturaLogo, cor, local, linkMapa,
     sobre, fotos, projetos, coordenacao, posGraduacao, graduacao, contato,
   } = laboratorio
 
   // Boolean() evita que um "0" (lista vazia) apareça escrito na tela.
   const temEquipe = Boolean(coordenacao?.length || posGraduacao?.length || graduacao?.length)
+  const contatoLaboratorio = contato?.trim()
 
   return (
     <div className="space-y-12">
@@ -33,9 +33,9 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
         </div>
 
         <div>
-          <h2 id={`modal-${id}`} className="text-4xl font-bold md:text-5xl">
+          <h1 className="text-4xl font-bold md:text-5xl">
             {nome}
-          </h2>
+          </h1>
           {/* Sem subtítulo próprio, usa a descrição curta do card. */}
           <p className="mt-3 text-lg font-semibold">{subtitulo ?? descricao}</p>
           {local && (
@@ -61,7 +61,7 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
       {projetos && projetos.length > 0 && (
         <section>
           <div className="flex items-baseline gap-3">
-            <h3 className="text-2xl font-bold md:text-3xl">Projetos em andamento</h3>
+            <h2 className="text-2xl font-bold md:text-3xl">Projetos em andamento</h2>
             <span className="text-sm text-texto-escuro/60">
               {projetos.length} {projetos.length === 1 ? 'projeto' : 'projetos'}
             </span>
@@ -74,7 +74,7 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
                 className="flex flex-col rounded-2xl border-2 border-divisoria bg-texto-claro/40 p-5"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <h4 className="text-lg font-semibold">{projeto.nome}</h4>
+                  <h3 className="text-lg font-semibold">{projeto.nome}</h3>
                   <span className="shrink-0 text-xs text-texto-escuro/60">Desde {projeto.desde}</span>
                 </div>
                 <p className="mt-2 text-sm text-texto-escuro/80">{projeto.descricao}</p>
@@ -89,7 +89,7 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
 
       {temEquipe && (
         <section className="space-y-8">
-          <h3 className="text-2xl font-bold md:text-3xl">Equipe atual</h3>
+          <h2 className="text-2xl font-bold md:text-3xl">Equipe atual</h2>
 
           {coordenacao && coordenacao.length > 0 && (
             <div>
@@ -134,16 +134,17 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
         </section>
       )}
 
-      {/* Chamada para contato */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-azul-escuro px-8 py-6 text-texto-claro sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xl font-bold">Quer fazer parte do {nome}?</p>
-        <Link
-          href={contato ?? '/sobre/contato'}
-          className="self-start rounded-lg bg-verde-claro px-6 py-2 font-semibold hover:opacity-90 sm:self-auto"
-        >
-          Entrar em contato
-        </Link>
-      </div>
+      {contatoLaboratorio && (
+        <div className="flex flex-col gap-4 rounded-2xl bg-azul-escuro px-8 py-6 text-texto-claro sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xl font-bold">Quer fazer parte do {nome}?</p>
+          <a
+            href={contatoLaboratorio}
+            className="self-start rounded-lg bg-verde-claro px-6 py-2 font-semibold hover:opacity-90 sm:self-auto"
+          >
+            Entrar em contato
+          </a>
+        </div>
+      )}
     </div>
   )
 }
