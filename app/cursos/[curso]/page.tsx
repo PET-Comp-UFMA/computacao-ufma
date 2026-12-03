@@ -11,6 +11,26 @@ import { Avisos } from '@/components/cursos/Avisos'
 import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes'
 import ContatoCard from '@/components/cursos/ContatoCard'
 import MenuCurso from '@/components/cursos/MenuCurso'
+import type { Metadata } from 'next'
+
+export async function generateMetadata ({
+  params,
+}: {
+  params: Promise<{ curso: string}>
+}): Promise<Metadata> {
+  const {curso} = await params
+
+  if(Object.hasOwn(cursos, curso) === false){
+    notFound()
+  }
+
+  const dados = cursos[curso]
+
+  return {
+    title: `${dados.titulo} | Computação UFMA`,
+    description: dados.subtitulo,
+  }
+}
 
 type DadosCurso = {
   imagem: string

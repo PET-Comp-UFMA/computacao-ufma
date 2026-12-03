@@ -4,7 +4,12 @@ import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import { NossasFormacoes } from '@/components/sobre/historia/NossasFormacoes';
 import LinhaTempo from "@/components/sobre/historia/LinhaTempo";
+import type { Metadata } from 'next'
 
+export const metadata: Metadata = {
+  title: 'História | Computação UFMA',
+  description:'Conheça a história e a trajetória dos cursos de Computação da Universidade Federal do Maranhão.',
+}
 
 const ItensLinhaTempo=[
   {ano:1976, titulo:"Os primeiros passos", conteudo:"O professor João Fernando Atta de Oliveira Pantoja promove a criação "+
