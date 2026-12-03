@@ -1,0 +1,34 @@
+# Checagem automática: roda em todo PR para a main e em todo push na main.
+# Se algum passo falhar, o PR mostra ❌ no GitHub.
+name: Checagem
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  checagem:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Baixa o código do PR para a máquina temporária
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      # Instala o Node e guarda o cache do npm para as próximas execuções ficarem mais rápidas
+      - name: Instalar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # TODO(human): escreva aqui os passos da checagem.
+      # Cada passo segue o formato:
+      #
+      #   - name: Nome que aparece no GitHub
+      #     run: comando que seria digitado no terminal
+      #
+      # Pense em: instalar as dependências, conferir o código com o ESLint
+      # e montar o site com o build.

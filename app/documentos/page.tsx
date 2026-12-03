@@ -4,6 +4,12 @@ import PageBanner from '@/components/layout/PageBanner'
 import { type Document } from "@/components/documentos/Document";
 import SectionTitle from '@/components/documentos/SectionTitle';
 import DocumentsSection from '@/components/documentos/DocumentsSection';
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Documentos | Computação UFMA',
+  description:'Consulte documentos acadêmicos, regulamentos e informações dos cursos de Computação da UFMA.',
+}
 
 const testDocuments: Document[] = [
   { id: "1", title: "PPC 2025", url: "/documents/ppc-2025.pdf", fileName: "ppc-2025.pdf", curso: ["abi"] },
