@@ -11,6 +11,7 @@ import { Avisos } from '@/components/cursos/Avisos'
 import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes'
 import ContatoCard from '@/components/cursos/ContatoCard'
 import MenuCurso from '@/components/cursos/MenuCurso'
+import { contatos } from '@/components/sobre/Contatos';
 import type { Metadata } from 'next'
 
 export async function generateMetadata ({
@@ -51,6 +52,11 @@ type DadosCurso = {
   sobre: string[]
 }
 
+const contatoIdPorCurso: Partial<Record<string, string>> = {
+  cc: 'computacao',
+  ia: 'inteligencia-artificial',
+  licenciatura: 'licenciatura',
+};
 
 const cursos: Record<string, DadosCurso> = {
   cc: {
@@ -130,6 +136,9 @@ export default async function Curso({
   params: Promise<{ curso: string }>
 }) {
   const { curso } = await params
+  const contatoCurso = contatos.find(
+    (contato) => contato.id === contatoIdPorCurso[curso]
+);
 
   if (!Object.hasOwn(cursos, curso)) {
     notFound()
@@ -183,7 +192,7 @@ export default async function Curso({
 
         <div className='flex justify-between'>
           <DuvidasFrequentes cor={dados.cor} />
-          <ContatoCard cor={dados.cor} />
+          <ContatoCard cor={dados.cor} email={contatoCurso?.email} />
         </div>
 
       </div>
