@@ -18,7 +18,7 @@ const backgroundColor: Record<CorCurso, string> = {
 
 type ContatoCardProps = {
     cor: CorCurso,
-    email?: String;
+    email?: string;
 }
 
 export default function ContatoCard({
