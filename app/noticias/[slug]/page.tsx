@@ -24,7 +24,6 @@ export function generateStaticParams() {
   return NOTICIAS_MOCK.map((noticia) => ({ slug: noticia.slug }));
 }
 
-// Só esta parte espera o slug; fica dentro do <Suspense> lá embaixo
 import type { Metadata } from 'next'
 
 //Com essa maracutaia aqui cada notícia usa o próprio titulo e resumo para aparecer bonitinho
