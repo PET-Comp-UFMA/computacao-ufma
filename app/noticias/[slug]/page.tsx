@@ -55,6 +55,7 @@ async function NoticiaConteudo({
       <PageBanner
               imagem="/images/foto_entrada_ccet.png"
               titulo="Notícias"
+              tituloTag='p'
               subtitulo="Confira as últimas notícias sobre os cursos e próximas datas importantes."
             >
               <Breadcrumb
