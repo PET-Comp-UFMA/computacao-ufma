@@ -5,3 +5,9 @@ export type Document = {
     fileName : string;
     curso : string[]
 }
+
+export type SecaoDocumentos = {
+    id: string
+    titulo: string
+    documentos: Document[]
+}
