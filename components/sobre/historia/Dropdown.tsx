@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import IndicadorExpansao from '@/components/ui/IndicadorExpansao';
 export type Curso ={
     nome:string;
     link: string;
@@ -9,13 +9,7 @@ export default function DropdownCursos({Nome,Cursos}:{Nome:string; Cursos:Curso[
         <details className="group relative inline-block px-2 text-texto-claro">
             <summary className="flex cursor-pointer items-center gap-2 rounded-full bg-verde-claro px-2 py-1.5 font-semibold list-none ">
                 {Nome}
-                <Image
-                    src="/icons/seta.svg"
-                    alt=""
-                    width={16}
-                    height={16}
-                    className="group-open:rotate-90"
-                />
+                <IndicadorExpansao />
             </summary>
             <ul className="absolute left-0 z-20 mt-2 min-w-full rounded-2xl bg-verde-claro p-2 shadow-lg">
                 {Cursos.map((curso)=>(

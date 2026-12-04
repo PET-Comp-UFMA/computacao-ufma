@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 export default function CardABI() {
@@ -10,8 +9,8 @@ export default function CardABI() {
 
             <p className="mt-4 font-light"> Os 3 primeiros semestres são um tronco comum. Depois, por edital interno, você escolhe seu curso.</p>
 
-            <Link href="/cursos/abi" className="mt-auto flex items-center justify-between pt-8 text-sm font-medium">
-            Como funciona a ABI <Image src="/icons/seta.svg" alt="" width={16} height={16} /> </Link>
+            <Link href="/cursos/abi" className="mt-auto self-start pt-8 text-sm font-medium underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4">
+            Como funciona a ABI</Link>
         </div>
     )
 }

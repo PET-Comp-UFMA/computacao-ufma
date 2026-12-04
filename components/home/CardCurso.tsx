@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Seta from '@/components/ui/Seta'
 
 type CardCursoProps ={
     nome: string
@@ -18,8 +17,8 @@ export default function CardCurso({nome, descricao, href}: CardCursoProps)
 
             <p className="self-center">{descricao}</p>
 
-            <Link href={href} className="flex items-center gap-2 justify-self-end text-sm font-semibold md:col-start-2"
-            >Ver curso <Seta className="size-5" /></Link>
+            <Link href={href} className="justify-self-end text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 md:col-start-2"
+            >Ver curso</Link>
         </div>
     )
 }

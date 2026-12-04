@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Seta from '@/components/ui/Seta'
 
 export default function CardLicenciatura() {
   return (
@@ -13,10 +12,9 @@ export default function CardLicenciatura() {
 
         <Link
           href="/cursos/licenciatura"
-          className="flex items-center gap-2 self-end text-sm font-semibold"
+          className="self-end text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Ver curso
-          <Seta className="size-5" />
         </Link>
       </div>
     </div>

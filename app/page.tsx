@@ -2,7 +2,6 @@ import Coordenacao from '@/components/home/Coordenacao'
 import EscolhaCurso from '@/components/home/EscolhaCurso'
 import PageBanner from '@/components/layout/PageBanner'
 import PublicacaoCard from "@/components/home/PublicacaoCard";
-import Seta from '@/components/ui/Seta'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -59,8 +58,8 @@ export default function Inicio() {
           <p className='text-azul-escuro text-[16px] font-normal'>
             Pesquisas de professores e alunos dos cursos de computação na UFMA
           </p>
-          <a href="#" className="flex items-center gap-1 text-verde-claro font-semibold">
-            Ver tudo <Seta className="size-4" />
+          <a href="#" className="text-verde-claro font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4">
+            Ver tudo
           </a>
         </div>
 

@@ -2,7 +2,6 @@
 
 import { type Document} from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
-import { Maximize2, Minimize2 } from "lucide-react";
 import { useId, useState } from "react";
 
 const INITIAL_VISIBLE = 10;
@@ -16,7 +15,7 @@ export default function DocumentGroup({ title, documents } : { title: string, do
 
     return (
         <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
-            <header className="flex items-center justify-between bg-verde-claro px-4 py-3">
+            <header className="flex flex-wrap items-center justify-between gap-x-4 bg-verde-claro px-4 py-3">
                 <h2 className="text-sm font-semibold">{title}</h2>
                 {hasMore && (
                     <button 
@@ -24,10 +23,9 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                         onClick={() => setExpanded((prev) => !prev)}
                         aria-expanded={expanded}
                         aria-controls={listId}
-                        aria-label={expanded ? "Recolher" : "Expandir"}
-                        className="cursor-pointer"
+                        className="min-h-11 cursor-pointer rounded px-2 text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
                     >
-                        {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                        {expanded ? "Mostrar menos documentos" : "Mostrar mais documentos"}
                     </button>
                 )}
             </header>

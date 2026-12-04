@@ -34,9 +34,9 @@ export default function ProjetoExtensaoCard ({
 
             <Link
                 href={href}
-                className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-verde-escuro hover:underline"
+                className="inline-block shrink-0 text-sm font-medium text-verde-escuro underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-                Saiba mais →
+                Saiba mais
             </Link>
 
         </article>
