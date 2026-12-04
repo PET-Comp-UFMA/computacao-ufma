@@ -1,4 +1,5 @@
 import { CorCurso } from "./EstruturaCurricular";
+import IndicadorExpansao from '@/components/ui/IndicadorExpansao';
 type Duvida = {
     id: number;
     question: string;
@@ -72,38 +73,12 @@ function DuvidaCard({
         <details className='group bg-[#E8EEF4] rounded-xl px-5 py-1 shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] overflow-hidden'>
             <summary className='flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-medium text-azul-escuro'>
                 <p>&quot;{question}&quot;</p>
-                <SetaSvg cor={cor} />
+                <IndicadorExpansao className={coresSeta[cor]} />
             </summary>
 
             <div className='px-5 pb-4 pt-1 text-gray-700 leading-relaxed'>
                 {answer}
             </div>
         </details>
-    );
-}
-
-function SetaSvg({
-    cor,
-}: DuvidaProps) {
-    return (
-        <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://w3.org"
-            role="img"
-            aria-label="Ícone seta direita"
-            className={`shrink-0 transition-transform duration-200 group-open:rotate-90 ${coresSeta[cor]}`}
-        >
-            <path
-                d="M8.5 5L15.5 12L8.5 19"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-            />
-        </svg>
-        // <Image width={25} height={25} src="/icons/si_chevron-right-alt-duotone.svg" alt="Ícone seta diretna" className='shrink-0 transition-transform duration-200 group-open:rotate-90' />
     );
 }

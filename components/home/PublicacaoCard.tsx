@@ -1,4 +1,3 @@
-import Seta from '@/components/ui/Seta' 
 
 interface PublicacaoProps {
   tag: string;
@@ -25,8 +24,8 @@ export default function PublicacaoCard({ tag, titulo, autores, periodico, ano, l
       </div>
       <div>
         <p className="border-b pb-1 text-[10px] ">{periodico} - {ano}</p>
-        <a className="text-verde-claro font-semibold text-[14px] flex justify-between " href={link}>
-          Ler Publicação <Seta className='size-5 -rotate-45'/>
+        <a className="inline-block text-verde-claro font-semibold text-[14px] underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4" href={link}>
+          Ler Publicação
         </a>
       </div>
     </div>

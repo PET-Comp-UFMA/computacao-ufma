@@ -53,9 +53,8 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
         </div>
       
         <div className="flex flex-1 px-3">
-          <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:scale-105 focus-visible:scale-105 ">
-            <p className="text-texto-claro font-sans text-xs font-medium">Ver Mais</p>
-            <img className="flex flex-0 w-6" src="/icons/setaCirculo.svg" alt="Seta"></img>
+          <button type="button" aria-label={`Ver perfil de ${nome}`} onClick={() => setAberto(true)} className="bg-verde-claro rounded-[25px] w-full h-8 flex px-3 items-center justify-center transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4">
+            <span className="text-texto-claro font-sans text-xs font-medium">Ver perfil</span>
           </button>
         </div>
         {aberto && (

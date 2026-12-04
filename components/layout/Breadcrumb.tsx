@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 type ItemBreadcrumb = {
@@ -33,7 +32,7 @@ export default function Breadcrumb({ itens }: BreadcrumbProps) {
               )}
 
               {!ehUltimo && (
-                <Image src="/icons/seta.svg" alt="" width={16} height={16} />
+                <span aria-hidden="true" className="text-current/60">/</span>
               )}
             </li>
           )

@@ -38,8 +38,10 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
     return(
         <div onClick={onFechar} className ="fixed inset-0 z-50 flex items-center justify-center bg-black/60" >
             <div onClick={(e) => e.stopPropagation()} className = "relative flex max-h-[90vh] w-full max-w-301.75 overflow-y-auto rounded-3xl bg-azul-escuro">
-                <button onClick = {onFechar} className= "absolute top-8.5 flex left-10 h-11 w-12.5 items-center justify-center rounded-2xl bg-verde-claro transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-                    <Image src="/icons/seta.svg" alt="Fechar perfil" width={20} height={20} className="-scale-x-100"/>
+                <button type="button" aria-label="Fechar perfil" onClick={onFechar} className="absolute top-8.5 flex left-10 h-11 w-12.5 items-center justify-center rounded-2xl bg-verde-claro transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    <svg className="size-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                        <path d="m6 6 12 12M6 18 18 6" />
+                    </svg>
                 </button>
                 <section className = "w-62.5 shrink-0 p-10 pt-28">
                     <div className = "relative aspect-3/4 w-full overflow-hidden rounded-2xl">

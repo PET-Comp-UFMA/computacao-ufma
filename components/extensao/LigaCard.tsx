@@ -35,10 +35,9 @@ export default function LigaCard({
                 <Link
                     href={href}
                     aria-label={`Saiba mais sobre ${titulo}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-verde-escuro hover:underline"
+                    className="mt-3 self-start text-sm font-medium text-verde-escuro underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                     <span>Saiba mais</span>
-                    <span aria-hidden="true">→</span>
                 </Link>
             </div>
 
