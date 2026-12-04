@@ -1,5 +1,5 @@
-import TextImage from "../../../components/sobre/historia/TextImage";
-import TextoSimples from "../../../components/sobre/historia/SimpleText";  
+import TextImage from "@/components/sobre/historia/TextImage";
+import TextoSimples from "@/components/sobre/historia/SimpleText";  
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import { NossasFormacoes } from '@/components/sobre/historia/NossasFormacoes';

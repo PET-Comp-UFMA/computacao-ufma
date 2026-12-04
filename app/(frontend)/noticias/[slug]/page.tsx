@@ -13,7 +13,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 // Importação de outros arquivos
-import { NOTICIAS_MOCK } from '@/app/noticias/page';
+import { NOTICIAS_MOCK } from '@/app/(frontend)/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 
