@@ -25,10 +25,10 @@ export default function Footer() {
         <section className='w-[20%]'>
           <h3 className='pb-2 border-b-2 border-verde-claro font-bold tracking-wider'>Acompanhe-nos</h3>
           <ul id='contato-links' className='pt-2 flex gap-x-5 items-center text-verde-claro'>
-            <li><a href="#"><Image src='/icons/instagram.svg' alt='Instagram' width={40} height={40} /></a></li>
-            <li><a href="#"><Image src='/icons/youtube.svg' alt='Youtube' width={40} height={40} /></a></li>
-            <li><a href="#"><Image src='/icons/gmail.svg' alt='Gmail' width={35} height={35} /></a></li>
-            <li><a href="#"><Image src='/icons/globo.svg' alt='Site' width={35} height={35} /></a></li>
+            <li><a href="#"><Image className='transition-transform duration-200 hover:scale-110 focus-visible:scale-110' src='/icons/instagram.svg' alt='Instagram' width={40} height={40} /></a></li>
+            <li><a href="#"><Image className='transition-transform duration-200 hover:scale-110 focus-visible:scale-110' src='/icons/youtube.svg' alt='Youtube' width={40} height={40} /></a></li>
+            <li><a href="#"><Image className='transition-transform duration-200 hover:scale-110 focus-visible:scale-110' src='/icons/gmail.svg' alt='Gmail' width={35} height={35} /></a></li>
+            <li><a href="#"><Image className='transition-transform duration-200 hover:scale-110 focus-visible:scale-110' src='/icons/globo.svg' alt='Site' width={35} height={35} /></a></li>
           </ul>
         </section>
       </div>
