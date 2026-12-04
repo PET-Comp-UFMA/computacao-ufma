@@ -2,26 +2,21 @@ import { notFound } from 'next/navigation'
 import CardCoordenador from '@/components/cursos/CardCoordenador'
 import InfoCurso from '@/components/cursos/InfoCurso'
 import PageBanner from '@/components/layout/PageBanner'
-import EstruturaCurricular, {
+import {
   type CorCurso,
 } from '@/components/cursos/EstruturaCurricular'
-import SobreCurso from '@/components/cursos/SobreCurso'
-import { ReconhecimentoCurso } from '@/components/cursos/ReconhecimentoCurso'
-import { Avisos } from '@/components/cursos/Avisos'
-import DuvidasFrequentes from '@/components/cursos/DuvidasFrequentes'
-import ContatoCard from '@/components/cursos/ContatoCard'
-import MenuCurso from '@/components/cursos/MenuCurso'
 import { contatos } from '@/components/sobre/Contatos';
 import type { Metadata } from 'next'
+import ConteudoCursos from '@/components/cursos/ConteudoCursos'
 
-export async function generateMetadata ({
+export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ curso: string}>
+  params: Promise<{ curso: string }>
 }): Promise<Metadata> {
-  const {curso} = await params
+  const { curso } = await params
 
-  if(Object.hasOwn(cursos, curso) === false){
+  if (Object.hasOwn(cursos, curso) === false) {
     notFound()
   }
 
@@ -138,7 +133,7 @@ export default async function Curso({
   const { curso } = await params
   const contatoCurso = contatos.find(
     (contato) => contato.id === contatoIdPorCurso[curso]
-);
+  );
 
   if (!Object.hasOwn(cursos, curso)) {
     notFound()
@@ -169,34 +164,7 @@ export default async function Curso({
         </div>
       </PageBanner>
 
-      <MenuCurso /> { }
-
-      <div className="mx-auto max-w-6xl space-y-15 px-4 py-8">
-        <SobreCurso paragrafos={dados.sobre} />
-
-        <EstruturaCurricular
-          obrigatorias={dados.obrigatorias}
-          optativas={dados.optativas}
-          complementares={dados.complementares}
-          urlSigaa={dados.urlSigaa}
-          cor={dados.cor}
-        />
-
-        <ReconhecimentoCurso
-          cor={dados.cor}
-        />
-
-        <Avisos
-          cor={dados.cor}
-        />
-
-        <div className='flex justify-between'>
-          <DuvidasFrequentes cor={dados.cor} />
-          <ContatoCard cor={dados.cor} email={contatoCurso?.email} />
-        </div>
-
-      </div>
-
+      <ConteudoCursos dados={dados} />
 
     </main>
   )

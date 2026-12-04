@@ -12,11 +12,11 @@ const itens: { id: ItemMenu; rotulo: string }[] = [
 ]
 
 interface MenuCursoProps {
-  ativo?: ItemMenu
+  ativo?: ItemMenu,
+  aoMudar: (item: ItemMenu) => void,
 }
 
-function MenuCurso({ ativo = 'visao-geral' }: MenuCursoProps) {
-  const [atv, setAtv] = useState(ativo);
+function MenuCurso({ ativo, aoMudar }: MenuCursoProps) {
 
   return (
     <nav
@@ -27,12 +27,10 @@ function MenuCurso({ ativo = 'visao-geral' }: MenuCursoProps) {
         <button
           key={item.id}
           type="button"
-          aria-current={item.id === atv ? 'page' : undefined}
-          className={`cursor-pointer whitespace-nowrap text-texto-escuro hover:opacity-70 ${item.id === atv ? 'font-bold' : ''
+          aria-current={item.id === ativo ? 'page' : undefined}
+          className={`cursor-pointer whitespace-nowrap text-texto-escuro hover:opacity-70 ${item.id === ativo ? 'font-bold' : ''
             }`}
-          onClick={() => {
-            setAtv(item.id);
-          }}
+          onClick={() => aoMudar(item.id)}
         >
           {item.rotulo}
         </button>
