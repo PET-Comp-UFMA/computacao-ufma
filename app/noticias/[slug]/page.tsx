@@ -1,4 +1,4 @@
-import { Suspense} from 'react'
+import { Suspense } from 'react'
 
 // Biblioteca de ícones
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -16,6 +16,13 @@ import Image from 'next/image';
 import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
+
+// Faz a primeira visita a um slug desconhecido responder 404 de verdade
+export const ensureStatic = 'navigation'
+
+export function generateStaticParams() {
+  return NOTICIAS_MOCK.map((noticia) => ({ slug: noticia.slug }));
+}
 
 import type { Metadata } from 'next'
 
@@ -134,13 +141,13 @@ async function NoticiaConteudo({
   );
 }
 
-export default function Noticias({
+export default function Noticia({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={null}>
+    <Suspense>
       <NoticiaConteudo params={params} />
     </Suspense>
   )
