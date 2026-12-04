@@ -34,7 +34,7 @@ export const gruposExtensao: GrupoExtensao[] = [
     },
   },
   {
-    id: 'dacomp', nome: 'DAComp', tipo: 'oportunidade', categoria: 'Associação',
+    id: 'dacomp', nome: 'DAComp', tipo: 'oportunidade', categoria: 'Diretório',
     descricao: 'Diretório Acadêmico de Computação',
     sobre: 'Representa o corpo discente, defende os interesses dos estudantes e promove iniciativas no curso.',
     logo: '/logos/dacomp.svg', larguraLogo: 150, alturaLogo: 96, cor: '#ABD6DE',
