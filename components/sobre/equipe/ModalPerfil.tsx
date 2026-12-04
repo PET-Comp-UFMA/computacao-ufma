@@ -65,22 +65,23 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
                 </section>
                 <section className = "flex-1 p-10 pt-28">
                     <section className = "border-b border-verde-claro py-4">
-                        <h2 className="font-roboto text-3xl font-medium text-texto-claro">{docente.nome}</h2>
-                        <p className ="font-roboto text-lg text-verde-claro">{docente.coordenacao} • {docente.atividade}</p>
+
+                        <h2 className=" text-3xl font-medium text-white">{docente.nome}</h2>
+                        <p className =" text-lg text-verde-claro">{docente.coordenacao} • {docente.atividade}</p>
                     </section>
                     <section className = "border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Descrição Pessoal</h3>
-                        <p className ="mt-3 font-roboto text-lg text-texto-claro">{docente.descricao}</p>
+                        <h3 className=" text-3xl font-medium text-white">Descrição Pessoal</h3>
+                        <p className ="mt-3  text-lg text-white">{docente.descricao}</p>
                     </section>
                     <section className = "border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Formação</h3>
-                        <p className ="mt-3 font-roboto text-lg text-texto-claro">{docente.formacao}</p>
+                        <h3 className=" text-3xl font-medium text-white">Formação</h3>
+                        <p className ="mt-3  text-lg text-white">{docente.formacao}</p>
                     </section>
                     <section className="border-b border-verde-claro pt-8 pb-10">
-                        <h3 className="font-roboto text-3xl font-medium text-texto-claro">Áreas de Interesse</h3>
+                        <h3 className=" text-3xl font-medium text-white">Áreas de Interesse</h3>
                         <ul className="mt-3 flex flex-wrap gap-3">
                             {docente.areasInteresse?.map((area) => (
-                                <li key={area} className="rounded-full border border-verde-claro px-4 py-1 font-roboto text-sm text-verde-claro bg-verde-forte ">
+                                <li key={area} className="rounded-full border border-verde-claro px-4 py-1 text-sm text-verde-claro bg-verde-forte ">
                                     {area}
                                 </li>
                             ))}

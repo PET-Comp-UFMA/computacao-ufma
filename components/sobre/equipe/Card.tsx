@@ -73,7 +73,7 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
         </div>
       
         <div className="flex flex-1 px-3">
-          <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:scale-105 focus-visible:scale-105 ">
+          <button onClick={() => setAberto(true)}  className = "bg-verde-claro rounded-[25px]  w-full h-8 max-auto flex flex-row px-3  items-center justify-between transition-transform duration-200 hover:brightness-93 focus-visible:scale-105 ">
             <p className="text-texto-claro font-sans text-xs font-medium">Ver Mais</p>
             <Image className="flex flex-0 w-6"
             src="/icons/setaCirculo.svg"

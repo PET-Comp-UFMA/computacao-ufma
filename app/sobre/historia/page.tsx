@@ -60,14 +60,7 @@ export default function Historia() {
                           'atualidade.'}}
                   imagem={{fonte:'/images/ccet_totem.jpg',alt:'Foto do CCET',tamanho: 259, largura: 585}}
                   inverter={true}
-                  dropdown={{tituloDropdown:"Conheça nossos cursos",
-                             cursosDropdown:[
-                              {nome:"Área Básica de Ingresso",link:"/cursos/abi"},
-                              {nome:"Ciência da Computação",link:"/cursos/cc"},
-                              {nome:"Inteligência Artificial",link:"/cursos/ia"},
-                              {nome:"Licenciatura em Computação e Informática",link:"/cursos/licenciatura"}
-                             ]
-                  }}
+                  
       />
     </div>
     

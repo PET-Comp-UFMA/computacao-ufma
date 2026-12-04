@@ -1,6 +1,6 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { Laboratorio } from '@/components/pesquisa/laboratorios/dados'
-import LabModal from '@/components/pesquisa/laboratorios/LabModal'
 
 type LabCardProps = {
   laboratorio: Laboratorio
@@ -31,7 +31,13 @@ export default function LabCard({ laboratorio }: LabCardProps) {
           {laboratorio.nome}
         </h2>
         <p className="mt-1 mb-[25px] text-sm leading-[18px]">{laboratorio.descricao}</p>
-        <LabModal laboratorio={laboratorio} />
+        <Link
+          href={`/pesquisa/laboratorios/${laboratorio.id}`}
+          aria-label={`Saiba mais sobre ${laboratorio.nome}`}
+          className="mt-auto min-h-[38px] rounded-[20px] bg-verde-claro px-[30px] py-2.5 text-sm leading-[18px] font-semibold text-texto-claro transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro"
+        >
+          Saiba mais
+        </Link>
       </div>
     </article>
   )

@@ -11,7 +11,7 @@ type AvisoCardProps = {
 }
 
 const coresTexto: Record<CorCurso, string> = {
-    abi: '',
+    abi: 'text-abi',
     cc: 'text-cc',
     ia: 'text-ia',
     licenciatura: 'text-licenciatura',
