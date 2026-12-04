@@ -39,7 +39,7 @@ export default function PublicacoesLista({ publicacoes }: { publicacoes: Publica
     setCurso('')
     setRascunho(filtrosIniciais)
     setAplicados(filtrosIniciais)
-    setErroAnos(0)
+    setErroAnos('')
     buscaRef.current?.focus()
   }
 
