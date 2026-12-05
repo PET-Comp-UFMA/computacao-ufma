@@ -8,13 +8,17 @@ interface UltimasNoticiasProps {
 // cada notícia sendo representada pelo componente CardNoticia
 export default function UltimasNoticias({ noticias }: UltimasNoticiasProps) {
     return (
+<<<<<<< Updated upstream
         <section className="mx-auto max-w-7xl px-4 py-12 text-texto-escuro">
+=======
+        <section className="mx-auto max-w-6xl px-4 py-12">
+>>>>>>> Stashed changes
             <div className="mb-10">
                 <div className="h-1 w-25 bg-verde-claro mb-2"></div>
                 <h2 className="mt-6 text-5xl font-bold">
                     Últimas Notícias
                 </h2>
-                <p className="mt-2 text-xl opacity-85">
+                <p className="mt-2 text-lg opacity-85">
                     Acompanhe as novidades da área de computação da UFMA
                 </p>
             </div>

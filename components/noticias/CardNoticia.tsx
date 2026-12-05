@@ -28,15 +28,15 @@ export default function CardNoticia({ noticia }: CardNoticiaProps) {
                 className="object-cover" />
             </div>
             <div className="flex-1">
-                <p className="mb-1 flex items-center gap-2 text-base text-gray-500">
+                <p className="mb-1 flex items-center gap-2 text-sm text-gray-500">
                     <span>{noticia.data}</span>
                     <span>|</span>
                     <span>{noticia.curso}</span>
                 </p>
-                <h3 className="mt-2 mb-2 text-xl font-bold">
+                <h3 className="mt-2 mb-2 text-lg font-bold">
                     {noticia.titulo}
                 </h3>
-                <p className="text-base opacity-80 line-clamp-2">
+                <p className="text-sm opacity-80 line-clamp-2">
                     {noticia.resumo}
                 </p>
             </div>
