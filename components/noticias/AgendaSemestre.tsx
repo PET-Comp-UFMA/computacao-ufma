@@ -14,12 +14,8 @@ interface AgendaSemestreProps {
 
 export default function AgendaSemestre({ eventos }: AgendaSemestreProps) {
   return (
-<<<<<<< Updated upstream
-    <section className="bg-azul-escuro text-texto-claro py-10 px-4">
-=======
 
     <section className="bg-azul-escuro text-texto-claro py-10 px-4 sm:px-6 sm:py-12">
->>>>>>> Stashed changes
 
       {/* Título com Ícone de calendário */}
       <div className="mb-12 flex items-center justify-center gap-3">
