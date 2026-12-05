@@ -3,6 +3,13 @@ import EscolhaCurso from '@/components/home/EscolhaCurso'
 import PageBanner from '@/components/layout/PageBanner'
 import PublicacaoCard from "@/components/home/PublicacaoCard";
 import Seta from '@/components/ui/Seta'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Início | Computação UFMA',
+  description:'Conheça os cursos, projetos, pesquisas e oportunidades da Computação na Universidade Federal do Maranhão.',
+}
+import NoticiasCard from '@/components/home/NoticiasCard';
 
 export default function Inicio() {
   const publicacoes = [
@@ -42,9 +49,9 @@ export default function Inicio() {
       />
 
       <EscolhaCurso />
-      <div className="bg-azul-escuro h-200">
-
-      </div>
+      
+      <NoticiasCard />
+      
       <div className="px-[40px] mt-8 mb-8">
         <div className="h-1 w-30 bg-verde-claro"></div>
         <h2 className='text-azul-escuro text-[48px] mt-2 font-semibold '>Publicações Recentes</h2>
@@ -52,10 +59,10 @@ export default function Inicio() {
           <p className='text-azul-escuro text-[16px] font-normal'>
             Pesquisas de professores e alunos dos cursos de computação na UFMA
           </p>
-  <a href="#" className="flex items-center gap-1 text-verde-claro font-semibold">
-    Ver tudo <Seta className="size-4" />
-  </a>
-</div>
+          <a href="#" className="flex items-center gap-1 text-verde-claro font-semibold">
+            Ver tudo <Seta className="size-4" />
+          </a>
+        </div>
 
         <div className="bg-verde-claro py-[30px] px-[40px] grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
           {publicacoes.map((pub, index) => (

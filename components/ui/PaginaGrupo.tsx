@@ -1,22 +1,22 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import CarrosselFotos from '@/components/pesquisa/laboratorios/CarrosselFotos'
-import type { Laboratorio, Membro } from '@/components/pesquisa/laboratorios/dados'
+import CarrosselFotos from '@/components/ui/CarrosselFotos'
+import type { Grupo, Membro, RotulosGrupo } from '@/components/ui/grupo'
 
-type LabDetalhesProps = {
-  laboratorio: Laboratorio
+type PaginaGrupoProps = {
+  grupo: Grupo
+  rotulos?: RotulosGrupo
 }
 
-// Conteúdo do modal "Saiba mais". Cada seção só aparece se o
-// laboratório tiver dados para ela no dados.ts.
-export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
+// Cada seção só aparece quando há dados cadastrados para o grupo.
+export default function PaginaGrupo({ grupo, rotulos = {} }: PaginaGrupoProps) {
   const {
-    id, nome, descricao, subtitulo, logo, larguraLogo, alturaLogo, cor, local, linkMapa,
+    nome, descricao, subtitulo, logo, larguraLogo, alturaLogo, cor, local, linkMapa,
     sobre, fotos, projetos, coordenacao, posGraduacao, graduacao, contato,
-  } = laboratorio
+  } = grupo
 
   // Boolean() evita que um "0" (lista vazia) apareça escrito na tela.
   const temEquipe = Boolean(coordenacao?.length || posGraduacao?.length || graduacao?.length)
+  const contatoGrupo = contato?.trim()
 
   return (
     <div className="space-y-12">
@@ -33,9 +33,9 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
         </div>
 
         <div>
-          <h2 id={`modal-${id}`} className="text-4xl font-bold md:text-5xl">
+          <h1 className="text-4xl font-bold md:text-5xl">
             {nome}
-          </h2>
+          </h1>
           {/* Sem subtítulo próprio, usa a descrição curta do card. */}
           <p className="mt-3 text-lg font-semibold">{subtitulo ?? descricao}</p>
           {local && (
@@ -61,9 +61,9 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
       {projetos && projetos.length > 0 && (
         <section>
           <div className="flex items-baseline gap-3">
-            <h3 className="text-2xl font-bold md:text-3xl">Projetos em andamento</h3>
+            <h2 className="text-2xl font-bold md:text-3xl">{rotulos.projetos ?? 'Projetos em andamento'}</h2>
             <span className="text-sm text-texto-escuro/60">
-              {projetos.length} {projetos.length === 1 ? 'projeto' : 'projetos'}
+              {projetos.length} {projetos.length === 1 ? (rotulos.projetoSingular ?? 'projeto') : (rotulos.projetoPlural ?? 'projetos')}
             </span>
           </div>
 
@@ -74,7 +74,7 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
                 className="flex flex-col rounded-2xl border-2 border-divisoria bg-texto-claro/40 p-5"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <h4 className="text-lg font-semibold">{projeto.nome}</h4>
+                  <h3 className="text-lg font-semibold">{projeto.nome}</h3>
                   <span className="shrink-0 text-xs text-texto-escuro/60">Desde {projeto.desde}</span>
                 </div>
                 <p className="mt-2 text-sm text-texto-escuro/80">{projeto.descricao}</p>
@@ -89,18 +89,18 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
 
       {temEquipe && (
         <section className="space-y-8">
-          <h3 className="text-2xl font-bold md:text-3xl">Equipe atual</h3>
+          <h2 className="text-2xl font-bold md:text-3xl">Equipe atual</h2>
 
           {coordenacao && coordenacao.length > 0 && (
             <div>
-              <Rotulo>Coordenação</Rotulo>
+              <Rotulo>{rotulos.coordenacao ?? 'Coordenação'}</Rotulo>
               <ul className="grid gap-5 md:grid-cols-2">
                 {coordenacao.map((pessoa) => (
                   <li key={pessoa.nome} className="flex items-center gap-5 rounded-2xl bg-texto-claro p-4">
                     <Avatar nome={pessoa.nome} foto={pessoa.foto} tamanho="grande" />
                     <div>
                       <p className="font-bold">{pessoa.nome}</p>
-                      <p className="text-sm text-texto-escuro/60">Coordenador</p>
+                      <p className="text-sm text-texto-escuro/60">{rotulos.cargoCoordenacao ?? 'Coordenador'}</p>
                       {(pessoa.email || pessoa.lattes) && (
                         <div className="mt-2 flex gap-4 text-sm font-semibold text-verde-claro underline">
                           {pessoa.email && <a href={`mailto:${pessoa.email}`}>E-mail</a>}
@@ -120,30 +120,31 @@ export default function LabDetalhes({ laboratorio }: LabDetalhesProps) {
 
           {posGraduacao && posGraduacao.length > 0 && (
             <div>
-              <Rotulo>Pós-graduação</Rotulo>
+              <Rotulo>{rotulos.posGraduacao ?? 'Pós-graduação'}</Rotulo>
               <ListaMembros membros={posGraduacao} />
             </div>
           )}
 
           {graduacao && graduacao.length > 0 && (
             <div>
-              <Rotulo>Graduação</Rotulo>
+              <Rotulo>{rotulos.graduacao ?? 'Graduação'}</Rotulo>
               <ListaMembros membros={graduacao} />
             </div>
           )}
         </section>
       )}
 
-      {/* Chamada para contato */}
-      <div className="flex flex-col gap-4 rounded-2xl bg-azul-escuro px-8 py-6 text-texto-claro sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xl font-bold">Quer fazer parte do {nome}?</p>
-        <Link
-          href={contato ?? '/sobre/contato'}
-          className="self-start rounded-lg bg-verde-claro px-6 py-2 font-semibold hover:opacity-90 sm:self-auto"
-        >
-          Entrar em contato
-        </Link>
-      </div>
+      {contatoGrupo && (
+        <div className="flex flex-col gap-4 rounded-2xl bg-azul-escuro px-8 py-6 text-texto-claro sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xl font-bold">{rotulos.convite ?? `Quer fazer parte do ${nome}?`}</p>
+          <a
+            href={contatoGrupo}
+            className="self-start rounded-lg bg-verde-claro px-6 py-2 font-semibold hover:opacity-90 sm:self-auto"
+          >
+            Entrar em contato
+          </a>
+        </div>
+      )}
     </div>
   )
 }

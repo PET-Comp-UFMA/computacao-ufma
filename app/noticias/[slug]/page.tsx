@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+
 // Biblioteca de ícones
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
@@ -15,24 +17,52 @@ import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 
-export default async function Noticia({
+// Faz a primeira visita a um slug desconhecido responder 404 de verdade
+export const ensureStatic = 'navigation'
+
+export function generateStaticParams() {
+  return NOTICIAS_MOCK.map((noticia) => ({ slug: noticia.slug }));
+}
+
+import type { Metadata } from 'next'
+
+//Com essa maracutaia aqui cada notícia usa o próprio titulo e resumo para aparecer bonitinho
+//Ele pega a própria rota da notícia e usa para virar o title
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string}>
+}): Promise<Metadata> {
+  const { slug } = await params
+  const noticia = NOTICIAS_MOCK.find((item) => item.slug === slug)
+
+  if(noticia === undefined){
+    notFound()
+  }
+  return {
+    title: `${noticia.titulo} | Computação UFMA`,
+    description: noticia.resumo,
+  }
+}
+
+async function NoticiaConteudo({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
 
-  // busca a noticia correspondente ao slug fornecido
   const noticia = NOTICIAS_MOCK.find((item) => item.slug === slug);
   if (!noticia) {
     notFound();
   }
 
   return (
-    <main className="bg-fundo-claro text-texto-escuro">
+    <main className="bg-fundo text-texto-escuro">
       <PageBanner
               imagem="/images/foto_entrada_ccet.png"
               titulo="Notícias"
+              tituloTag='p'
               subtitulo="Confira as últimas notícias sobre os cursos e próximas datas importantes."
             >
               <Breadcrumb
@@ -92,7 +122,7 @@ export default async function Noticia({
       </article>
       
       {/* Divisor entre o conteúdo da notícia e a seção de compartilhamento */}
-      <div className="mt-8 border-t border-color-divisoria"></div>
+      <div className="mt-8 border-t border-divisoria"></div>
 
       <div className="mt-10 flex items-center gap-3">
         <span className="text-base font-semibold">Compartilhe:</span>
@@ -109,4 +139,16 @@ export default async function Noticia({
     </section>
   </main>  
   );
+}
+
+export default function Noticia({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense>
+      <NoticiaConteudo params={params} />
+    </Suspense>
+  )
 }

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Seta from '@/components/ui/Seta'
-import type { Foto } from '@/components/pesquisa/laboratorios/dados'
+import type { Foto } from '@/components/ui/grupo'
 
 type CarrosselFotosProps = {
   fotos: Foto[]

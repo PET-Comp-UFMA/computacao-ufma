@@ -32,13 +32,20 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                 )}
             </header>
 
-            <ul id={listId} className="px-4 py-2">
-                {visible.map((doc) => (
-                    <li key={doc.id}> 
-                        <DocumentItem document={doc} /> 
-                    </li>
-                ))}
-            </ul>
+            {documents.length === 0 ? (
+                <p role="status" className="px-6 py-8 text-center text-sm text-texto-escuro/70">
+                    Nenhum documento encontrado.
+                </p>
+            ) : (
+                <ul id={listId} className="px-4 py-2">
+                    {visible.map((doc) => (
+                        <li key={doc.id}> 
+                            <DocumentItem document={doc} /> 
+                        </li>
+                    ))}
+                </ul>
+            )
+            }
         </section>
     );
 }
