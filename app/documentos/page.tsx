@@ -2,6 +2,12 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import { type SecaoDocumentos } from "@/components/documentos/Document";
 import DocumentsSection from '@/components/documentos/DocumentsSection';
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Documentos | Computação UFMA',
+  description:'Consulte documentos acadêmicos, regulamentos e informações dos cursos de Computação da UFMA.',
+}
 
 const secoes: SecaoDocumentos[] = [
   {
