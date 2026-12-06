@@ -19,6 +19,7 @@ const cursos: OpcaoCurso[] = [
 export default function DocumentsSection({ sectionTitle, sectionSubtitle, secoes } : { sectionTitle : string, sectionSubtitle : string, secoes: SecaoDocumentos[]}) {
     const [busca, setBusca] = useState('')
     const [curso, setCurso] = useState('')
+    const [secoesFechadas, setSecoesFechadas] = useState<Record<string,boolean>>({});
 
     const termo = busca.trim().toLowerCase()
 
@@ -36,9 +37,9 @@ export default function DocumentsSection({ sectionTitle, sectionSubtitle, secoes
        <>
         <BarraFiltroCurso
             busca={busca}
-            onBuscaChange={setBusca}
+            onBuscaChange={(controladorVersao) => {setBusca(controladorVersao); setSecoesFechadas({});}}
             curso={curso}
-            onCursoChange={setCurso}
+            onCursoChange={(controladorVersao) => {setCurso(controladorVersao); setSecoesFechadas({});}}
             cursos={cursos}
             rotuloBusca="Buscar documentos"
         />
@@ -54,6 +55,8 @@ export default function DocumentsSection({ sectionTitle, sectionSubtitle, secoes
                     key={secao.id}
                     title={secao.titulo}
                     documents={secao.documentos}
+                    aberto={!secoesFechadas[secao.id]}
+                    onToggle={()=> setSecoesFechadas((prev) => ({...prev, [secao.id]: !prev[secao.id]}))}
                 />
             ))
             )}

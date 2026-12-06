@@ -7,9 +7,8 @@ import { useId, useState } from "react";
 
 const INITIAL_VISIBLE = 10;
 
-export default function DocumentGroup({ title, documents } : { title: string, documents : Document[] }) {
+export default function DocumentGroup({ title, documents, aberto, onToggle } : { title: string, documents : Document[], aberto : boolean, onToggle : ()=> void }) {
     const [expanded, setExpanded] = useState(false);
-    const [aberto, setAberto] = useState(true)
     const listId = useId();
 
     const hasMore = documents.length > INITIAL_VISIBLE;
@@ -21,7 +20,7 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                 <h2 className="text-sm font-semibold">
                     <button
                         type="button"
-                        onClick={() => setAberto((prev) => !prev)}
+                        onClick={() => onToggle()}
                         aria-expanded={aberto}
                         aria-controls={listId}
                         className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
