@@ -4,11 +4,11 @@ import { type Document} from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
 import { useId, useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCompress, faExpand } from '@fortawesome/free-solid-svg-icons'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 
 const INITIAL_VISIBLE = 10;
 
-export default function DocumentGroup({ title, documents } : { title: string, documents : Document[] }) {
+export default function DocumentGroup({ title, documents, aberto, onToggle } : { title: string, documents : Document[], aberto : boolean, onToggle : ()=> void }) {
     const [expanded, setExpanded] = useState(false);
     const listId = useId();
 
@@ -18,41 +18,53 @@ export default function DocumentGroup({ title, documents } : { title: string, do
     return (
 
         <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-texto-claro">
-            <header className="flex items-center justify-between bg-verde-claro px-4 py-3">
 
-                <h2 className="text-sm font-semibold">{title}</h2>
-                {hasMore && (
-                    <button 
+            <header className="bg-verde-claro">
+                <h2 className="text-sm font-semibold">
+                    <button
+
                         type="button"
-                        onClick={() => setExpanded((prev) => !prev)}
-                        aria-expanded={expanded}
+                        onClick={() => onToggle()}
+                        aria-expanded={aberto}
                         aria-controls={listId}
-                        className="min-h-11 cursor-pointer rounded px-2 text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
-                    >
 
-                        <FontAwesomeIcon
-                            icon={expanded ? faCompress : faExpand}
-                            className="text-[18px]"
+                        className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+                >
+                    <span>{title}</span>
+                    <FontAwesomeIcon
+                        icon={faChevronDown}
+                        aria-hidden="true"
+                        className={`text-[18px] transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
+
                         />
 
                     </button>
-                )}
+                </h2>
             </header>
 
-            {documents.length === 0 ? (
-                <p role="status" className="px-6 py-8 text-center text-sm text-texto-escuro/70">
-                    Nenhum documento encontrado.
-                </p>
-            ) : (
-                <ul id={listId} className="px-4 py-2">
-                    {visible.map((doc) => (
-                        <li key={doc.id}> 
-                            <DocumentItem document={doc} /> 
+            {aberto && (
+                <>
+                    <ul id={listId} className="px-4 py-2">
+                        {visible.map((doc) => (
+                        <li key={doc.id}>
+                            <DocumentItem document={doc} />
                         </li>
                     ))}
                 </ul>
-            )
-            }
+
+                    {hasMore && (
+                        <div className="px-4 pb-3 pt-1 text-center">
+                            <button
+                                type="button"
+                                onClick={() => setExpanded((prev) => !prev)}
+                                className="text-sm font-medium text-verde-escuro hover:underline cursor-pointer"
+                            >
+                                {expanded ? "Ver menos" : `Ver todos (${documents.length})`}
+                            </button>
+                        </div>
+                    )}
+                </>
+            )}
         </section>
     );
 }
