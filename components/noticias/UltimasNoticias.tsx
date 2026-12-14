@@ -8,6 +8,7 @@ interface UltimasNoticiasProps {
 // cada notícia sendo representada pelo componente CardNoticia
 export default function UltimasNoticias({ noticias }: UltimasNoticiasProps) {
     return (
+
         <section className="mx-auto max-w-6xl px-4 py-12">
             <div className="mb-10">
                 <div className="h-1 w-25 bg-verde-claro mb-2"></div>

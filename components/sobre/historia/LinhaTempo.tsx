@@ -5,11 +5,11 @@ type LinhaTempoItem = {
 }
 
 //seria um array na verdade, depois penso nisso
-function LinhaTempoItem({ ano, titulo, conteudo }:LinhaTempoItem) {
+function LinhaTempoItem({ ano, titulo, conteudo }: LinhaTempoItem) {
   return (
     <li className="group flex flex-col items-center"> 
           <span id="bolinha"
-                className="relative z-10 h-4 w-4 rounded-full border-2 bg-white border-verde-claro"></span>
+                className="relative z-10 h-4 w-4 rounded-full border-2 bg-texto-claro border-verde-claro"></span>
           <div className="flex w-full flex-col items-center border-divisoria border-r group-first:-r-0">
             <span id="pontilhado"
                   aria-hidden="true"
@@ -29,9 +29,9 @@ export default function LinhaTempo({itens}:{itens: LinhaTempoItem[]}){
     <div className="relative mx-auto max-w-7xl">
       <div className="absolute inset-x-6 top-2 h-1 -translate-y-1/2 rounded-full bg-verde-claro"></div>
       <ol className="grid auto-cols-fr grid-flow-col px-5">
-        {itens.map((item)=>(
-            <LinhaTempoItem key={item.ano} {...item}/>
-          ))}
+        {itens.map((item) => (
+          <LinhaTempoItem key={item.ano} {...item} />
+        ))}
       </ol>
     </div>
   );

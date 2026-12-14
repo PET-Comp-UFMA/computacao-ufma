@@ -15,7 +15,9 @@ interface AgendaSemestreProps {
 export default function AgendaSemestre({ eventos }: AgendaSemestreProps) {
   return (
 
+
     <section className="bg-azul-escuro text-texto-claro py-10 px-4 sm:px-6 sm:py-12">
+
 
       {/* Título com Ícone de calendário */}
       <div className="mb-12 flex items-center justify-center gap-3">
@@ -66,8 +68,7 @@ export default function AgendaSemestre({ eventos }: AgendaSemestreProps) {
         <div className="mt-12 text-center">
           <Link
             href="#"
-            className="text-2xl font-semibold hover:text-verde-claro transition-colors"
-          >
+            className="text-2xl font-semibold hover:text-verde-claro transition-colors">
             Ver mais
           </Link>
         </div>

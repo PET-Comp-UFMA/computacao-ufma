@@ -14,11 +14,11 @@ export default function PublicacaoCard({ publicacao }: { publicacao: Publicacao 
       <div className="flex flex-col gap-3 self-start max-[1250px]:row-start-3 max-[1250px]:mt-4 max-[1250px]:flex-row max-[1250px]:flex-wrap">
         {publicacao.artigoUrl ? (
           <a href={publicacao.artigoUrl} className={estiloAcao} aria-label={`Ver mais: ${publicacao.titulo}`}>
-            Ver mais <svg className="absolute right-3 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+            Ver mais
           </a>
         ) : (
           <button type="button" className={estiloAcao} disabled aria-describedby={descricaoIndisponivel} title="Link do artigo ainda não disponível">
-            Ver mais <svg className="absolute right-3 size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7" /></svg>
+            Ver mais
           </button>
         )}
         {publicacao.pdfUrl ? (
