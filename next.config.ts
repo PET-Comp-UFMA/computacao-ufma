@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Fotos dos docentes vêm do SIGAA
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'sigaa.ufma.br',
+        pathname: '/sigaa/verFoto',
+      },
+    ],
+  },
 };
 
 export default nextConfig;

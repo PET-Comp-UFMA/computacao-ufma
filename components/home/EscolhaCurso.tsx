@@ -5,18 +5,21 @@ import CardLicenciatura from '@/components/home/CardLicenciatura'
 export default function EscolhaCurso() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
-      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <div>
-          <div className="mb-3 h-1 w-16 rounded-full bg-verde-claro" />
-          <h2 className="text-5xl font-semibold text-texto-escuro">Escolha seu curso</h2>
-          <p className="mt-1 text-sm text-verde-claro">
-            Entre pela ABI e siga para Ciência da Computação ou Inteligência Artificial
-          </p>
-        </div>
-        <p className="text-sm font-medium uppercase text-verde-claro">Presencial - São Luís</p>
+      <div>
+        <div className="mb-3 h-1 w-16 rounded-full bg-verde-claro" />
+        <h2 className="text-5xl font-semibold text-texto-escuro">
+          Escolha seu curso
+        </h2>
+        <p className="mt-1 text-sm text-verde-claro">
+          Entre pela ABI e siga para Ciência da Computação ou Inteligência Artificial
+        </p>
       </div>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-8 md:gap-0">
+      <h3 className="mt-8 text-lg font-semibold text-texto-escuro md:text-xl">
+        Presencial · São Luís
+      </h3>
+
+      <div className="mt-3 grid gap-6 md:grid-cols-8 md:gap-0">
         <div className="md:col-span-3">
           <CardAbi />
         </div>
@@ -56,12 +59,14 @@ export default function EscolhaCurso() {
           />
         </div>
       </div>
-      <p className="mt-12 text-center text-sm font-medium uppercase text-verde-claro">
-        A distância - ingresso próprio
-      </p>
+      <div className="mt-12">
+        <h3 className="text-lg md:text-xl font-semibold text-texto-escuro">
+          A distância (EaD)
+        </h3>
 
-      <div className="mt-3">
-        <CardLicenciatura />
+        <div className="mt-3">
+          <CardLicenciatura />
+        </div>
       </div>
     </section>
   )

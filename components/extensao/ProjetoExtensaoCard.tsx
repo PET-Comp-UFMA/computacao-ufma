@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Coordenacao from '../home/Coordenacao'
 
 type ProjetoExtensaoCardProps = {
     titulo: string
@@ -17,7 +16,7 @@ export default function ProjetoExtensaoCard ({
 }: ProjetoExtensaoCardProps) {
     return (
 
-        <article className='flex flex-col gap-4 rounded-lg bg-white p-6 text-texto-escuro md:flex-row md:items-center md:justify-between'>
+        <article className='flex flex-col gap-4 rounded-lg bg-texto-claro p-6 text-texto-escuro md:flex-row md:items-center md:justify-between'>
             <div className='flex flex-col gap-2'>
                 <h3 className='text-xl font-semibold'>
                     {titulo}

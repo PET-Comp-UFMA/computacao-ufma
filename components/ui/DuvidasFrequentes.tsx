@@ -1,5 +1,6 @@
-import { CorCurso } from "./EstruturaCurricular";
 import IndicadorExpansao from '@/components/ui/IndicadorExpansao';
+import { CorCurso } from '@/components/cursos/EstruturaCurricular';
+
 type Duvida = {
     id: number;
     question: string;
@@ -76,7 +77,7 @@ function DuvidaCard({
                 <IndicadorExpansao className={coresSeta[cor]} />
             </summary>
 
-            <div className='px-5 pb-4 pt-1 text-gray-700 leading-relaxed'>
+            <div className='px-5 pb-4 pt-1 text-texto-escuro leading-relaxed'>
                 {answer}
             </div>
         </details>

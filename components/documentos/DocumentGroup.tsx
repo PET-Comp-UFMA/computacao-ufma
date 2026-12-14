@@ -3,6 +3,8 @@
 import { type Document} from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
 import { useId, useState } from "react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCompress, faExpand } from '@fortawesome/free-solid-svg-icons'
 
 const INITIAL_VISIBLE = 10;
 
@@ -14,8 +16,10 @@ export default function DocumentGroup({ title, documents } : { title: string, do
     const visible = expanded ? documents : documents.slice(0, INITIAL_VISIBLE);
 
     return (
-        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
-            <header className="flex flex-wrap items-center justify-between gap-x-4 bg-verde-claro px-4 py-3">
+
+        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-texto-claro">
+            <header className="flex items-center justify-between bg-verde-claro px-4 py-3">
+
                 <h2 className="text-sm font-semibold">{title}</h2>
                 {hasMore && (
                     <button 
@@ -25,7 +29,12 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                         aria-controls={listId}
                         className="min-h-11 cursor-pointer rounded px-2 text-sm font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
                     >
-                        {expanded ? "Mostrar menos documentos" : "Mostrar mais documentos"}
+
+                        <FontAwesomeIcon
+                            icon={expanded ? faCompress : faExpand}
+                            className="text-[18px]"
+                        />
+
                     </button>
                 )}
             </header>
