@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import IndicadorExpansao from '@/components/ui/IndicadorExpansao'
 import type { FiltrosPublicacoes, OpcaoFiltro } from './dados'
 
 type Props = {
@@ -52,7 +53,7 @@ export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply 
         </div>
         {grupos.map(grupo => (
           <details key={grupo.chave} open className="group mt-[17px] [&+details]:mt-2">
-            <summary className="flex cursor-pointer items-center justify-between list-none text-sm leading-[21px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro [&::-webkit-details-marker]:hidden">{grupo.titulo}<span className="rotate-180 group-open:rotate-0" aria-hidden="true">⌃</span></summary>
+            <summary className="flex cursor-pointer items-center justify-between list-none text-sm leading-[21px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro [&::-webkit-details-marker]:hidden">{grupo.titulo}<IndicadorExpansao /></summary>
             <fieldset className="mt-[9px]">
               <legend className="sr-only">{grupo.titulo}</legend>
               {grupo.opcoes.map(opcao => (

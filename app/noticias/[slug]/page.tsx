@@ -15,6 +15,7 @@ import Image from 'next/image';
 // Importação de outros arquivos
 import { NOTICIAS_MOCK } from '@/app/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
+import Seta from '@/components/ui/Seta';
 import PageBanner from '@/components/layout/PageBanner';
 
 // Faz a primeira visita a um slug desconhecido responder 404 de verdade
@@ -81,7 +82,7 @@ async function NoticiaConteudo({
           href="/noticias"
           className="inline-flex items-center gap-2 rounded-full border border-verde-claro px-4 py-2 text-sm font-medium text-verde-claro transition-colors hover:bg-verde-claro/10"
         >
-          <span>←</span>
+          <Seta className="size-4 shrink-0 rotate-180" />
           <span>Voltar para Notícias</span>
         </Link>
       </div>

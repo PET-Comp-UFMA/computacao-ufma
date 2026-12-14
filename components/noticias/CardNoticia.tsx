@@ -41,7 +41,7 @@ export default function CardNoticia({ noticia }: CardNoticiaProps) {
                 </p>
             </div>
             <Link href={`/noticias/${noticia.slug}`}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-verde-claro text-texto-claro"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-verde-claro text-texto-claro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro"
                 aria-label={`Ler notícia: ${noticia.titulo}`}>
                 <Seta className="h-5 w-5" />
             </Link>
