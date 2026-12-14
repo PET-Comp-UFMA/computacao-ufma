@@ -7,10 +7,9 @@ type LinhaTempoItem = {
 //seria um array na verdade, depois penso nisso
 function LinhaTempoItem({ ano, titulo, conteudo }: LinhaTempoItem) {
   return (
-
     <li className="group flex flex-col items-center"> 
           <span id="bolinha"
-                className="relative z-10 h-4 w-4 rounded-full border-2 bg-white border-verde-claro"></span>
+                className="relative z-10 h-4 w-4 rounded-full border-2 bg-texto-claro border-verde-claro"></span>
           <div className="flex w-full flex-col items-center border-divisoria border-r group-first:-r-0">
             <span id="pontilhado"
                   aria-hidden="true"
@@ -24,7 +23,6 @@ function LinhaTempoItem({ ano, titulo, conteudo }: LinhaTempoItem) {
     </li>
   );
 }
-
 
 export default function LinhaTempo({itens}:{itens: LinhaTempoItem[]}){
   return(

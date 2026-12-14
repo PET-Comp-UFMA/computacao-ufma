@@ -46,7 +46,7 @@ function EstruturaCurricular({
             key={item.titulo}
             className={`flex flex-1 flex-col rounded-lg border-2 bg-fundo p-5 ${bordaPorCurso[cor]}`}
           >
-            <span className="text-sm text-texto-escuro/">{item.titulo}</span>
+            <span className="text-sm text-texto-escuro/60">{item.titulo}</span>
             <strong className="text-2xl font-bold">{item.horas}</strong>
           </div>
         ))}

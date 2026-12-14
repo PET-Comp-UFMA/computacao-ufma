@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { hostname } from "os";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -16,13 +15,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  images:{
-    remotePatterns:[{
-      protocol:'https',
-      hostname: 'sigaa.ufma.br'
-    }
-    ]
-  }
+  images: {
+    // Fotos dos docentes vêm do SIGAA
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'sigaa.ufma.br',
+        pathname: '/sigaa/verFoto',
+      },
+    ],
+  },
 };
 
 export default nextConfig;

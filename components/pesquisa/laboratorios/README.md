@@ -8,8 +8,9 @@ A página principal usa PageBanner e Breadcrumb existentes. Header, Footer, font
 - `LabCard.tsx`: apresentação de um laboratório, com imagens locais e link para sua página.
 - `app/pesquisa/laboratorios/page.tsx`: banner, introdução e grade responsiva.
 - `app/pesquisa/laboratorios/[slug]/page.tsx`: página de servidor, metadados próprios, parâmetros estáticos e 404 para slugs desconhecidos.
-- `LabDetalhes.tsx`: conteúdo reutilizável de servidor; renderiza somente as seções com dados.
-- `CarrosselFotos.tsx`: componente de cliente responsável pela troca das fotos.
+- `components/ui/PaginaGrupo.tsx`: conteúdo reutilizável de servidor; renderiza somente as seções com dados e aceita rótulos personalizados.
+- `components/ui/grupo.ts`: tipos comuns dos grupos e das seções opcionais.
+- `components/ui/CarrosselFotos.tsx`: componente de cliente responsável pela troca das fotos.
 
 Referências: frame 1:1147 do Figma QXkIu6UYPLS1q8BzGsjmxo e branch laboratorios de PET-Comp-UFMA/petcompnewwebsite.
 

@@ -3,6 +3,12 @@ import EscolhaCurso from '@/components/home/EscolhaCurso'
 import PageBanner from '@/components/layout/PageBanner'
 import PublicacaoCard from "@/components/home/PublicacaoCard";
 import Seta from '@/components/ui/Seta'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Início | Computação UFMA',
+  description:'Conheça os cursos, projetos, pesquisas e oportunidades da Computação na Universidade Federal do Maranhão.',
+}
 import NoticiasCard from '@/components/home/NoticiasCard';
 
 export default function Inicio() {

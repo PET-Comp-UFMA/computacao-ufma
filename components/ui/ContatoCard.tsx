@@ -1,5 +1,5 @@
-import { CorCurso } from '../cursos/EstruturaCurricular';
-import Link from 'next/link';
+import { CorCurso } from '@/components/cursos/EstruturaCurricular';
+import { horarioAtendimento } from '@/components/sobre/Contatos';
 
 const coresSVG: Record<CorCurso, string> = {
     abi: 'text-abi',
@@ -17,10 +17,12 @@ const backgroundColor: Record<CorCurso, string> = {
 
 type ContatoCardProps = {
     cor: CorCurso,
+    email?: string;
 }
 
 export default function ContatoCard({
     cor,
+    email = 'cocom.ccet@ufma.br'
 }: ContatoCardProps) {
     return (
         <div className="Contato bg-(--color-azul-escuro) text-texto-claro py-3 px-8 h-fit max-w-sm rounded-2xl flex flex-col gap-5">
@@ -39,19 +41,19 @@ export default function ContatoCard({
                         ajudar!
                     </p>
                 </div>
-                <Link
-                    href="/sobre/contato"
-                    className={`text-lg ${backgroundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
+
+                <a href={`mailto:${email}`} className={`text-lg ${backgroundColor[cor]} flex justify-between w-full py-1.5 px-4 rounded-xl`}>
                     <p>Fale com a coordenação</p>
                     <MailWhite />
-                </Link>
+                </a>
+                
             </div>
 
             <div className='text-sm flex flex-col gap-2.5'>
                 <div className='flex items-center gap-2'>
                     <Calendario cor={cor} />
                     <p>
-                        Atendimento presencial: Segunda a sexta, das 8h às 12h e 14h às 18h
+                        Atendimento presencial: {horarioAtendimento}
                     </p>
                 </div>
                 <div className='flex items-center gap-2'>
@@ -64,8 +66,8 @@ export default function ContatoCard({
                 <div className='flex items-center gap-2'>
                     <Mail cor={cor} />
                     <p></p>
-                    <a href="mailto:cocom.ccet@ufma.br" className="hover:underline">
-                        cocom.ccet@ufma.br
+                    <a href={`mailto:${email}`} className="hover:underline">
+                        {email}
                     </a>
                 </div>
             </div>

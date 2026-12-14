@@ -34,6 +34,7 @@ export default function LigaCard({
                 <span className='self-start rounded bg-verde-claro/50 px-2 py-1 text-xs'>{categoria}</span>
                 <Link
                     href={href}
+                    aria-label={`Saiba mais sobre ${titulo}`}
                     className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-verde-escuro hover:underline"
                 >
                     <span>Saiba mais</span>

@@ -31,7 +31,7 @@ export default function TextImage({
         <div className={inverter ? "md:order-2" : ""}>
           <TextoSimples titulo={titulo} conteudo={conteudo} />
           <Link
-             href="/"
+             href="/cursos/abi"
             className="mt-6 inline-flex items-center justify-center rounded-[20px] bg-verde-claro px-5 py-2.5 text-sm font-semibold text-texto-escuro transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro"
 >
             Conheça nossos cursos

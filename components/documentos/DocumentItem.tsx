@@ -11,8 +11,8 @@ export default function DocumentItem({ document } : {document : Document}) {
                 <span>{document.title}</span>
                 <Image src="/icons/botao-download.svg"
                  alt="Imagem do ícone de download"
-                 width={30}
-                 height={300}
+                 width={55}
+                 height={55}
                   />
             </a>
         </div>

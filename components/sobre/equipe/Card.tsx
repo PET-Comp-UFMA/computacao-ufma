@@ -53,21 +53,21 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
               src="/icons/linkedin.svg" 
               alt="LinkedIn"
               width={30}
-              height={300}
+              height={32}
                />
           </a>
           <a href={lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
             <Image  src="/icons/lattes.svg" 
             alt="Lattes"
             width={30}
-            height={300}
+            height={30}
              />
           </a>
           <a href={`mailto:${email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
             <Image src="/icons/gmail.svg"
             alt="E-mail"
-            width={30}
-            height={300}
+            width={35}
+            height={35}
              />
           </a>
         </div>
@@ -78,8 +78,8 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
             <Image className="flex flex-0 w-6"
             src="/icons/setaCirculo.svg"
             alt="Seta"
-            width={30}
-            height={300}
+            width={29}
+            height={29}
             />
           </button>
         </div>

@@ -1,9 +1,15 @@
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
+import type { Metadata } from 'next'
 
 //Importando componentes de notícias
 import AgendaSemestre, { EventoAgenda } from '@/components/noticias/AgendaSemestre';
 import UltimasNoticias from '@/components/noticias/UltimasNoticias';
+
+export const metadata: Metadata = {
+  title: 'Notícias | Computação UFMA',
+  description:'Acompanhe as últimas notícias, eventos e oportunidades dos cursos de Computação da UFMA.',
+}
 
 const AGENDA_MOCK: EventoAgenda[] = [
   {

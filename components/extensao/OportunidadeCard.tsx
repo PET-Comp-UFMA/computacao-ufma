@@ -54,6 +54,7 @@ export default function OportunidadeCard({
             <div className="mt-8">
                 <Link
                     href={href}
+                    aria-label={`Saiba mais sobre ${titulo}`}
                     className="inline-flex items-center gap-2 rounded-full bg-verde-claro px-5 py-2 text-xs font-semibold text-azul-escuro transition-opacity hover:opacity-90"
                 >
                     <span>Saiba mais</span>
