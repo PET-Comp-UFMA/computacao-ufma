@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from "react";
 
 export type ItemMenu = 'visao-geral' | 'curriculo' | 'documentos' | 'estagio-tcc'
 
