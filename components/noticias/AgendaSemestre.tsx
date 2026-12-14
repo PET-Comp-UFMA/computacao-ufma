@@ -53,7 +53,7 @@ export default function AgendaSemestre({ eventos }: AgendaSemestreProps) {
               </div>
 
               {/* Textos do evento */}
-              <div>
+              <div className="text-texto-claro">
                 <h3 className="font-bold text-base">{item.evento}</h3>
                 <p className="text-lg opacity-80">
                     {item.periodo} • {item.curso}
