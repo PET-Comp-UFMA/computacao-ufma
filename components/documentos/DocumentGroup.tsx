@@ -2,8 +2,9 @@
 
 import { type Document} from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
-import { Maximize2, Minimize2 } from "lucide-react";
 import { useId, useState } from "react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCompress, faExpand } from '@fortawesome/free-solid-svg-icons'
 
 const INITIAL_VISIBLE = 10;
 
@@ -15,7 +16,7 @@ export default function DocumentGroup({ title, documents } : { title: string, do
     const visible = expanded ? documents : documents.slice(0, INITIAL_VISIBLE);
 
     return (
-        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
+        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-texto-claro">
             <header className="flex items-center justify-between bg-verde-claro px-4 py-3">
                 <h2 className="text-sm font-semibold">{title}</h2>
                 {hasMore && (
@@ -27,7 +28,10 @@ export default function DocumentGroup({ title, documents } : { title: string, do
                         aria-label={expanded ? "Recolher" : "Expandir"}
                         className="cursor-pointer"
                     >
-                        {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                        <FontAwesomeIcon
+                            icon={expanded ? faCompress : faExpand}
+                            className="text-[18px]"
+                        />
                     </button>
                 )}
             </header>
