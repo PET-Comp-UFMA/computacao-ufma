@@ -1,5 +1,6 @@
 import { APIError, type Access, type CollectionConfig } from 'payload'
 import { ehAdmin, estaLogado } from './acesso'
+import { renovarGruposAoApagar, renovarGruposAoSalvar } from './revalidar'
 
 // Admin mexe em qualquer arquivo. O editor, só nos que ele mesmo enviou
 // (assim ninguém apaga o logo de outro grupo).
@@ -30,6 +31,10 @@ export const Midia: CollectionConfig = {
     mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'],
   },
   hooks: {
+    // Os logos aparecem nos cards dos grupos: trocar o arquivo ou o alt
+    // de uma imagem também precisa atualizar as páginas de grupos
+    afterChange: [renovarGruposAoSalvar],
+    afterDelete: [renovarGruposAoApagar],
     beforeChange: [
       ({ req, data, operation, originalDoc }) => {
         // SVG pode conter código JavaScript; por isso só o admin envia SVG

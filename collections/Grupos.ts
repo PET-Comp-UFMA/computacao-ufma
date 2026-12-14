@@ -1,6 +1,7 @@
 import type { Access, CollectionConfig, Where } from 'payload'
 import { text, type TextFieldValidation } from 'payload/shared'
 import { campoSoAdmin, ehAdmin, gruposDo, soAdmin } from './acesso'
+import { renovarGruposAoApagar, renovarGruposAoSalvar } from './revalidar'
 
 // Admin edita qualquer grupo. O editor, só os grupos ligados a ele
 // (o filtro faz os outros grupos "não existirem" para ele).
@@ -52,6 +53,11 @@ export const Grupos: CollectionConfig = {
     create: soAdmin,
     delete: soAdmin,
     update: adminOuSeusGrupos,
+  },
+  hooks: {
+    // Quando um grupo muda, as páginas do site que mostram grupos se atualizam
+    afterChange: [renovarGruposAoSalvar],
+    afterDelete: [renovarGruposAoApagar],
   },
   fields: [
     {
