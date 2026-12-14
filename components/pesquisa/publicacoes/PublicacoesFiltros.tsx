@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import IndicadorExpansao from '@/components/ui/IndicadorExpansao'
 import type { FiltrosPublicacoes, OpcaoFiltro } from './dados'
 
