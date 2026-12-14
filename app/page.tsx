@@ -1,6 +1,7 @@
 import Coordenacao from '@/components/home/Coordenacao'
 import EscolhaCurso from '@/components/home/EscolhaCurso'
 import PageBanner from '@/components/layout/PageBanner'
+import Seta from '@/components/ui/Seta'
 import PublicacaoCard from "@/components/home/PublicacaoCard";
 import type { Metadata } from 'next'
 
