@@ -19,7 +19,7 @@ export default function LigaCard({
     href,
 }: LigaCardProps) {
     return (
-        <article className='flex h-full min-h-52 items-center gap-5 rounded-lg bg-white p-5 shadow-md text-texto-escuro'>
+        <article className='flex h-full min-h-52 items-center gap-5 rounded-lg bg-texto-claro p-5 shadow-md text-texto-escuro'>
             <Image
                 src={logoSrc}
                 alt={logoAlt}

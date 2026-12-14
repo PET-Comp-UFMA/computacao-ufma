@@ -1,6 +1,5 @@
-import { CorCurso } from './EstruturaCurricular';
+import { CorCurso } from '@/components/cursos/EstruturaCurricular';
 import { horarioAtendimento } from '@/components/sobre/Contatos';
-import Link from 'next/link';
 
 const coresSVG: Record<CorCurso, string> = {
     abi: 'text-abi',
@@ -26,7 +25,7 @@ export default function ContatoCard({
     email = 'cocom.ccet@ufma.br'
 }: ContatoCardProps) {
     return (
-        <div className="Contato bg-(--color-azul-escuro) text-white py-3 px-8 h-fit max-w-sm rounded-2xl flex flex-col gap-5">
+        <div className="Contato bg-(--color-azul-escuro) text-texto-claro py-3 px-8 h-fit max-w-sm rounded-2xl flex flex-col gap-5">
 
             <div className='flex flex-col items-center gap-5'>
                 <Baloes cor={cor} />

@@ -1,4 +1,4 @@
-import { CorCurso } from "./EstruturaCurricular";
+import { CorCurso } from '@/components/cursos/EstruturaCurricular';
 type Duvida = {
     id: number;
     question: string;
@@ -75,7 +75,7 @@ function DuvidaCard({
                 <SetaSvg cor={cor} />
             </summary>
 
-            <div className='px-5 pb-4 pt-1 text-gray-700 leading-relaxed'>
+            <div className='px-5 pb-4 pt-1 text-texto-escuro leading-relaxed'>
                 {answer}
             </div>
         </details>
