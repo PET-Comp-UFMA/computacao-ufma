@@ -6,6 +6,7 @@ import EstruturaCurricular, {
     type CorCurso,
 } from './EstruturaCurricular';
 import VisaoGeral from '@/components/cursos/VisaoGeral';
+import { DocumentosSubPagina } from './DocumentosSubPagina';
 
 interface DadosCurso {
     cor: CorCurso
@@ -45,6 +46,7 @@ export default function ConteudoCursos({ dados }: ConteudoCursoProps) {
                 {abaAtiva === 'documentos' && (
                     <section className="p-8">
                         <p>Conteúdo de Documentos</p>
+                        <DocumentosSubPagina />
                     </section>
                 )}
 

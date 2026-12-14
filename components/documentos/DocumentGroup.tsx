@@ -1,13 +1,13 @@
 "use client";
 
-import { type Document} from "@/components/documentos/Document";
+import { type Document } from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
 import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 
 const INITIAL_VISIBLE = 10;
 
-export default function DocumentGroup({ title, documents, aberto, onToggle } : { title: string, documents : Document[], aberto : boolean, onToggle : ()=> void }) {
+export default function DocumentGroup({ title, documents, aberto, onToggle }: { title: string, documents: Document[], aberto: boolean, onToggle: () => void }) {
     const [expanded, setExpanded] = useState(false);
     const listId = useId();
 
@@ -24,12 +24,12 @@ export default function DocumentGroup({ title, documents, aberto, onToggle } : {
                         aria-expanded={aberto}
                         aria-controls={listId}
                         className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
-                >
-                    <span>{title}</span>
-                    <ChevronDown
-                        size={18}
-                        aria-hidden="true"
-                        className={`transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
+                    >
+                        <span>{title}</span>
+                        <ChevronDown
+                            size={18}
+                            aria-hidden="true"
+                            className={`transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
                         />
                     </button>
                 </h2>
@@ -39,11 +39,11 @@ export default function DocumentGroup({ title, documents, aberto, onToggle } : {
                 <>
                     <ul id={listId} className="px-4 py-2">
                         {visible.map((doc) => (
-                        <li key={doc.id}>
-                            <DocumentItem document={doc} />
-                        </li>
-                    ))}
-                </ul>
+                            <li key={doc.id}>
+                                <DocumentItem document={doc} />
+                            </li>
+                        ))}
+                    </ul>
 
                     {hasMore && (
                         <div className="px-4 pb-3 pt-1 text-center">
