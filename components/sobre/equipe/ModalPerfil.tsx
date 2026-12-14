@@ -34,7 +34,7 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
             document.body.style.overflow = anterior;
             window.removeEventListener('keydown', fecharEsc);
         };
-    }, []);
+    }, [onFechar]);
     return(
         <div onClick={onFechar} className ="fixed inset-0 z-50 flex items-center justify-center bg-black/60" >
             <div onClick={(e) => e.stopPropagation()} className = "relative flex max-h-[90vh] w-full max-w-301.75 overflow-y-auto rounded-3xl bg-azul-escuro">
