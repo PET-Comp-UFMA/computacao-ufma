@@ -25,6 +25,12 @@ export const ensureStatic = 'navigation'
 // Gera no build uma página para cada laboratório cadastrado no painel
 export async function generateStaticParams() {
   const laboratorios = await buscarLaboratorios()
+
+  // Com cacheComponents, o Next exige pelo menos um slug no build.
+  // Num banco novo (ex.: o primeiro deploy) ainda não há laboratórios: aí vai
+  // um slug que nunca existe (o painel não aceita "_"), e a página responde 404.
+  if (laboratorios.length === 0) return [{ slug: '__nenhum__' }]
+
   return laboratorios.map(laboratorio => ({ slug: laboratorio.slug }))
 }
 

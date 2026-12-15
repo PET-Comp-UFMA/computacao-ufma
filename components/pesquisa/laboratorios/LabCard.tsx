@@ -10,8 +10,6 @@ export default function LabCard({ laboratorio }: LabCardProps) {
   return (
     <article aria-labelledby={`lab-${laboratorio.slug}`} className="flex h-full min-h-[320px] flex-col overflow-hidden rounded-[12px] bg-texto-claro shadow-lg">
       <div className="relative flex h-[150px] shrink-0 items-center justify-center overflow-hidden bg-texto-claro">
-        {/* Faixa decorativa do Figma. O formato é o mesmo para todos os
-            laboratórios; só a cor muda, e ela vem do cadastro no painel. */}
         <svg
           viewBox="0 0 410 211"
           preserveAspectRatio="none"

@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "payload": "payload",
-    "generate:types": "payload generate:types"
+    "generate:types": "payload generate:types",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "deploy": "npm run migrate && npm run build"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
