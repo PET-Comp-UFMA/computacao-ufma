@@ -29,22 +29,13 @@ export default function DocumentGroup({ title, documents, aberto, onToggle }: { 
                         aria-controls={listId}
 
                         className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
-<<<<<<< HEAD
                     >
                         <span>{title}</span>
-                        <ChevronDown
-                            size={18}
+                        <FontAwesomeIcon
+                            icon={faChevronDown}
                             aria-hidden="true"
-                            className={`transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
-=======
-                >
-                    <span>{title}</span>
-                    <FontAwesomeIcon
-                        icon={faChevronDown}
-                        aria-hidden="true"
-                        className={`text-[18px] transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
+                            className={`text-[18px] transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
 
->>>>>>> main
                         />
 
                     </button>

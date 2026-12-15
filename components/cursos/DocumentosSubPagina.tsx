@@ -18,6 +18,9 @@ interface ConteudoCursoProps {
 }
 
 export function DocumentosSubPagina({ dados }: ConteudoCursoProps) {
+    const documentosFiltrados = documentos
+        .flatMap((categoria) => categoria.documentos)
+        .filter((doc) => doc.curso.includes(`${dados.cor}`))
     return (
         <section className="mx-auto w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
             <header className="bg-azul-escuro">
@@ -26,8 +29,7 @@ export function DocumentosSubPagina({ dados }: ConteudoCursoProps) {
                 </h2>
             </header>
             <ul className="px-4 py-2">
-                {documentos.map((doc) => (
-                    doc.curso.includes(`${dados.cor}`) &&
+                {documentosFiltrados.map((doc) => (
                     <li key={doc.id}>
                         <DocumentItem document={doc} />
                     </li>

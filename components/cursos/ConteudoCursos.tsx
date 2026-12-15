@@ -7,6 +7,7 @@ import EstruturaCurricular, {
 } from './EstruturaCurricular';
 import VisaoGeral from '@/components/cursos/VisaoGeral';
 import { DocumentosSubPagina } from './DocumentosSubPagina';
+import { EstagioTCCSubPagina } from './EstagioTCCSubPagina';
 
 interface DadosCurso {
     cor: CorCurso
@@ -50,7 +51,7 @@ export default function ConteudoCursos({ dados }: ConteudoCursoProps) {
 
                 {abaAtiva === 'estagio-tcc' && (
                     <section className="p-8">
-                        <p>Conteúdo de Estágio e TCC</p>
+                        <EstagioTCCSubPagina />
                     </section>
                 )}
             </div >
