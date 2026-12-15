@@ -19,7 +19,6 @@ interface DadosCurso {
 
 interface ConteudoCursoProps {
     dados: DadosCurso
-
 }
 
 export default function ConteudoCursos({ dados }: ConteudoCursoProps) {
@@ -45,8 +44,7 @@ export default function ConteudoCursos({ dados }: ConteudoCursoProps) {
 
                 {abaAtiva === 'documentos' && (
                     <section className="p-8">
-                        <p>Conteúdo de Documentos</p>
-                        <DocumentosSubPagina />
+                        <DocumentosSubPagina dados={dados} />
                     </section>
                 )}
 
