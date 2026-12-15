@@ -107,12 +107,26 @@ function Submenu({
       <button
         ref={(elemento) => registrarBotao(config.id, elemento)}
         type="button"
-        className="cursor-pointer"
+        className="flex items-center gap-1.5 cursor-pointer"
         aria-expanded={aberto}
         aria-controls={config.submenuElementId}
         onClick={() => onAbrir(config.id)}
       >
-        {config.rotulo}
+        <span>{config.rotulo}</span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+            aberto ? "rotate-180" : ""
+          }`}
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
 
       <div
@@ -227,13 +241,13 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-azul-escuro text-texto-claro flex justify-between items-center px-4">
+    <header className="bg-azul-escuro text-texto-claro font-medium flex justify-between items-center px-5 py-1">
       <Link href="/">
-        <Image src="/images/ufma_logo.png" alt="Logo" width={55} height={55} />
+        <Image src="/images/ufma_logo.png" alt="Logo" width={50} height={50} />
       </Link>
 
       {/* Nav com links */}
-      <nav ref={navRef} className="text-[12px] flex gap-6.5 tracking-widest">
+      <nav ref={navRef} className="text-[13.25px] flex gap-6.5 tracking-wider pr-3">
         <Link
           href="/"
           className={
