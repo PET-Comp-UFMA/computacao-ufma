@@ -1,5 +1,5 @@
-import TextImage from "../../../components/sobre/historia/TextImage";
-import TextoSimples from "../../../components/sobre/historia/SimpleText";  
+import TextImage from "@/components/sobre/historia/TextImage";
+import TextoSimples from "@/components/sobre/historia/SimpleText";  
 import Breadcrumb from '@/components/layout/Breadcrumb';
 import PageBanner from '@/components/layout/PageBanner';
 import { NossasFormacoes } from '@/components/sobre/historia/NossasFormacoes';
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:'Conheça a história e a trajetória dos cursos de Computação da Universidade Federal do Maranhão.',
 }
 
-const ItensLinhaTempo=[
+const itensLinhaTempo=[
   {ano:1976, titulo:"Os primeiros passos", conteudo:"O professor João Fernando Atta de Oliveira Pantoja promove a criação "+
                                                     "de uma estrutura de comunicação, documentação e informática na UFMA, "+
                                                     "precursora da atual NTI"},
@@ -55,7 +55,7 @@ export default function Historia() {
       />
       <TextoSimples titulo="Linha do tempo" conteudo="Principais marcos da trajetória da Computação na  UFMA:" />
 
-      <LinhaTempo itens={ItensLinhaTempo}/>
+      <LinhaTempo itens={itensLinhaTempo}/>
 
       <NossasFormacoes />
 
@@ -65,14 +65,7 @@ export default function Historia() {
                           'atualidade.'}}
                   imagem={{fonte:'/images/ccet_totem.jpg',alt:'Foto do CCET',tamanho: 259, largura: 585}}
                   inverter={true}
-                  dropdown={{tituloDropdown:"Conheça nossos cursos",
-                             cursosDropdown:[
-                              {nome:"Área Básica de Ingresso",link:"/cursos/abi"},
-                              {nome:"Ciência da Computação",link:"/cursos/cc"},
-                              {nome:"Inteligência Artificial",link:"/cursos/ia"},
-                              {nome:"Licenciatura em Computação e Informática",link:"/cursos/licenciatura"}
-                             ]
-                  }}
+                  
       />
     </div>
     

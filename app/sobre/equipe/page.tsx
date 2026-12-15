@@ -1,7 +1,7 @@
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
-import { Card } from "@/components/sobre/equipe/card";
-import AbasDocentes from '@/components/sobre/equipe/AbasDocentes';
+import { Card } from '@/components/sobre/equipe/Card'
+import AbasDocentes from '@/components/sobre/equipe/AbasDocentes'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {

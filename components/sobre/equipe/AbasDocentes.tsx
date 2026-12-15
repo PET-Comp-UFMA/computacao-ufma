@@ -1,7 +1,7 @@
 'use client'
 
 import {useState, type ComponentProps } from 'react'
-import { Card } from '@/components/sobre/equipe/card'
+import { Card } from '@/components/sobre/equipe/Card'
 
 type AbasDocentesProps = {
     docentesAtivos: ComponentProps<typeof Card>
