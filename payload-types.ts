@@ -164,6 +164,46 @@ export interface Grupo {
   local?: string | null;
   linkMapa?: string | null;
   contato?: string | null;
+  fotos?:
+    | {
+        imagem: number | Midia;
+        id?: string | null;
+      }[]
+    | null;
+  projetos?:
+    | {
+        nome: string;
+        desde: number;
+        descricao: string;
+        responsavel: string;
+        id?: string | null;
+      }[]
+    | null;
+  coordenacao?:
+    | {
+        nome: string;
+        foto?: (number | null) | Midia;
+        email?: string | null;
+        lattes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  posGraduacao?:
+    | {
+        nome: string;
+        foto?: (number | null) | Midia;
+        vinculo: string;
+        id?: string | null;
+      }[]
+    | null;
+  graduacao?:
+    | {
+        nome: string;
+        foto?: (number | null) | Midia;
+        curso: 'cc' | 'ia' | 'abi' | 'licenciatura';
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -325,6 +365,46 @@ export interface GruposSelect<T extends boolean = true> {
   local?: T;
   linkMapa?: T;
   contato?: T;
+  fotos?:
+    | T
+    | {
+        imagem?: T;
+        id?: T;
+      };
+  projetos?:
+    | T
+    | {
+        nome?: T;
+        desde?: T;
+        descricao?: T;
+        responsavel?: T;
+        id?: T;
+      };
+  coordenacao?:
+    | T
+    | {
+        nome?: T;
+        foto?: T;
+        email?: T;
+        lattes?: T;
+        id?: T;
+      };
+  posGraduacao?:
+    | T
+    | {
+        nome?: T;
+        foto?: T;
+        vinculo?: T;
+        id?: T;
+      };
+  graduacao?:
+    | T
+    | {
+        nome?: T;
+        foto?: T;
+        curso?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

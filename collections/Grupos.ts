@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig, Where } from 'payload'
+import type { Access, CollectionConfig, Field, FilterOptions, Where } from 'payload'
 import { text, type TextFieldValidation } from 'payload/shared'
 import { campoSoAdmin, ehAdmin, gruposDo, soAdmin } from './acesso'
 import { renovarGruposAoApagar, renovarGruposAoSalvar } from './revalidar'
@@ -32,6 +32,38 @@ const REGEX_LOCAL = /^Bloco [0-9A-Za-z]+ - Sala [0-9A-Za-z]+$/
 
 // petcompufma.org/mapa-ccet?id=<algo>, com ou sem https://
 const REGEX_LINK_MAPA = /^(https:\/\/)?petcompufma\.org\/mapa-ccet\?id=[^\s&]+$/
+
+// Currículo Lattes: lattes.cnpq.br/ + 16 números, com ou sem http(s)://
+const REGEX_LATTES = /^(https?:\/\/)?lattes\.cnpq\.br\/\d{16}$/
+
+// Filtro dos campos de imagem: o editor escolhe só entre as imagens que ele enviou.
+// A imagem que o campo já tem continua valendo, mesmo que outra pessoa tenha
+// enviado; senão ele nem conseguiria salvar o grupo.
+// "campo" é o nome do campo de imagem. siblingData são os campos "vizinhos":
+// no logo, é o grupo inteiro; numa foto, é só aquele item da lista.
+const soImagensDoEditor = (campo: string): FilterOptions =>
+  ({ user, siblingData }) => {
+    if (user?.papel === 'admin') return true
+    const valor = (siblingData as Record<string, unknown> | undefined)?.[campo]
+    // Às vezes a imagem vem só como id, às vezes como o objeto inteiro
+    const imagemAtual =
+      typeof valor === 'object' && valor !== null ? (valor as { id: number }).id : valor
+    const filtros: Where[] = [{ enviadoPor: { equals: user?.id } }]
+    if (imagemAtual) filtros.push({ id: { equals: imagemAtual } })
+    return { or: filtros }
+  }
+
+// Campos comuns às pessoas das listas de membros (pós e graduação)
+const nomeEFoto: Field[] = [
+  { name: 'nome', type: 'text', required: true, label: 'Nome' },
+  {
+    name: 'foto',
+    type: 'upload',
+    relationTo: 'midia',
+    label: 'Foto (opcional)',
+    filterOptions: soImagensDoEditor('foto'),
+  },
+]
 
 // Laboratórios, ligas, PET, DA, LORDE...: todos são "grupos", separados pelo campo tipo
 export const Grupos: CollectionConfig = {
@@ -116,16 +148,7 @@ export const Grupos: CollectionConfig = {
       relationTo: 'midia',
       required: true,
       label: 'Logo',
-      // O editor escolhe o logo entre as imagens que ele enviou.
-      // O logo que o grupo já tem continua valendo, mesmo que outra
-      // pessoa tenha enviado; senão ele nem conseguiria salvar o grupo.
-      filterOptions: ({ user, data }) => {
-        if (user?.papel === 'admin') return true
-        const logoAtual = typeof data?.logo === 'object' ? data?.logo?.id : data?.logo
-        const filtros: Where[] = [{ enviadoPor: { equals: user?.id } }]
-        if (logoAtual) filtros.push({ id: { equals: logoAtual } })
-        return { or: filtros }
-      },
+      filterOptions: soImagensDoEditor('logo'),
     },
 
     {
@@ -187,6 +210,102 @@ export const Grupos: CollectionConfig = {
       type: 'text',
       required: false,
       label: 'Contato'
-    }
+    },
+
+    // Listas: cada "array" vira uma tabela no banco (ex.: grupos_projetos),
+    // e no painel ganha um botão para adicionar quantos itens quiser.
+    {
+      name: 'fotos',
+      type: 'array',
+      label: 'Fotos',
+      labels: { singular: 'Foto', plural: 'Fotos' },
+      fields: [
+        {
+          name: 'imagem',
+          type: 'upload',
+          relationTo: 'midia',
+          required: true,
+          label: 'Imagem',
+          filterOptions: soImagensDoEditor('imagem'),
+        },
+        // Sem campo de legenda: o texto alternativo (alt) da imagem já serve
+        // de legenda no carrossel, assim ninguém escreve a mesma coisa duas vezes.
+      ],
+    },
+    {
+      name: 'projetos',
+      type: 'array',
+      label: 'Projetos',
+      labels: { singular: 'Projeto', plural: 'Projetos' },
+      fields: [
+        { name: 'nome', type: 'text', required: true, label: 'Nome do projeto' },
+        {
+          name: 'desde',
+          type: 'number',
+          required: true,
+          label: 'Desde (ano, ex.: 2024)',
+          min: 1960,
+        },
+        { name: 'descricao', type: 'textarea', required: true, label: 'Descrição' },
+        { name: 'responsavel', type: 'text', required: true, label: 'Responsável' },
+      ],
+    },
+    {
+      name: 'coordenacao',
+      type: 'array',
+      label: 'Coordenação',
+      labels: { singular: 'Coordenador(a)', plural: 'Coordenação' },
+      fields: [
+        ...nomeEFoto,
+        { name: 'email', type: 'email', label: 'E-mail (opcional)' },
+        {
+          name: 'lattes',
+          type: 'text',
+          label: 'Currículo Lattes (opcional)',
+          validate: validarFormato(
+            REGEX_LATTES,
+            'Use o link do Lattes. Ex.: http://lattes.cnpq.br/1234567890123456',
+          ),
+        },
+      ],
+    },
+    {
+      name: 'posGraduacao',
+      type: 'array',
+      label: 'Membros da pós-graduação',
+      labels: { singular: 'Membro', plural: 'Membros' },
+      fields: [
+        ...nomeEFoto,
+        {
+          // Texto livre: são vários programas (PPGCC, PPGEE...)
+          name: 'vinculo',
+          type: 'text',
+          required: true,
+          label: 'Vínculo (ex.: Mestrado - PPGCC)',
+        },
+      ],
+    },
+    {
+      name: 'graduacao',
+      type: 'array',
+      label: 'Membros da graduação',
+      labels: { singular: 'Membro', plural: 'Membros' },
+      fields: [
+        ...nomeEFoto,
+        {
+          // Lista fixa: os 4 cursos da coordenação. Assim o texto fica padronizado.
+          name: 'curso',
+          type: 'select',
+          required: true,
+          label: 'Curso',
+          options: [
+            { label: 'Ciência da Computação', value: 'cc' },
+            { label: 'Inteligência Artificial', value: 'ia' },
+            { label: 'ABI', value: 'abi' },
+            { label: 'Licenciatura em Computação', value: 'licenciatura' },
+          ],
+        },
+      ],
+    },
   ],
 }
