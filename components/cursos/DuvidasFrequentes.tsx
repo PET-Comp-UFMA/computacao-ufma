@@ -10,7 +10,7 @@ type DuvidaProps = {
     question?: string;
     answer?: string;
     cor: CorCurso;
-    perguntas?:Duvida[];
+    perguntas?: Duvida[];
 }
 
 const coresSeta: Record<CorCurso, string> = {

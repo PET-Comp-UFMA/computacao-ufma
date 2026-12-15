@@ -1,6 +1,5 @@
 import { CorCurso } from './EstruturaCurricular';
 import { horarioAtendimento } from '@/components/sobre/Contatos';
-import Link from 'next/link';
 
 const coresSVG: Record<CorCurso, string> = {
     abi: 'text-abi',
@@ -47,7 +46,7 @@ export default function ContatoCard({
                     <p>Fale com a coordenação</p>
                     <MailWhite />
                 </a>
-                
+
             </div>
 
             <div className='text-sm flex flex-col gap-2.5'>

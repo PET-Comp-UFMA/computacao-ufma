@@ -2,8 +2,9 @@
 
 import { type Document } from "@/components/documentos/Document";
 import DocumentItem from "@/components/documentos/DocumentItem";
-import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 
 const INITIAL_VISIBLE = 10;
 
@@ -15,22 +16,37 @@ export default function DocumentGroup({ title, documents, aberto, onToggle }: { 
     const visible = expanded ? documents : documents.slice(0, INITIAL_VISIBLE);
 
     return (
-        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-white">
+
+        <section className="w-full max-w-3xl rounded-2xl overflow-hidden bg-texto-claro">
+
             <header className="bg-verde-claro">
                 <h2 className="text-sm font-semibold">
                     <button
+
                         type="button"
                         onClick={() => onToggle()}
                         aria-expanded={aberto}
                         aria-controls={listId}
+
                         className="flex w-full items-center justify-between px-4 py-3 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+<<<<<<< HEAD
                     >
                         <span>{title}</span>
                         <ChevronDown
                             size={18}
                             aria-hidden="true"
                             className={`transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
+=======
+                >
+                    <span>{title}</span>
+                    <FontAwesomeIcon
+                        icon={faChevronDown}
+                        aria-hidden="true"
+                        className={`text-[18px] transition-transform duration-200 ${aberto ? "rotate-180" : ""}`}
+
+>>>>>>> main
                         />
+
                     </button>
                 </h2>
             </header>

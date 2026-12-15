@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import PaginaGrupo from '@/components/ui/PaginaGrupo'
+import Seta from '@/components/ui/Seta'
 import { gruposExtensao } from '@/components/extensao/dados'
 import { Suspense } from 'react'
 
@@ -56,7 +57,7 @@ async function ConteudoGrupo({ params }: GrupoPageProps) {
             href="/extensao"
             className="mb-10 inline-flex items-center gap-2 rounded-full border border-verde-escuro px-4 py-2 text-sm font-medium text-verde-escuro transition-colors hover:bg-verde-claro/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro"
           >
-            <span aria-hidden="true">←</span>
+            <Seta className="size-4 shrink-0 rotate-180" />
             Voltar para Extensão
           </Link>
           <PaginaGrupo grupo={grupo} rotulos={grupo.rotulos} />
