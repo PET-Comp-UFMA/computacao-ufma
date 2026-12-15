@@ -15,6 +15,7 @@ import Image from 'next/image';
 // Importação de outros arquivos
 import { NOTICIAS_MOCK } from '@/app/(frontend)/noticias/page';
 import Breadcrumb from '@/components/layout/Breadcrumb';
+import Seta from '@/components/ui/Seta';
 import PageBanner from '@/components/layout/PageBanner';
 
 // Faz a primeira visita a um slug desconhecido responder 404 de verdade
@@ -81,13 +82,13 @@ async function NoticiaConteudo({
           href="/noticias"
           className="inline-flex items-center gap-2 rounded-full border border-verde-claro px-4 py-2 text-sm font-medium text-verde-claro transition-colors hover:bg-verde-claro/10"
         >
-          <span>←</span>
+          <Seta className="size-4 shrink-0 rotate-180" />
           <span>Voltar para Notícias</span>
         </Link>
       </div>
       
       {/* Informações da notícia */}
-      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-600 sm:text-sm">
+      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-texto-escuro sm:text-sm">
         <span>{noticia.data}</span>
         <span>|</span>
         <span>{noticia.curso}</span>
@@ -100,7 +101,7 @@ async function NoticiaConteudo({
         {noticia.titulo}
       </h1>
 
-      <p className="mb-8 text-base leading-relaxed text-gray-700 md:text-lg">
+      <p className="mb-8 text-base leading-relaxed text-texto-escuro md:text-lg">
         {noticia.resumo}
       </p>
 
@@ -115,7 +116,7 @@ async function NoticiaConteudo({
       </div>
 
       {/* Conteúdo da notícia */}
-      <article className="space-y-4 text-xl leading-relaxed text-gray-800 ">
+      <article className="space-y-4 text-xl leading-relaxed text-texto-escuro ">
         {noticia.conteudo.map((paragrafo, index) => (
           <p key={index}>{paragrafo}</p>
         ))}

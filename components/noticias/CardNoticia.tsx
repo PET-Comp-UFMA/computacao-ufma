@@ -28,20 +28,22 @@ export default function CardNoticia({ noticia }: CardNoticiaProps) {
                 className="object-cover" />
             </div>
             <div className="flex-1">
-                <p className="mb-1 flex items-center gap-2 text-base text-gray-500">
+
+                <p className="mb-1 flex items-center gap-2 text-sm text-cinza">
+
                     <span>{noticia.data}</span>
                     <span>|</span>
                     <span>{noticia.curso}</span>
                 </p>
-                <h3 className="mt-2 mb-2 text-xl font-bold">
+                <h3 className="mt-2 mb-2 text-lg font-bold">
                     {noticia.titulo}
                 </h3>
-                <p className="text-base opacity-80 line-clamp-2">
+                <p className="text-sm opacity-80 line-clamp-2">
                     {noticia.resumo}
                 </p>
             </div>
             <Link href={`/noticias/${noticia.slug}`}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-verde-claro text-texto-claro"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-verde-claro text-texto-claro focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro"
                 aria-label={`Ler notícia: ${noticia.titulo}`}>
                 <Seta className="h-5 w-5" />
             </Link>
