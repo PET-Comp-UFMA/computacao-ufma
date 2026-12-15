@@ -94,11 +94,11 @@ function Submenu({
   return (
     <div
       id={config.containerId}
-      className={
+      className={`relative py-6 border-b-3 cursor-pointer transition-colors duration-200 ${
         ativo
-          ? "text-verde-claro py-5.5 border-b-3 cursor-pointer"
-          : "py-5.5 cursor-pointer"
-      }
+          ? "text-verde-claro border-verde-claro"
+          : "border-transparent hover:text-verde-claro/80"
+      }`}
       onMouseEnter={() => onAbrir(config.id)}
       onMouseLeave={() => onFechar(config.id)}
       onFocus={() => onFocusContainer(config.id)}
@@ -147,6 +147,13 @@ function Submenu({
     </div>
   );
 }
+
+const classeDoLink = (ativo: boolean) =>
+    `py-6 border-b-3 transition-colors duration-200 ${
+      ativo
+        ? "text-verde-claro border-verde-claro"
+        : "border-transparent hover:text-verde-claro/80 focus-visible:text-verde-claro"
+    }`;
 
 export default function Header() {
   const paginaAtual = usePathname().split("/")[1];
@@ -250,9 +257,7 @@ export default function Header() {
       <nav ref={navRef} className="text-[13.25px] flex gap-6.5 tracking-wider pr-3">
         <Link
           href="/"
-          className={
-            paginaAtual === "" ? "text-verde-claro py-5.5 border-b-3" : "py-5.5"
-          }
+          className={classeDoLink(paginaAtual === "")}
         >
           INÍCIO
         </Link>
@@ -285,31 +290,20 @@ export default function Header() {
 
         <Link
           href="/extensao/"
-          className={
-            paginaAtual === "extensao"
-              ? "text-verde-claro py-5.5 border-b-3"
-              : "py-5.5"
-          }
+          className={classeDoLink(paginaAtual === "extensao")}
         >
           EXTENSÃO
         </Link>
+
         <Link
           href="/noticias/"
-          className={
-            paginaAtual === "noticias"
-              ? "text-verde-claro py-5.5 border-b-3"
-              : "py-5.5"
-          }
+          className={classeDoLink(paginaAtual === "noticias")}
         >
           NOTÍCIAS
         </Link>
         <Link
           href="/documentos/"
-          className={
-            paginaAtual === "documentos"
-              ? "text-verde-claro py-5.5 border-b-3"
-              : "py-5.5"
-          }
+          className={classeDoLink(paginaAtual === "noticias")}
         >
           DOCUMENTOS
         </Link>
