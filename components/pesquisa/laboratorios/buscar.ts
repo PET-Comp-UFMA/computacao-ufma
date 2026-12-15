@@ -21,11 +21,11 @@ export type LaboratorioCard = {
 }
 
 // Busca os laboratórios no banco, em ordem alfabética pela sigla.
-// 'use cache' guarda o resultado; cacheTag('grupos') marca esse resultado
-// para ser renovado quando um grupo for salvo ou apagado no painel.
+// 'use cache' guarda o resultado; cacheTag marca esse resultado para ser
+// renovado quando um grupo ou uma imagem for salvo ou apagado no painel.
 export async function buscarLaboratorios(): Promise<LaboratorioCard[]> {
   'use cache'
-  cacheTag('grupos')
+  cacheTag('grupos', 'midia') // renova quando um grupo ou uma imagem muda
 
   const payload = await getPayload({ config })
 
@@ -76,7 +76,7 @@ const SIGLAS_CURSOS = {
 // Usa a mesma etiqueta 'grupos': os hooks que já existem renovam esta página também.
 export async function buscarLaboratorio(slug: string): Promise<Grupo | null> {
   'use cache'
-  cacheTag('grupos')
+  cacheTag('grupos', 'midia') // renova quando um grupo ou uma imagem muda
 
   const payload = await getPayload({ config })
 
