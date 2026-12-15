@@ -1,6 +1,6 @@
 import DocumentItem from "../documentos/DocumentItem";
 import { documentos } from "./Documents";
-import EstruturaCurricular, {
+import {
     type CorCurso,
 } from './EstruturaCurricular';
 
