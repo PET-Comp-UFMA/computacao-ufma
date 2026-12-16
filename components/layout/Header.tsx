@@ -303,7 +303,7 @@ export default function Header() {
         </Link>
         <Link
           href="/documentos/"
-          className={classeDoLink(paginaAtual === "noticias")}
+          className={classeDoLink(paginaAtual === "documentos")}
         >
           DOCUMENTOS
         </Link>
