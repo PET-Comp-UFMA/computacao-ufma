@@ -2,14 +2,18 @@ import type { Metadata } from 'next'
 import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import LabCard from '@/components/pesquisa/laboratorios/LabCard'
-import { laboratorios } from '@/components/pesquisa/laboratorios/dados'
+import { buscarLaboratorios } from '@/components/pesquisa/laboratorios/buscar'
 
 export const metadata: Metadata = {
   title: 'Laboratórios | Computação UFMA',
   description: 'Conheça os laboratórios de Ciência da Computação e Inteligência Artificial da UFMA.',
 }
 
-export default function Laboratorios() {
+export default async function Laboratorios() {
+  // Vem do banco (Payload), com cache: o banco só é consultado de novo
+  // quando um grupo é salvo ou apagado no painel.
+  const laboratorios = await buscarLaboratorios()
+
   return (
     <main>
       <PageBanner

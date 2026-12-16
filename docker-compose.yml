@@ -1,0 +1,29 @@
+# Banco de dados do site para desenvolvimento.
+# Subir:  docker compose up -d     Parar:  docker compose stop
+# Os dados ficam no volume "dados-banco" e continuam lá mesmo se o container for recriado.
+services:
+  banco:
+    # Mesma versão do Postgres usada até agora (Homebrew postgresql@16)
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: computacao_ufma
+      POSTGRES_DB: computacao_ufma
+      # Senha só para o banco local. Para trocar, defina POSTGRES_PASSWORD no .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-senha_local}
+    ports:
+      # Porta 5433 no Mac -> 5432 dentro do container.
+      # (5433 para não brigar com um Postgres já instalado na 5432.)
+      # 127.0.0.1: só este computador acessa, ninguém da rede.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dados-banco:/var/lib/postgresql/data
+    healthcheck:
+      # Diz ao Docker quando o banco está pronto para receber conexões
+      test: ["CMD-SHELL", "pg_isready -U computacao_ufma -d computacao_ufma"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dados-banco:
