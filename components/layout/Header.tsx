@@ -131,20 +131,33 @@ function Submenu({
 
       <div
         id={config.submenuElementId}
-        className={`absolute z-1 bg-azul-escuro text-texto-claro gap-3 flex-col p-3 rounded-2xl ${
-          config.alinharDireita ? "right-0 " : ""
-        }${aberto ? "flex" : "hidden"}`}
+        className={`absolute top-full pt-2 z-20 ${
+          config.alinharDireita ? "right-0" : "left-1/2 -translate-x-1/2"
+        } ${aberto ? "block" : "hidden"}`}
       >
-        {config.itens.map((item, indice) => (
-          <Fragment key={item.href}>
-            {indice > 0 && <hr />}
-            <Link href={item.href} onClick={onSelecionarLink}>
-              {item.label}
-            </Link>
-          </Fragment>
-        ))}
+        <div className="relative min-w-64 flex flex-col gap-1 p-2 rounded-xl bg-azul-escuro text-texto-claro border border-white/15 shadow-2xl tracking-normal">
+          {/* Triângulo apontando para o item do menu */}
+          <div
+            aria-hidden="true"
+            className={`absolute -top-1.5 w-3 h-3 rotate-45 bg-azul-escuro border-t border-l border-white/15 ${
+              config.alinharDireita ? "right-5" : "left-1/2 -translate-x-1/2"
+            }`}
+          />
+          {config.itens.map((item, indice) => (
+            <Fragment key={item.href}>
+              {indice > 0 && <hr className="border-white/10 my-0.5" />}
+              <Link
+                href={item.href}
+                onClick={onSelecionarLink}
+                className="group flex items-center justify-between gap-4 px-3.5 py-2.5 rounded-lg text-sm whitespace-nowrap transition-colors duration-150 hover:bg-white/10 hover:text-verde-claro focus-visible:bg-white/10 focus-visible:text-verde-claro focus-visible:outline-none"
+              >
+                {item.label}
+              </Link>
+            </Fragment>
+          ))}
+        </div>
       </div>
-    </div>
+    </div>  
   );
 }
 
