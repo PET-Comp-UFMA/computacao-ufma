@@ -4,7 +4,7 @@ import CardLicenciatura from '@/components/home/CardLicenciatura'
 
 export default function EscolhaCurso() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16">
+    <section id="cursos" className="mx-auto max-w-6xl px-6 py-16">
       <div>
         <div className="mb-3 h-1 w-16 rounded-full bg-verde-claro" />
         <h2 className="text-5xl font-semibold text-texto-escuro">
