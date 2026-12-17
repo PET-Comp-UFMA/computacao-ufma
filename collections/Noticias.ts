@@ -1,5 +1,13 @@
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import type { Access, CollectionBeforeChangeHook, CollectionConfig, FieldHook, Where } from 'payload'
+import {
+  APIError,
+  type Access,
+  type CollectionBeforeChangeHook,
+  type CollectionBeforeOperationHook,
+  type CollectionConfig,
+  type FieldHook,
+  type Where,
+} from 'payload'
 import { richText, type RichTextFieldValidation } from 'payload/shared'
 import { ehAdmin } from './acesso'
 import { renovarAoApagar, renovarAoSalvar } from './revalidar'
@@ -29,8 +37,9 @@ const paraSlug = (texto: string) => {
 }
 
 // Gera o slug a partir do título. Ele acompanha o título enquanto a notícia
-// nunca foi publicada; depois da primeira publicação fica fixo, porque mudar
-// a URL quebraria os links já compartilhados.
+// nunca foi publicada; depois da primeira publicação fica fixo para sempre
+// (mesmo se ela for despublicada), porque mudar a URL quebraria os links
+// já compartilhados.
 const gerarSlug: FieldHook = async ({ data, originalDoc, req, value }) => {
   if (originalDoc?.id) {
     // A tabela principal guarda a versão publicada (se houver). O originalDoc
@@ -41,7 +50,15 @@ const gerarSlug: FieldHook = async ({ data, originalDoc, req, value }) => {
       depth: 0,
       req,
     })
-    if (atual._status === 'published') return atual.slug
+    // Publicada agora, ou alguma vez no passado (o histórico guarda isso)
+    const { totalDocs: publicacoes } = await req.payload.countVersions({
+      collection: 'noticias',
+      where: {
+        and: [{ parent: { equals: originalDoc.id } }, { 'version._status': { equals: 'published' } }],
+      },
+      req,
+    })
+    if (atual._status === 'published' || publicacoes > 0) return atual.slug
   }
 
   const titulo = data?.titulo ?? originalDoc?.titulo
@@ -120,6 +137,23 @@ const apagarNoticia: Access = ({ req: { user } }) => {
   return { and: [{ autor: { equals: user.id } }, RASCUNHO] }
 }
 
+// A regra editarNoticia só enxerga os dados enviados. Um salvamento "normal"
+// (fora do modo rascunho) grava direto na versão publicada, mesmo sem mandar
+// _status: o editor mudaria o texto no site, ou tiraria a notícia do ar,
+// sem passar pelo admin. Este hook roda antes de tudo e só deixa quem não é
+// admin salvar como rascunho (o botão "Salvar rascunho" do painel já faz isso).
+const editorSoSalvaRascunho: CollectionBeforeOperationHook = ({ args, operation, req }) => {
+  if (
+    (operation === 'update' || operation === 'updateByID' || operation === 'restoreVersion') &&
+    req.user && // sem usuário = código do próprio servidor; a regra de acesso cuida da API
+    !ehAdmin(req.user) &&
+    !args.draft
+  ) {
+    throw new APIError('Só o admin publica ou despublica. Use "Salvar rascunho".', 403, null, true)
+  }
+  return args
+}
+
 const preencherAutorEStatus: CollectionBeforeChangeHook = ({ req, data, operation, originalDoc }) => {
   // O autor é quem criou, e nunca muda depois (nem quando o admin edita).
   // Isso ignora qualquer valor de autor que venha na requisição.
@@ -152,6 +186,7 @@ export const Noticias: CollectionConfig = {
     delete: apagarNoticia,
   },
   hooks: {
+    beforeOperation: [editorSoSalvaRascunho],
     beforeChange: [preencherAutorEStatus],
     // Salvar, publicar ou apagar renova as páginas que usam cacheTag('noticias')
     afterChange: [renovarAoSalvar('noticias')],
