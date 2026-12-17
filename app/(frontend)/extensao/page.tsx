@@ -7,7 +7,7 @@ import LigaCard from '@/components/extensao/LigaCard';
 import ProjetoExtensaoCard from '@/components/extensao/ProjetoExtensaoCard';
 import DuvidasFrequentes from '@/components/ui/DuvidasFrequentes';
 import ContatoCard from '@/components/ui/ContatoCard';
-import { ligas, oportunidades } from '@/components/extensao/dados';
+import { buscarGruposExtensao } from '@/components/extensao/buscar';
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -38,7 +38,8 @@ const duvidasExtensao = [
   },
 ]
 
-export default function Extensao() {
+export default async function Extensao() {
+  const { ligas, oportunidades } = await buscarGruposExtensao();
   return (
     <main>
       <PageBanner
@@ -129,13 +130,13 @@ export default function Extensao() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {oportunidades.map(grupo => (
               <OportunidadeCard
-                key={grupo.id}
+                key={grupo.slug}
                 logoSrc={grupo.logo}
                 logoAlt={`Logo de ${grupo.nome}`}
                 categoria={grupo.categoria}
                 titulo={grupo.nome}
-                subtitulo={grupo.descricao}
-                href={`/extensao/${grupo.id}`}
+                subtitulo={grupo.nomeCompleto}
+                href={`/extensao/${grupo.slug}`}
               >
                 {grupo.sobre}
               </OportunidadeCard>
@@ -158,13 +159,13 @@ export default function Extensao() {
 
               {ligas.map(grupo => (
                 <LigaCard
-                  key={grupo.id}
+                  key={grupo.slug}
                   logoSrc={grupo.logo}
                   logoAlt={`Logo de ${grupo.nome}`}
                   titulo={grupo.nome}
-                  descricao={grupo.descricao}
+                  descricao={grupo.nomeCompleto}
                   categoria={grupo.categoria}
-                  href={`/extensao/${grupo.id}`}
+                  href={`/extensao/${grupo.slug}`}
                 />
               ))}
 
