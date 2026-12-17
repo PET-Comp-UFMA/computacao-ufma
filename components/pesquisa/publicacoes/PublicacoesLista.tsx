@@ -15,6 +15,8 @@ const cursosPrincipais = [
 ]
 
 export default function PublicacoesLista({ publicacoes }: { publicacoes: Publicacao[] }) {
+  //para alterar o estado de erro de limpar filtros
+  const [erroAnos, setErroAnos] = useState('')
   const [busca, setBusca] = useState('')
   const [curso, setCurso] = useState('')
   const [rascunho, setRascunho] = useState(filtrosIniciais)
@@ -37,6 +39,7 @@ export default function PublicacoesLista({ publicacoes }: { publicacoes: Publica
     setCurso('')
     setRascunho(filtrosIniciais)
     setAplicados(filtrosIniciais)
+    setErroAnos('')
     buscaRef.current?.focus()
   }
 
@@ -56,7 +59,7 @@ export default function PublicacoesLista({ publicacoes }: { publicacoes: Publica
         </div>
       </div>
       <div className="mx-auto grid max-w-[1440px] grid-cols-[325px_minmax(0,1fr)] items-start gap-[57px] pt-[49px] pr-11 pb-16 pl-[69px] max-[1250px]:grid-cols-[290px_minmax(0,1fr)] max-[1250px]:gap-8 max-[1250px]:px-8 max-[760px]:grid-cols-1 max-[760px]:px-5 max-[760px]:pt-8 max-[760px]:pb-12">
-        <PublicacoesFiltros opcoes={opcoesFiltros} filtros={rascunho} onChange={setRascunho} onApply={() => setAplicados(rascunho)} />
+        <PublicacoesFiltros opcoes={opcoesFiltros} filtros={rascunho} onChange={setRascunho} onApply={() => setAplicados(rascunho)} erro={erroAnos} onErroChange={setErroAnos}/>
         <section className="min-w-0" aria-label="Lista de publicações">
           <div className="flex text-xs leading-[18px]">
             <p role="status"><strong className="font-semibold">{resultados.length}</strong> {resultados.length === 1 ? 'resultado encontrado' : 'resultados encontrados'}</p>

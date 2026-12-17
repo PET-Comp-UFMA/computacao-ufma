@@ -1,6 +1,7 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
+import IndicadorExpansao from '@/components/ui/IndicadorExpansao'
 import type { FiltrosPublicacoes, OpcaoFiltro } from './dados'
 
 type Props = {
@@ -12,12 +13,13 @@ type Props = {
   filtros: FiltrosPublicacoes
   onChange: (filtros: FiltrosPublicacoes) => void
   onApply: () => void
+  erro: string
+  onErroChange: (erro: string) => void
 }
 
-export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply }: Props) {
+export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply,  erro, onErroChange }: Props) {
   const buscaRef = useRef<HTMLInputElement>(null)
   const deRef = useRef<HTMLInputElement>(null)
-  const [erro, setErro] = useState('')
 
   function alternar(grupo: 'tipos' | 'cursos' | 'areas', valor: string) {
     const selecionados = filtros[grupo]
@@ -38,11 +40,11 @@ export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply 
         event.preventDefault()
         const anos = [filtros.de, filtros.ate].filter(Boolean)
         if (anos.some(ano => !/^\d{4}$/.test(ano)) || (filtros.de && filtros.ate && Number(filtros.de) > Number(filtros.ate))) {
-          setErro('Informe anos com quatro dígitos e um ano final maior ou igual ao inicial.')
+          onErroChange('Informe anos com quatro dígitos e um ano final maior ou igual ao inicial.')
           deRef.current?.focus()
           return
         }
-        setErro('')
+        onErroChange('')
         onApply()
       }}>
         <label htmlFor="palavra-chave" className="block text-sm leading-[21px] font-semibold text-texto-escuro">Buscar por palavra-chave</label>
@@ -52,7 +54,7 @@ export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply 
         </div>
         {grupos.map(grupo => (
           <details key={grupo.chave} open className="group mt-[17px] [&+details]:mt-2">
-            <summary className="flex cursor-pointer items-center justify-between list-none text-sm leading-[21px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro [&::-webkit-details-marker]:hidden">{grupo.titulo}<span className="rotate-180 group-open:rotate-0" aria-hidden="true">⌃</span></summary>
+            <summary className="flex cursor-pointer items-center justify-between list-none text-sm leading-[21px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro [&::-webkit-details-marker]:hidden">{grupo.titulo}<IndicadorExpansao /></summary>
             <fieldset className="mt-[9px]">
               <legend className="sr-only">{grupo.titulo}</legend>
               {grupo.opcoes.map(opcao => (
@@ -67,8 +69,8 @@ export default function PublicacoesFiltros({ opcoes, filtros, onChange, onApply 
         <fieldset className="mt-[15px]">
           <legend className="block text-sm leading-[21px] font-semibold text-texto-escuro">Ano de publicação</legend>
           <div className="mt-1.5 flex gap-[45px]">
-            <label className="text-xs leading-[18px]" htmlFor="ano-de">De<input className="mt-[5px] block h-6 w-[95px] border border-texto-escuro/40 px-[5px] text-xs placeholder:text-texto-escuro/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro" ref={deRef} id="ano-de" inputMode="numeric" maxLength={4} value={filtros.de} placeholder="2020..." aria-invalid={!!erro} aria-describedby={erro ? 'erro-anos' : undefined} onChange={event => { setErro(''); onChange({ ...filtros, de: event.target.value }) }} /></label>
-            <label className="text-xs leading-[18px]" htmlFor="ano-ate">Até<input className="mt-[5px] block h-6 w-[95px] border border-texto-escuro/40 px-[5px] text-xs placeholder:text-texto-escuro/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro" id="ano-ate" inputMode="numeric" maxLength={4} value={filtros.ate} placeholder="2022..." aria-invalid={!!erro} aria-describedby={erro ? 'erro-anos' : undefined} onChange={event => { setErro(''); onChange({ ...filtros, ate: event.target.value }) }} /></label>
+            <label className="text-xs leading-[18px]" htmlFor="ano-de">De<input className="mt-[5px] block h-6 w-[95px] border border-texto-escuro/40 px-[5px] text-xs placeholder:text-texto-escuro/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro" ref={deRef} id="ano-de" inputMode="numeric" maxLength={4} value={filtros.de} placeholder="2020..." aria-invalid={!!erro} aria-describedby={erro ? 'erro-anos' : undefined} onChange={event => { onErroChange(''); onChange({ ...filtros, de: event.target.value }) }} /></label>
+            <label className="text-xs leading-[18px]" htmlFor="ano-ate">Até<input className="mt-[5px] block h-6 w-[95px] border border-texto-escuro/40 px-[5px] text-xs placeholder:text-texto-escuro/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azul-escuro" id="ano-ate" inputMode="numeric" maxLength={4} value={filtros.ate} placeholder="2022..." aria-invalid={!!erro} aria-describedby={erro ? 'erro-anos' : undefined} onChange={event => { onErroChange(''); onChange({ ...filtros, ate: event.target.value }) }} /></label>
           </div>
           {erro && <p id="erro-anos" role="alert" className="mt-2.5 text-xs leading-[18px] font-medium">{erro}</p>}
         </fieldset>

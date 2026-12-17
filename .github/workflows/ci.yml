@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    name: Lint & Build
+    runs-on: ubuntu-latest
+
+    # O build lê o banco (páginas do CMS), então o CI sobe um Postgres vazio,
+    # só para esta verificação. Ele é apagado no fim, junto com a máquina.
+    services:
+      banco:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: computacao_ufma
+          POSTGRES_PASSWORD: senha_ci
+          POSTGRES_DB: computacao_ufma
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U computacao_ufma -d computacao_ufma"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Valores só para o CI: o banco é descartável e não tem dados reais
+    env:
+      DATABASE_URL: postgresql://computacao_ufma:senha_ci@localhost:5432/computacao_ufma
+      PAYLOAD_SECRET: chave-apenas-para-o-ci
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Rodar Lint
+        run: npm run lint
+
+      # Cria as tabelas como no servidor. Se alguém mudou uma coleção e
+      # esqueceu de gerar a migration, o build abaixo quebra aqui no CI.
+      - name: Aplicar migrations
+        run: npm run migrate
+
+      - name: Rodar Build
+        run: npm run build

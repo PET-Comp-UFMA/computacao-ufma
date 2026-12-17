@@ -26,7 +26,7 @@ export function ReconhecimentoCard({
     cor,
 }: ReconhecimentoCursoCardProps) {
     return (
-        <div className={`w-96 h-58 rounded-xl border-2 ${bordaPorCurso[cor]} bg-white overflow-hidden flex flex-col`}>
+        <div className={`w-96 h-58 rounded-xl border-2 ${bordaPorCurso[cor]} bg-texto-claro overflow-hidden flex flex-col`}>
 
             <div className={`w-full h-3.5 ${backgorundColor[cor]} shrink-0`} />
 
