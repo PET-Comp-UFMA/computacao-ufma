@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={poppins.variable}>
-      <body className="font-sans">
+    <html lang="pt-BR" className={poppins.variable} suppressHydrationWarning>
+      <body className="font-sans" suppressHydrationWarning>
         <Suspense fallback={<header className="h-20 bg-azul-escuro" />}>
           <Header />
         </Suspense>

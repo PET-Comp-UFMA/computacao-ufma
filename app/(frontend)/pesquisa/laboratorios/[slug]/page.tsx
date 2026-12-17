@@ -5,15 +5,16 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import PaginaGrupo from '@/components/ui/PaginaGrupo'
 import Seta from '@/components/ui/Seta'
-import { laboratorios } from '@/components/pesquisa/laboratorios/dados'
+import { buscarLaboratorio, buscarLaboratorios } from '@/components/pesquisa/laboratorios/buscar'
 import { Suspense } from 'react'
 
 type LaboratorioPageProps = {
   params: Promise<{ slug: string }>
 }
 
-function buscarLaboratorio(slug: string) {
-  const laboratorio = laboratorios.find(item => item.id === slug)
+// Busca no banco; se o slug não existir, responde com a página 404
+async function laboratorioOu404(slug: string) {
+  const laboratorio = await buscarLaboratorio(slug)
 
   if (!laboratorio) notFound()
 
@@ -22,13 +23,21 @@ function buscarLaboratorio(slug: string) {
 
 export const ensureStatic = 'navigation'
 
-export function generateStaticParams() {
-  return laboratorios.map(laboratorio => ({ slug: laboratorio.id }))
+// Gera no build uma página para cada laboratório cadastrado no painel
+export async function generateStaticParams() {
+  const laboratorios = await buscarLaboratorios()
+
+  // Com cacheComponents, o Next exige pelo menos um slug no build.
+  // Num banco novo (ex.: o primeiro deploy) ainda não há laboratórios: aí vai
+  // um slug que nunca existe (o painel não aceita "_"), e a página responde 404.
+  if (laboratorios.length === 0) return [{ slug: '__nenhum__' }]
+
+  return laboratorios.map(laboratorio => ({ slug: laboratorio.slug }))
 }
 
 export async function generateMetadata({ params }: LaboratorioPageProps): Promise<Metadata> {
   const { slug } = await params
-  const laboratorio = buscarLaboratorio(slug)
+  const laboratorio = await laboratorioOu404(slug)
 
   return {
     title: `${laboratorio.nome} | Computação UFMA`,
@@ -38,7 +47,7 @@ export async function generateMetadata({ params }: LaboratorioPageProps): Promis
 
 async function ConteudoLaboratorio({ params }: LaboratorioPageProps) {
   const { slug } = await params
-  const laboratorio = buscarLaboratorio(slug)
+  const laboratorio = await laboratorioOu404(slug)
 
   return (
     <main className="bg-fundo text-texto-escuro">
