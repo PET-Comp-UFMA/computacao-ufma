@@ -5,7 +5,6 @@ import PageBanner from '@/components/layout/PageBanner'
 import {
   type CorCurso,
 } from '@/components/cursos/EstruturaCurricular'
-import { contatos } from '@/components/sobre/Contatos';
 import type { Metadata } from 'next'
 import ConteudoCursos from '@/components/cursos/ConteudoCursos'
 
@@ -46,12 +45,6 @@ type DadosCurso = {
   urlSigaa: string
   sobre: string[]
 }
-
-const contatoIdPorCurso: Partial<Record<string, string>> = {
-  cc: 'computacao',
-  ia: 'inteligencia-artificial',
-  licenciatura: 'licenciatura',
-};
 
 const cursos: Record<string, DadosCurso> = {
   cc: {
@@ -131,9 +124,6 @@ export default async function Curso({
   params: Promise<{ curso: string }>
 }) {
   const { curso } = await params
-  const contatoCurso = contatos.find(
-    (contato) => contato.id === contatoIdPorCurso[curso]
-  );
 
   if (!Object.hasOwn(cursos, curso)) {
     notFound()

@@ -41,7 +41,7 @@ export default function VisaoGeral({ dados, emailContato }: VisaoGeralProps) {
                 cor={dados.cor}
             />
 
-            <div className='flex justify-between'>
+            <div className='flex flex-col md:flex-row items-center justify-center md:items-start md:justify-between md:space-y-0 space-y-10'>
                 <DuvidasFrequentes cor={dados.cor} />
                 <ContatoCard cor={dados.cor} email={emailContato} />
             </div>
