@@ -1,6 +1,57 @@
-import { APIError, type Access, type CollectionConfig } from 'payload'
+import {
+  APIError,
+  type Access,
+  type CollectionBeforeDeleteHook,
+  type CollectionConfig,
+  type CollectionSlug,
+} from 'payload'
 import { ehAdmin, estaLogado } from './acesso'
 import { renovarAoApagar, renovarAoSalvar } from './revalidar'
+
+// Onde as imagens são usadas: a coleção e os seus campos de imagem.
+// Campo dentro de lista usa ponto: 'fotos.imagem' = o campo imagem de cada foto.
+// Coleção nova com imagem (ex.: pessoas, notícias)? Acrescente uma linha aqui.
+const USOS_DA_MIDIA: { colecao: CollectionSlug; campos: string[] }[] = [
+  {
+    colecao: 'grupos',
+    campos: ['logo', 'fotos.imagem', 'coordenacao.foto', 'posGraduacao.foto', 'graduacao.foto'],
+  },
+]
+
+// Sem este hook, apagar uma imagem em uso dá um erro técnico do banco
+// (o logo é obrigatório) ou, nas fotos opcionais, some a foto sem aviso.
+// Aqui a exclusão é bloqueada e o painel mostra onde a imagem está em uso.
+const bloquearSeEmUso: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  const usos: string[] = []
+
+  for (const { colecao, campos } of USOS_DA_MIDIA) {
+    const { docs } = await req.payload.find({
+      collection: colecao,
+      // Basta um dos campos ter esta imagem
+      where: { or: campos.map((campo) => ({ [campo]: { equals: id } })) },
+      depth: 0,
+      pagination: false,
+      req, // mesma transação da exclusão
+    })
+
+    // O nome que aparece no painel (ex.: nome do grupo); sem ele, o id
+    const campoTitulo = req.payload.collections[colecao].config.admin.useAsTitle ?? 'id'
+    for (const doc of docs) {
+      const valores: Record<string, unknown> = { ...doc }
+      const titulo = valores[campoTitulo]
+      usos.push(typeof titulo === 'string' ? titulo : `#${doc.id}`)
+    }
+  }
+
+  if (usos.length > 0) {
+    throw new APIError(
+      `Esta imagem está em uso em: ${usos.join(', ')}. Troque a imagem lá antes de apagar.`,
+      400,
+      null,
+      true, // true = a mensagem aparece para quem está no painel
+    )
+  }
+}
 
 // Admin mexe em qualquer arquivo. O editor, só nos que ele mesmo enviou
 // (assim ninguém apaga o logo de outro grupo).
@@ -35,6 +86,7 @@ export const Midia: CollectionConfig = {
     // cuja busca usa a etiqueta 'midia' (ex.: cacheTag('grupos', 'midia'))
     afterChange: [renovarAoSalvar('midia')],
     afterDelete: [renovarAoApagar('midia')],
+    beforeDelete: [bloquearSeEmUso],
     beforeChange: [
       ({ req, data, operation, originalDoc }) => {
         // SVG pode conter código JavaScript; por isso só o admin envia SVG
