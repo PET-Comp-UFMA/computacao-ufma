@@ -54,7 +54,7 @@ export function Avisos({
     return (
         <div className='flex flex-col gap-6'>
             <h1 className='font-semibold text-2xl'>Avisos</h1>
-            <div className='flex gap-10 flex-col md:flex-row'>
+            <div className='flex gap-10 flex-col md:flex-row items-center md:items-start'>
                 <AvisoCard cor={cor} />
                 <AvisoCard cor={cor} />
                 <AvisoCard cor={cor} />

@@ -48,7 +48,7 @@ export function ReconhecimentoCurso({
     return (
         <section>
             <h2 className='font-semibold text-2xl text-texto-escuro'>Reconhecimento do Curso</h2>
-            <div className='mt-2 flex gap-10'>
+            <div className='mt-2 flex flex-col md:flex-row items-center md:items-start gap-10'>
                 <ReconhecimentoCard
                     title="Conceito Preliminar de Curso 2024"
                     subtitle="4 - Conceito elevado"
