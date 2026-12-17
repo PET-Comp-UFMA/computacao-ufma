@@ -16,6 +16,7 @@ const USOS_DA_MIDIA: { colecao: CollectionSlug; campos: string[] }[] = [
     colecao: 'grupos',
     campos: ['logo', 'fotos.imagem', 'coordenacao.foto', 'posGraduacao.foto', 'graduacao.foto'],
   },
+  { colecao: 'noticias', campos: ['capa'] },
 ]
 
 // Sem este hook, apagar uma imagem em uso dá um erro técnico do banco
@@ -127,10 +128,9 @@ export const Midia: CollectionConfig = {
       type: 'relationship',
       relationTo: 'usuarios',
       label: 'Enviado por',
-      admin: {
-        readOnly: true,
-        position: 'sidebar',
-      },
+      // Preenchido sozinho (beforeChange). Fica fora do formulário,
+      // mas continua disponível como coluna na lista do painel.
+      admin: { components: { Field: false } },
     },
   ],
 }
