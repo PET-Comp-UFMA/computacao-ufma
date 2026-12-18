@@ -9,6 +9,8 @@ import { Usuarios } from './collections/Usuarios'
 import { Midia } from './collections/Midia'
 import { Grupos } from './collections/Grupos'
 import { Noticias } from './collections/Noticias'
+import { Documentos } from './collections/Documentos'
+import { Cursos } from './collections/Cursos'
 import { Pessoas } from './collections/Pessoas'
 
 const filename = fileURLToPath(import.meta.url)
@@ -21,7 +23,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Usuarios, Midia, Grupos, Noticias, Pessoas],
+  collections: [Usuarios, Midia, Grupos, Noticias, Documentos, Cursos, Pessoas],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
