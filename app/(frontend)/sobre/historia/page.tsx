@@ -44,7 +44,7 @@ export default function Historia() {
       </PageBanner>
   
     <div className="mx-auto max-w-7xl px-6"> 
-      <TextImage texto={{titulo:'Computacão na UFMA', conteudo:'A história da Computação na UFMA é marcada pelo esforço de professores, '+
+      <TextImage texto={{titulo:'Computação na UFMA', conteudo:'A história da Computação na UFMA é marcada pelo esforço de professores, '+
                                  'estudantes e técnicos que acreditaram no potencial transformador da '+
                                  'tecnologia. Desde os primeiros passos, a área vem se consolidando como '+
                                  'referência no ensino, na pesquisa e na extensão, formando profissionais que '+
@@ -59,7 +59,7 @@ export default function Historia() {
 
       <NossasFormacoes />
 
-      <TextImage texto={{titulo:'Uma nova fase da Computação', conteudo:'A criação do curso de Intenligência Artificial e a implementação da ABI '+
+      <TextImage texto={{titulo:'Uma nova fase da Computação', conteudo:'A criação do curso de Inteligência Artificial e a implementação da ABI '+
                           'representam uma nova etapa na história da Computação na UFMA. Essas iniciativas ampliam as oportunidades de formação, '+
                           'fortalecem a integração entre os cursos e colocam a universidade ainda mais próxima das demandas tecnológicas e sociais da '+
                           'atualidade.'}}
