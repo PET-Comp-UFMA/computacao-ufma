@@ -1,18 +1,19 @@
 import type { CollectionConfig } from 'payload'
 import { estaLogado, ehAdmin } from './acesso'
+import { SECOES_DOCUMENTOS } from './secoesDocumentos'
 
-export const Documentos : CollectionConfig = {
+export const Documentos: CollectionConfig = {
     slug: 'documentos',
-    labels: {singular: 'Documento', plural: 'Documentos'},
+    labels: { singular: 'Documento', plural: 'Documentos' },
     admin: {
         useAsTitle: 'titulo',
-        defaultColumns: ['titulo', 'filename', 'createdAt']
+        defaultColumns: ['titulo', 'secao', 'filename', 'createdAt'],
     },
     access: {
         read: () => true,
         create: ({ req: { user } }) => estaLogado(user),
         update: ({ req: { user } }) => estaLogado(user),
-        delete: ({ req: { user } }) => ehAdmin(user)
+        delete: ({ req: { user } }) => ehAdmin(user),
     },
     upload: {
         mimeTypes: ['application/pdf'],
@@ -22,7 +23,14 @@ export const Documentos : CollectionConfig = {
             name: 'titulo',
             label: 'Título de exibição',
             required: true,
-            type: 'text'
+            type: 'text',
+        },
+        {
+            name: 'secao',
+            label: 'Seção',
+            type: 'select',
+            required: true,
+            options: SECOES_DOCUMENTOS.map(({ id, titulo }) => ({ label: titulo, value: id })),
         },
         {
             name: 'cursos',
@@ -30,7 +38,7 @@ export const Documentos : CollectionConfig = {
             type: 'relationship',
             relationTo: 'cursos',
             hasMany: true,
-            required: true
-        }
-    ]
+            required: true,
+        },
+    ],
 }

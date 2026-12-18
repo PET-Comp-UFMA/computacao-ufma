@@ -275,6 +275,7 @@ export interface Noticia {
 export interface Documento {
   id: number;
   titulo: string;
+  secao: 'projetos-pedagogicos' | 'regulamentos' | 'atas' | 'calendarios';
   cursos: (number | Curso)[];
   updatedAt: string;
   createdAt: string;
@@ -514,6 +515,7 @@ export interface NoticiasSelect<T extends boolean = true> {
  */
 export interface DocumentosSelect<T extends boolean = true> {
   titulo?: T;
+  secao?: T;
   cursos?: T;
   updatedAt?: T;
   createdAt?: T;
