@@ -47,29 +47,50 @@ export function Card ({nome, imagem, coordenacao, atividade, linkedin, lattes, e
       </div>
 
       <div className="flex flex-row gap-3 px-3.5 py-2">
-        <div className = "flex flex-row gap-2.5 w-28 p-1 ">
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110 ">
-            <Image
-              src="/icons/linkedin.svg" 
-              alt="LinkedIn"
-              width={30}
-              height={32}
-               />
-          </a>
-          <a href={lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <Image  src="/icons/lattes.svg" 
-            alt="Lattes"
-            width={30}
-            height={30}
-             />
-          </a>
-          <a href={`mailto:${email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-            <Image src="/icons/gmail.svg"
-            alt="E-mail"
-            width={35}
-            height={35}
-             />
-          </a>
+        <div className="flex flex-row gap-2.5 w-28 p-1">
+          {linkedin && (
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+            >
+              <Image
+                src="/icons/linkedin.svg"
+                alt="LinkedIn"
+                width={30}
+                height={32}
+              />
+            </a>
+          )}
+          {lattes && (
+            <a
+              href={lattes}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+            >
+              <Image
+                src="/icons/lattes.svg"
+                alt="Lattes"
+                width={30}
+                height={30}
+              />
+            </a>
+          )}
+          {email && (
+            <a
+              href={`mailto:${email}`}
+              className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110"
+            >
+              <Image
+                src="/icons/gmail.svg"
+                alt="E-mail"
+                width={35}
+                height={35}
+              />
+            </a>
+          )}
         </div>
       
         <div className="flex flex-1 px-3">

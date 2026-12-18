@@ -17,6 +17,7 @@ const USOS_DA_MIDIA: { colecao: CollectionSlug; campos: string[] }[] = [
     campos: ['logo', 'fotos.imagem', 'coordenacao.foto', 'posGraduacao.foto', 'graduacao.foto'],
   },
   { colecao: 'noticias', campos: ['capa'] },
+  { colecao: 'pessoas', campos: ['foto'] },
 ]
 
 // Sem este hook, apagar uma imagem em uso dá um erro técnico do banco
