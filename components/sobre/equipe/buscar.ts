@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Midia, Pessoa } from '@/payload-types'
 import type { Card } from '@/components/sobre/equipe/Card'
+import { paraLink } from '@/components/ui/paraLink'
 
 // As props do Card, menos o "tema" (que é visual e a página decide)
 export type DocenteCard = Omit<ComponentProps<typeof Card>, 'tema'>
@@ -19,8 +20,9 @@ const paraCard = (pessoa: Pessoa): DocenteCard => ({
   imagem: comoMidia(pessoa.foto)?.url ?? '',
   coordenacao: pessoa.cargo,
   atividade: pessoa.atividade,
-  linkedin: pessoa.linkedin ?? '',
-  lattes: pessoa.lattes ?? '',
+  // Aceita o link com ou sem https://; vazio continua vazio e o ícone some
+  linkedin: pessoa.linkedin ? paraLink(pessoa.linkedin) : '',
+  lattes: pessoa.lattes ? paraLink(pessoa.lattes) : '',
   email: pessoa.email ?? '',
   descricao: pessoa.descricao,
   formacao: pessoa.formacao,

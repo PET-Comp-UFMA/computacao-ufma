@@ -54,15 +54,21 @@ export function ModalPerfil({docente, onFechar}: ModalPerfilProps){
                         />
                     </div>
                     <div className = "mt-4 flex flex-row gap-2.5 w-28 p-1">
-                        <a href={docente.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-                            <Image  src="/icons/linkedin.svg" alt="LinkedIn" width={25} height={25} />
-                        </a>
-                        <a href={docente.lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-                            <Image  src="/icons/lattes.svg" alt="Lattes" width={25} height={25}/>
-                        </a>
-                        <a href={`mailto:${docente.email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
-                            <Image src="/icons/gmail.svg" alt="E-mail" width={25} height={25}/>
-                        </a>
+                        {docente.linkedin && (
+                            <a href={docente.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
+                                <Image  src="/icons/linkedin.svg" alt="LinkedIn" width={25} height={25} />
+                            </a>
+                        )}
+                        {docente.lattes && (
+                            <a href={docente.lattes} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
+                                <Image  src="/icons/lattes.svg" alt="Lattes" width={25} height={25}/>
+                            </a>
+                        )}
+                        {docente.email && (
+                            <a href={`mailto:${docente.email}`} className="inline-block transition-transform duration-200 hover:scale-110 focus-visible:scale-110">
+                                <Image src="/icons/gmail.svg" alt="E-mail" width={25} height={25}/>
+                            </a>
+                        )}
                     </div>
                 </section>
                 <section className = "flex-1 p-10 pt-28">
