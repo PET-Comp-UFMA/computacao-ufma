@@ -73,6 +73,7 @@ export interface Config {
     noticias: Noticia;
     documentos: Documento;
     cursos: Curso;
+    pessoas: Pessoa;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     noticias: NoticiasSelect<false> | NoticiasSelect<true>;
     documentos: DocumentosSelect<false> | DocumentosSelect<true>;
     cursos: CursosSelect<false> | CursosSelect<true>;
+    pessoas: PessoasSelect<false> | PessoasSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -301,6 +303,33 @@ export interface Curso {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pessoas".
+ */
+export interface Pessoa {
+  id: number;
+  nome: string;
+  foto: number | Midia;
+  cargo: string;
+  atividade: string;
+  situacao: 'ativo' | 'aposentado';
+  naCoordenacao?: boolean | null;
+  ordem?: number | null;
+  email?: string | null;
+  lattes?: string | null;
+  linkedin?: string | null;
+  formacao: string;
+  descricao: string;
+  areasInteresse?:
+    | {
+        area: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -346,7 +375,12 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cursos';
         value: number | Curso;
-      } | null);
+      } | null)
+    | ({
+        relationTo: 'pessoas';
+        value: number | Pessoa;
+      } | null)
+      ;
   globalSlug?: string | null;
   user: {
     relationTo: 'usuarios';
@@ -535,6 +569,32 @@ export interface DocumentosSelect<T extends boolean = true> {
  */
 export interface CursosSelect<T extends boolean = true> {
   nome?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pessoas_select".
+ */
+export interface PessoasSelect<T extends boolean = true> {
+  nome?: T;
+  foto?: T;
+  cargo?: T;
+  atividade?: T;
+  situacao?: T;
+  naCoordenacao?: T;
+  ordem?: T;
+  email?: T;
+  lattes?: T;
+  linkedin?: T;
+  formacao?: T;
+  descricao?: T;
+  areasInteresse?:
+    | T
+    | {
+        area?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

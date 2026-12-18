@@ -1,17 +1,18 @@
 'use client'
 
-import {useState, type ComponentProps } from 'react'
+import { useState } from 'react'
 import { Card } from '@/components/sobre/equipe/Card'
+import type { DocenteCard } from '@/components/sobre/equipe/buscar'
 
 type AbasDocentesProps = {
-    docentesAtivos: ComponentProps<typeof Card>
-    docentesAposentados: ComponentProps<typeof Card>
+  ativos: DocenteCard[]
+  aposentados: DocenteCard[]
 }
 
-export default function AbasDocentes ({
-    docentesAtivos,
-    docentesAposentados,
-}:  AbasDocentesProps) {
+export default function AbasDocentes({
+  ativos,
+  aposentados,
+}: AbasDocentesProps) {
     const [aba, setAba] = useState('ativos')
 
     return (
@@ -32,19 +33,17 @@ export default function AbasDocentes ({
         { aba == "ativos" ?
          (<div className='flex-col bg-azul-escuro/95'>
             <div className="flex flex-row flex-wrap items-center justify-center">
-              {Array(6).fill(docentesAtivos).map((docente, index) => (
-            <Card
-              key={index}{...docente} tema="escuro" />
-          ))}
+              {ativos.map((docente, index) => (
+                <Card key={index} {...docente} tema="escuro" />
+              ))}
             </div>
         </div>)
         :
          (<div className='flex-col bg-azul-escuro/95'>
             <div className="flex flex-row flex-wrap items-center justify-center">
-            {Array(6).fill(docentesAposentados).map((docente, index) => (
-            <Card
-              key={index}{...docente} tema="escuro" />
-          ))}
+              {aposentados.map((docente, index) => (
+                <Card key={index} {...docente} tema="escuro" />
+              ))}
             </div>
         </div>)
         }
