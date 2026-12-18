@@ -1,17 +1,7 @@
 import Image from 'next/image'
 import CarrosselFotos from '@/components/ui/CarrosselFotos'
 import type { Grupo, Membro, RotulosGrupo } from '@/components/ui/grupo'
-
-// O contato vem do painel como a pessoa escreveu. Sem o começo certo,
-// o navegador trata o texto como um caminho do próprio site (404).
-//   "viplab@gmail.com"      -> "mailto:viplab@gmail.com" (abre o e-mail)
-//   "instagram.com/viplab"  -> "https://instagram.com/viplab"
-//   "https://..." ou "mailto:..." -> fica como está
-function paraLink(contato: string) {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(contato)) return contato // já tem https:, mailto:, tel:...
-  if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(contato)) return `mailto:${contato}`
-  return `https://${contato}`
-}
+import { paraLink } from '@/components/ui/paraLink'
 
 type PaginaGrupoProps = {
   grupo: Grupo
@@ -116,7 +106,7 @@ export default function PaginaGrupo({ grupo, rotulos = {} }: PaginaGrupoProps) {
                         <div className="mt-2 flex gap-4 text-sm font-semibold text-verde-claro underline">
                           {pessoa.email && <a href={`mailto:${pessoa.email}`}>E-mail</a>}
                           {pessoa.lattes && (
-                            <a href={pessoa.lattes} target="_blank" rel="noopener noreferrer">
+                            <a href={paraLink(pessoa.lattes)} target="_blank" rel="noopener noreferrer">
                               Lattes
                             </a>
                           )}
