@@ -2,6 +2,17 @@ import Image from 'next/image'
 import CarrosselFotos from '@/components/ui/CarrosselFotos'
 import type { Grupo, Membro, RotulosGrupo } from '@/components/ui/grupo'
 
+// O contato vem do painel como a pessoa escreveu. Sem o começo certo,
+// o navegador trata o texto como um caminho do próprio site (404).
+//   "viplab@gmail.com"      -> "mailto:viplab@gmail.com" (abre o e-mail)
+//   "instagram.com/viplab"  -> "https://instagram.com/viplab"
+//   "https://..." ou "mailto:..." -> fica como está
+function paraLink(contato: string) {
+  if (/^[a-z][a-z0-9+.-]*:/i.test(contato)) return contato // já tem https:, mailto:, tel:...
+  if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(contato)) return `mailto:${contato}`
+  return `https://${contato}`
+}
+
 type PaginaGrupoProps = {
   grupo: Grupo
   rotulos?: RotulosGrupo
@@ -136,9 +147,9 @@ export default function PaginaGrupo({ grupo, rotulos = {} }: PaginaGrupoProps) {
 
       {contatoGrupo && (
         <div className="flex flex-col gap-4 rounded-2xl bg-azul-escuro px-8 py-6 text-texto-claro sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xl font-bold">{rotulos.convite ?? `Quer fazer parte do ${nome}?`}</p>
+          <p className="text-xl font-bold">{rotulos.convite ?? `Quer fazer parte da equipe ${nome}?`}</p>
           <a
-            href={contatoGrupo}
+            href={paraLink(contatoGrupo)}
             className="self-start rounded-lg bg-verde-claro px-6 py-2 font-semibold hover:opacity-90 sm:self-auto"
           >
             Entrar em contato

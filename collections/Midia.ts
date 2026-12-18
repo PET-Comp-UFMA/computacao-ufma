@@ -16,6 +16,7 @@ const USOS_DA_MIDIA: { colecao: CollectionSlug; campos: string[] }[] = [
     colecao: 'grupos',
     campos: ['logo', 'fotos.imagem', 'coordenacao.foto', 'posGraduacao.foto', 'graduacao.foto'],
   },
+  { colecao: 'noticias', campos: ['capa'] },
 ]
 
 // Sem este hook, apagar uma imagem em uso dá um erro técnico do banco
@@ -25,21 +26,32 @@ const bloquearSeEmUso: CollectionBeforeDeleteHook = async ({ id, req }) => {
   const usos: string[] = []
 
   for (const { colecao, campos } of USOS_DA_MIDIA) {
-    const { docs } = await req.payload.find({
-      collection: colecao,
-      // Basta um dos campos ter esta imagem
-      where: { or: campos.map((campo) => ({ [campo]: { equals: id } })) },
-      depth: 0,
-      pagination: false,
-      req, // mesma transação da exclusão
-    })
+    const { config } = req.payload.collections[colecao]
+    // Coleção com rascunho (ex.: notícias) guarda dois lados: a versão
+    // publicada e o último rascunho, que pode ter trocado a imagem.
+    // Procura nos dois; draft: true faz a busca olhar o último rascunho.
+    const lados = config.versions?.drafts ? [false, true] : [false]
+    const achados = new Map<number | string, Record<string, unknown>>()
+
+    for (const draft of lados) {
+      const { docs } = await req.payload.find({
+        collection: colecao,
+        // Basta um dos campos ter esta imagem
+        where: { or: campos.map((campo) => ({ [campo]: { equals: id } })) },
+        draft,
+        depth: 0,
+        pagination: false,
+        req, // mesma transação da exclusão
+      })
+      // O Map evita listar a mesma notícia duas vezes (publicada e rascunho)
+      for (const doc of docs) achados.set(doc.id, { ...doc })
+    }
 
     // O nome que aparece no painel (ex.: nome do grupo); sem ele, o id
-    const campoTitulo = req.payload.collections[colecao].config.admin.useAsTitle ?? 'id'
-    for (const doc of docs) {
-      const valores: Record<string, unknown> = { ...doc }
+    const campoTitulo = config.admin.useAsTitle ?? 'id'
+    for (const [docId, valores] of achados) {
       const titulo = valores[campoTitulo]
-      usos.push(typeof titulo === 'string' ? titulo : `#${doc.id}`)
+      usos.push(typeof titulo === 'string' ? titulo : `#${docId}`)
     }
   }
 
@@ -127,10 +139,9 @@ export const Midia: CollectionConfig = {
       type: 'relationship',
       relationTo: 'usuarios',
       label: 'Enviado por',
-      admin: {
-        readOnly: true,
-        position: 'sidebar',
-      },
+      // Preenchido sozinho (beforeChange). Fica fora do formulário,
+      // mas continua disponível como coluna na lista do painel.
+      admin: { components: { Field: false } },
     },
   ],
 }

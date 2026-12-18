@@ -70,6 +70,7 @@ export interface Config {
     usuarios: Usuario;
     midia: Midia;
     grupos: Grupo;
+    noticias: Noticia;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +81,7 @@ export interface Config {
     usuarios: UsuariosSelect<false> | UsuariosSelect<true>;
     midia: MidiaSelect<false> | MidiaSelect<true>;
     grupos: GruposSelect<false> | GruposSelect<true>;
+    noticias: NoticiasSelect<false> | NoticiasSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -229,6 +231,41 @@ export interface Midia {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "noticias".
+ */
+export interface Noticia {
+  id: number;
+  titulo: string;
+  slug?: string | null;
+  resumo: string;
+  data: string;
+  capa: number | Midia;
+  conteudo: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Marque quando terminar. O admin revisa e publica.
+   */
+  prontaParaRevisao?: boolean | null;
+  autor?: (number | null) | Usuario;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -262,6 +299,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'grupos';
         value: number | Grupo;
+      } | null)
+    | ({
+        relationTo: 'noticias';
+        value: number | Noticia;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -407,6 +448,23 @@ export interface GruposSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "noticias_select".
+ */
+export interface NoticiasSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  resumo?: T;
+  data?: T;
+  capa?: T;
+  conteudo?: T;
+  prontaParaRevisao?: T;
+  autor?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

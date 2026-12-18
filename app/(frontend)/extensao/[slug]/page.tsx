@@ -5,13 +5,13 @@ import Breadcrumb from '@/components/layout/Breadcrumb'
 import PageBanner from '@/components/layout/PageBanner'
 import PaginaGrupo from '@/components/ui/PaginaGrupo'
 import Seta from '@/components/ui/Seta'
-import { gruposExtensao } from '@/components/extensao/dados'
+import { buscarGrupoExtensao, buscarGruposExtensao} from '@/components/extensao/buscar'
 import { Suspense } from 'react'
 
 type GrupoPageProps = { params: Promise<{ slug: string }> }
 
-function buscarGrupo(slug: string) {
-  const grupo = gruposExtensao.find(item => item.id === slug)
+async function grupoOu404(slug: string) {
+  const grupo = await buscarGrupoExtensao(slug);
   if (!grupo) notFound()
   return grupo
 }
@@ -19,13 +19,17 @@ function buscarGrupo(slug: string) {
 // Faz a primeira visita a um slug desconhecido responder 404 de verdade
 export const ensureStatic = 'navigation'
 
-export function generateStaticParams() {
-  return gruposExtensao.map(grupo => ({ slug: grupo.id }))
+export async function generateStaticParams() {
+  const { ligas, oportunidades } = await buscarGruposExtensao();
+  const grupos = [...ligas, ...oportunidades];
+
+  if (grupos.length === 0) return [{ slug: '__nenhum__' }];
+  return grupos.map(grupo => ({ slug: grupo.slug }));
 }
 
 export async function generateMetadata({ params }: GrupoPageProps): Promise<Metadata> {
   const { slug } = await params
-  const grupo = buscarGrupo(slug)
+  const grupo = await grupoOu404(slug);
   return {
     title: `${grupo.nome} | Extensão | Computação UFMA`,
     description: grupo.descricao,
@@ -35,7 +39,7 @@ export async function generateMetadata({ params }: GrupoPageProps): Promise<Meta
 // Só esta parte espera o slug; o resto da página pode ser enviado na hora.
 async function ConteudoGrupo({ params }: GrupoPageProps) {
   const { slug } = await params
-  const grupo = buscarGrupo(slug)
+  const grupo = await grupoOu404(slug);
 
   return (
     <>
