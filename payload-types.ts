@@ -71,6 +71,8 @@ export interface Config {
     midia: Midia;
     grupos: Grupo;
     noticias: Noticia;
+    documentos: Documento;
+    cursos: Curso;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +84,8 @@ export interface Config {
     midia: MidiaSelect<false> | MidiaSelect<true>;
     grupos: GruposSelect<false> | GruposSelect<true>;
     noticias: NoticiasSelect<false> | NoticiasSelect<true>;
+    documentos: DocumentosSelect<false> | DocumentosSelect<true>;
+    cursos: CursosSelect<false> | CursosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -266,6 +270,36 @@ export interface Noticia {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documentos".
+ */
+export interface Documento {
+  id: number;
+  titulo: string;
+  cursos: (number | Curso)[];
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cursos".
+ */
+export interface Curso {
+  id: number;
+  nome: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -303,6 +337,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'noticias';
         value: number | Noticia;
+      } | null)
+    | ({
+        relationTo: 'documentos';
+        value: number | Documento;
+      } | null)
+    | ({
+        relationTo: 'cursos';
+        value: number | Curso;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -465,6 +507,34 @@ export interface NoticiasSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documentos_select".
+ */
+export interface DocumentosSelect<T extends boolean = true> {
+  titulo?: T;
+  cursos?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cursos_select".
+ */
+export interface CursosSelect<T extends boolean = true> {
+  nome?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

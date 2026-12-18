@@ -24,5 +24,13 @@ export const Documentos : CollectionConfig = {
             required: true,
             type: 'text'
         },
+        {
+            name: 'cursos',
+            label: 'Cursos',
+            type: 'relationship',
+            relationTo: 'cursos',
+            hasMany: true,
+            required: true
+        }
     ]
 }
