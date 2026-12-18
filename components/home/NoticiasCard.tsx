@@ -48,10 +48,10 @@ export default async function NoticiasCard(){
   const noticias = await buscarNoticias(3)
 
   return (
-    <section className="flex items-center mx-auto bg-azul-escuro text-texto-claro">
+    <section className="flex items-center bg-azul-escuro text-texto-claro">
 
-      <UltimasNoticias noticias={noticias}/>
-      <section className="border w-[21%] mx-auto p-10 max-[1400px]:w-[40%] max-[1400px]:p-3 max-[1400px]:mx-3">
+      <UltimasNoticias noticias={noticias} compacto={false} />
+      <section className="border w-[30%] mx-5 p-5 max-[1400px]:p-3 max-[1400px]:mx-3">
         <div className="flex text-center items-center mb-3">
           <Image className='bg-verde-claro w-11 p-1 rounded-md mr-3 max-[1400px]:w-8'
           src="/icons/calendario.svg"

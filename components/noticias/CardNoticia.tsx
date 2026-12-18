@@ -13,11 +13,15 @@ export interface NoticiaProps {
 
 interface CardNoticiaProps {
     noticia: NoticiaProps;
+    compacto: boolean;
 }
-export default function CardNoticia({ noticia }: CardNoticiaProps) {
+
+export default function CardNoticia({ noticia, compacto }: CardNoticiaProps ) {
     return (
         <article className="flex flex-col gap-6 py-8 first:pt-0 md:flex-row md:items-center">
-            <div className="relative h-48 w-full shrink-0 overflow-hidden rounded-xl md:h-40 md:w-64">
+            <div className="relative shrink-0 overflow-hidden rounded-xl
+            h-40 w-64
+            max-[1400px]:h-32 max-[1400px]:w-52">
                 <Image 
                 src={noticia.imagemUrl}
                 alt={noticia.titulo}

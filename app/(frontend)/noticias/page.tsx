@@ -64,7 +64,7 @@ export default async function Noticias() {
       </PageBanner>
 
       <AgendaSemestre eventos={AGENDA_MOCK} />
-      <UltimasNoticias noticias={noticias}/>
+      <UltimasNoticias noticias={noticias} compacto={false}/>
       
     </main>
   );
